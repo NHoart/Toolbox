@@ -411,9 +411,9 @@ screenshots.
 
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
-Mac app and showed macOS window controls. The screenshots are now rendered from
-the Windows interface, including the Windows title bar and the app logo, at
-2464 × 1648. Regenerate them from `windows` with:
+Mac app and showed macOS window controls. The screenshots are now rendered by
+the Windows renderer with the app's own header and logo, without any foreign
+window chrome, at 2464 × 1648. Regenerate them from `windows` with:
 
 ```bash
 node_modules/.bin/electron scripts/capture-store-screenshots.js
