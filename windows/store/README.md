@@ -286,7 +286,7 @@ credentials do not belong in the repository.
 
 ## Submission: texts and details
 
-All values for the first submission, in the order of Partner Center. The AppX
+All values for a Store submission, in the order of Partner Center. The AppX
 declares `de-DE`, `en-US`, `es-ES` and `fr-FR`; the app interface follows the
 Windows language and falls back to **English** for other languages. In Settings
 the language can additionally be set manually to German, English, Spanish or
@@ -294,11 +294,12 @@ French; **System language** keeps following Windows. The Store listings also
 exist in English (United States), Spanish (Spain) and French (France). Product
 ID: `9P4FPTHZHVJD`.
 
-> **Important:** `Toolbox-3.6.0.appx` was certified with the four languages and
-> has been published in the Store since 18 Nov 2026; it contains the manual
-> language choice. 3.3.2 was removed from the submission. The build runs on
-> Windows or through the **Microsoft Store (AppX)** workflow; it is not possible
-> on macOS.
+> **Historical note:** `Toolbox-3.6.0.appx` carried the four languages and the
+> manual language choice and was published in the Store on 18 Nov 2026; it is
+> superseded. 3.7.2 has been live since 21 Nov 2026, and the pending
+> `Toolbox-3.7.5.appx` declares the same four languages. 3.3.2 was removed from
+> that earlier submission. The build runs on Windows or through the **Microsoft
+> Store (AppX)** workflow; it is not possible on macOS.
 
 ### Store listing (de-DE)
 
