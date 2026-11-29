@@ -63,7 +63,3 @@ Versions **before 2.0.3** (for example 1.3.0 or 2.0.2) cannot install this
 update automatically – the built-in updater stalls after the download. In that
 case install the DMG manually once following the steps above. From 2.0.3 on, one
 click on “Install and Restart” is enough, and the app restarts itself.
-
-### Requirements
-
-- macOS 27.2 or newer (Apple Silicon)

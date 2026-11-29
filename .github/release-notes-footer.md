@@ -37,8 +37,3 @@ and French and falls back to English for unsupported languages.
 - [ ] Run “Search now” again and check the firewall and network profile.
 - [ ] Let the time be synchronized automatically on all devices.
 - [ ] Restart Toolbox on all devices and install the current version.
-
-## Requirements
-
-- macOS 27.2 or newer (Apple Silicon)
-- Windows 10/11, 64-bit

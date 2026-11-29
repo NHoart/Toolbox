@@ -1,8 +1,7 @@
 ## Toolbox for Windows
 
-Windows 10/11, 64-bit. Download `Toolbox-Setup.exe` above, run it and follow the
-instructions – the installation runs in the user profile without administrator
-rights.
+Download `Toolbox-Setup.exe` above, run it and follow the instructions – the
+installation runs in the user profile without administrator rights.
 
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
