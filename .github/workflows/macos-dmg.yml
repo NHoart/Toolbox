@@ -38,6 +38,10 @@ jobs:
         if: github.ref_type == 'tag'
         run: node scripts/bump-version.js --check --tag "${{ github.ref_name }}"
 
+      - name: Verify the version before a manual release
+        if: github.ref_type != 'tag' && inputs.publish
+        run: node scripts/bump-version.js --check --expect-current-tag
+
       - name: Select the newest installed Xcode version
         run: |
           set -euo pipefail

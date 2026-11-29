@@ -39,7 +39,10 @@ the current one plus one.
   --check     Verify that package.json, the lockfile and the Xcode project
               agree. With --tag, also verify that the tag exists and that the
               versions at that tag match.
-  --tag <t>   Release tag to verify, for example v3.7.6.`)
+  --tag <t>   Release tag to verify, for example v3.7.6.
+  --expect-current-tag
+              Used by manual release runs: the tag v<version> may not exist
+              yet, but if it does it has to point at HEAD.`)
 }
 
 function fail(message) {
@@ -48,7 +51,7 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { mode: 'bump', version: null, build: null, dryRun: false, tag: null }
+  const args = { mode: 'bump', version: null, build: null, dryRun: false, tag: null, expectCurrentTag: false }
   const rest = []
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -60,6 +63,8 @@ function parseArgs(argv) {
       args.mode = 'check'
     } else if (arg === '--dry-run') {
       args.dryRun = true
+    } else if (arg === '--expect-current-tag') {
+      args.expectCurrentTag = true
     } else if (arg === '--build' || arg === '--tag') {
       const value = argv[i + 1]
       if (!value) fail(`${arg} needs a value.`)
@@ -91,6 +96,17 @@ function parseArgs(argv) {
 
   if (args.build !== null && !buildPattern.test(args.build)) {
     fail(`Build number is invalid: ${args.build}`)
+  }
+
+  if (args.expectCurrentTag) {
+    if (args.mode !== 'check') {
+      usage()
+      fail('--expect-current-tag only works together with --check.')
+    }
+    if (args.tag) {
+      usage()
+      fail('Pass either --tag or --expect-current-tag, not both.')
+    }
   }
 
   return args
@@ -215,6 +231,22 @@ function check(args) {
     }
 
     console.log(`Tag ${tag} exists and carries the same version ${unique[0]} and build ${build}.`)
+  }
+
+  if (args.expectCurrentTag) {
+    const tag = `v${unique[0]}`
+    const exists = spawnSync('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${tag}`], { cwd: root })
+    if (exists.status !== 0) {
+      console.log(`Tag ${tag} does not exist yet; a manual run would create it at HEAD.`)
+      return
+    }
+
+    const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim()
+    const tagged = spawnSync('git', ['rev-parse', `refs/tags/${tag}^{commit}`], { cwd: root, encoding: 'utf8' }).stdout.trim()
+    if (tagged !== head) {
+      fail(`Tag ${tag} points at ${tagged.slice(0, 7)}, not at HEAD (${head.slice(0, 7)}); a manual release would publish artifacts that do not match the tag. Bump the version or push a new tag first.`)
+    }
+    console.log(`Tag ${tag} already points at HEAD.`)
   }
 }
 
