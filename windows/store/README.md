@@ -424,9 +424,10 @@ writes them to `windows/store/screenshots/<language>/`. Upload the new set for
 all four languages; the live listing keeps the older set until the corrected
 submission passes certification.
 
-The **package languages** in `windows/package.json` are `de-DE`, `en-US`,
-`es-ES` and `fr-FR`. The AppX `Toolbox-3.6.0.appx` validated in Partner Center
-contains these four languages and adds the manual language choice.
+The **package languages** in `windows/package.json` are `en-US`, `de-DE`,
+`es-ES` and `fr-FR`. The 3.7.5 AppX `Toolbox-3.7.5.appx` declares the same four
+languages in its `AppxManifest.xml`, with `en-US` listed first, and it adds the
+manual language choice.
 
 ### Pricing and availability
 
