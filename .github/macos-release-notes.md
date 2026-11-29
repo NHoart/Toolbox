@@ -1,7 +1,5 @@
 ## Toolbox for macOS
 
-Download `Toolbox.dmg` above.
-
 ### Installation
 
 1. Open `Toolbox.dmg` and drag `Toolbox` into the **Applications** folder.

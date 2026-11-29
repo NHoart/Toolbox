@@ -56,10 +56,8 @@ the first launch. **More info → Run anyway** starts the app.
 
 Windows versions before 3.2.0 do not contain the updater yet. Once, download
 `Toolbox-Setup.exe` above, close Toolbox and run the installer over the existing
-installation – uninstalling is not necessary, the data is preserved. Because the
-installer is not signed, Defender SmartScreen may warn – **More info → Run
-anyway** starts it. From 3.2.0 on the auto-update takes over and offers the
-newest release automatically.
+installation – uninstalling is not necessary, the data is preserved. From 3.2.0
+on the auto-update takes over and offers the newest release automatically.
 
 ### Sync with Mac and iPhone
 
