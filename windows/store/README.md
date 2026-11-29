@@ -5,15 +5,15 @@ unchanged; the Store version uses the same sync engine and the same local data.
 
 ## Status
 
-**Live in the Store:** Toolbox 3.7.2 is certified and has been available in the
-Microsoft Store since 21 November 2026. It was built from commit `dca01d1`,
-before the brand header change, so the live app still shows the old title bar
-while the live screenshots already show the new one.
+**Live in the Store:** Toolbox 3.7.3 is certified and live in the Microsoft
+Store. It was built from commit `ab5c0f5` and contains the brand header, so the
+live app shows the logo title bar.
 
 - Store page: <https://apps.microsoft.com/detail/9P4FPTHZHVJD>
-- Package: `Toolbox-3.7.2.appx`, version `3.7.2.0`, x64
-- Submission 3 (`1152921505702451589`) passed certification and published on
-  21 Nov 2026
+- Package: `Toolbox-3.7.3.appx`, version `3.7.3.0`, x64
+- Submission 4 (`1152921505702465324`) passed certification and published
+  3.7.3; Partner Center lists it as the current Store presence (last modified
+  21 Nov 2026)
 - `STORE_URL` is set as a repository variable to the URL above, so the release
   notes of new releases carry the Store row
 
@@ -21,8 +21,9 @@ Newer GitHub releases do not automatically reach the Store; every Store version
 needs its own submission (section 6). 3.5.0 and 3.6.1 were deliberately not
 submitted.
 
-**Ready for the next submission (3.7.5):** Toolbox 3.7.5 was released on
-28 November 2026 and its AppX is built and verified:
+**Submission 5 (`1152921505702542254`, 3.7.5) is in certification:** submitted
+on 29 November 2026 with the texts below in all four listings. Toolbox 3.7.5 was
+released on 28 November 2026 and its AppX is built and verified:
 
 - Package: `Toolbox-3.7.5.appx`, version `3.7.5.0`, x64, 156.2 MB
 - SHA256: `4190fc136a5291c2b4e56cc2dc0fa5f3cbd97ff5294cfd86f23a1f4088e6b85b`
@@ -33,31 +34,29 @@ submitted.
   devices immediately while the app is running
 - Local copy: `build/release-verify/v3.7.5/appx/Toolbox-3.7.5.appx`
 
-**Submission 4 (`1152921505702465324`, 3.7.3) is in certification:**
-`Toolbox-3.7.3.appx` (version `3.7.3.0`, x64, SHA256
+**Submission 4 (`1152921505702465324`, 3.7.3) is live:** `Toolbox-3.7.3.appx`
+(version `3.7.3.0`, x64, SHA256
 `4fb97cb4368328304efdc7d0e4ea7921632cbba0d8612250ce96dc0b0db6c756`) was built
 from commit `ab5c0f5` by run `44847964079` on 21 Nov 2026. It contains the brand
-header and the Store Settings change. Its state in Partner Center has not been
-confirmed since it was submitted.
+header and the Store Settings change.
 
 **3.7.4 was never submitted.** `Toolbox-3.7.4.appx` (version `3.7.4.0`, x64,
 SHA256 `b667707c43085a9c8d29369ff30a9a72bfd3a7960f07c54b06e021ac92677c1e`) was
 built from the `v3.7.4` tag by run `46014096867` on 27 Nov 2026, but 3.7.5
-supersedes it. If Partner Center still shows an in-certification package, wait
-for its result or cancel it before uploading 3.7.5.
+supersedes it.
 
 ### Partner Center
 
 | Field | Value |
 | --- | --- |
 | Product ID | `9P4FPTHZHVJD` |
-| Submission ID | `1152921505702465324` (Submission 4) |
+| Submission ID | `1152921505702542254` (Submission 5) |
 | Product name | Toolbox for Windows |
-| Status | live 3.7.2; Submission 4 state to check |
-| Package | `Toolbox-3.7.3.appx` – validated on upload |
-| Package version | `3.7.3.0`, x64 |
+| Status | live 3.7.3; Submission 5 (3.7.5) in certification since 29 Nov 2026 |
+| Package | `Toolbox-3.7.5.appx` – validated on upload |
+| Package version | `3.7.5.0`, x64 |
 | Device family | Windows 10/11 Desktop, at least `10.0.17763.0` |
-| Submission last changed | 21 November 2026 |
+| Submission last changed | 29 November 2026 |
 | Publication | immediately after certification |
 | Age ratings | USK 0, PEGI 3, ESRB Everyone, IARC 3+, Microsoft Store 3+ |
 
@@ -75,12 +74,10 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-1. Check in Partner Center whether Submission 4 (3.7.3) is still in
-   certification, rejected or published; if it was never submitted, skip it.
-2. Upload `Toolbox-3.7.5.appx` as the next submission (section 4).
-3. Paste the 3.7.5 “What's new” texts into the four Store listings and submit.
-4. After certification, update the live version in this file and in the root
-   `README.md`.
+1. Wait for Submission 5 (3.7.5) to pass certification; Partner Center publishes
+   automatically afterwards.
+2. After publication, update the live version in this file and in the root
+   `README.md`, and add the publication date to the history table.
 
 ### History
 
@@ -95,6 +92,7 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 | 21 Nov 2026 | `Toolbox-3.7.3.appx` built from `ab5c0f5`; Submission 4 (`1152921505702465324`) submitted |
 | 27 Nov 2026 | `Toolbox-3.7.4.appx` built from `v3.7.4` (run `46014096867`); never submitted |
 | 28 Nov 2026 | 3.7.5 released; `Toolbox-3.7.5.appx` built (run `46139026803`, checksum verified) |
+| 29 Nov 2026 | Submission 4 (3.7.3) confirmed live; Submission 5 (`1152921505702542254`) submitted with `Toolbox-3.7.5.appx` and in certification |
 
 ### Checks performed
 
@@ -106,6 +104,9 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 - AppX contents checked for 3.7.3: `brand-tagline` present, `updateCard` hidden
 - Partner Center for 3.7.3: package **Validated**, languages supported in
   packages **Updated**
+- Partner Center for 3.7.5 (29 Nov 2026): package **Validated** (`runFullTrust`
+  approval warning, as in earlier submissions), all four listings updated
+  (534/435/555/521 characters), Submission 5 **in certification**
 - Store listings: all four languages complete, six screenshots each
 - `STORE_URL` set and included in the 3.7.5 release notes
 
@@ -187,10 +188,10 @@ The existing `windows-exe.yml` workflow is unchanged. The Store version is
 
 ### 4. Upload the AppX to Partner Center
 
-Current state (28 Nov 2026): 3.7.2 is published, Submission 4 (3.7.3) is in
-Partner Center and `Toolbox-3.7.5.appx` (version `3.7.5.0`, checksum above) is
-the package for the next submission. The steps below describe the flow of a
-submission and apply unchanged to later versions.
+Current state (29 Nov 2026): 3.7.3 is live and Submission 5
+(`1152921505702542254`) with `Toolbox-3.7.5.appx` (version `3.7.5.0`, checksum
+above) is in certification. The steps below describe the flow of a submission
+and apply unchanged to later versions.
 
 1. **Start the workflow:** **Actions → Microsoft Store (AppX) → Run workflow**.
    For a release a `v<version>` tag is enough; the workflow then runs
@@ -260,11 +261,11 @@ installation table. Without `STORE_URL` the row stays empty.
 4. The Store updates installed apps; `electron-updater` is disabled in the Store
    version.
 
-The next submission uses `Toolbox-3.7.5.appx` from run `46139026803` (28 Nov
-2026). It supersedes `Toolbox-3.7.4.appx` (run `46014096867`, never submitted)
-and `Toolbox-3.7.3.appx` (run `44847964079`, Submission 4). The existing `v3.7.1`
-artifact was built before the Settings change and must not be reused;
-`Toolbox-3.7.2.appx` predates the brand header.
+Submission 5 uses `Toolbox-3.7.5.appx` from run `46139026803` (28 Nov 2026) and
+is in certification since 29 Nov 2026. It supersedes `Toolbox-3.7.4.appx` (run
+`46014096867`, never submitted) and `Toolbox-3.7.3.appx` (run `44847964079`,
+Submission 4, live). The existing `v3.7.1` artifact was built before the Settings
+change and must not be reused; `Toolbox-3.7.2.appx` predates the brand header.
 
 Later automation can use the Microsoft Store Developer CLI with an Entra ID app.
 That requires seller ID, tenant ID, client ID and client secret; these
@@ -296,7 +297,7 @@ ID: `9P4FPTHZHVJD`.
 
 > **Historical note:** `Toolbox-3.6.0.appx` carried the four languages and the
 > manual language choice and was published in the Store on 18 Nov 2026; it is
-> superseded. 3.7.2 has been live since 21 Nov 2026, and the pending
+> superseded. 3.7.3 is live, and the in-certification
 > `Toolbox-3.7.5.appx` declares the same four languages. 3.3.2 was removed from
 > that earlier submission. The build runs on Windows or through the **Microsoft
 > Store (AppX)** workflow; it is not possible on macOS.
@@ -367,8 +368,8 @@ repository: <https://github.com/NHoart/Toolbox/blob/main/LICENSE>
 listing. The files live under `windows/store/screenshots/<language>/`
 (`de`, `en`, `es`, `fr`); motifs in tab order: today (water tracker), history,
 units, counter, download time and power usage.  
-**What's new in this version:** the next Store submission is **3.7.5**
-(`Toolbox-3.7.5.appx`); enter its texts below. 3.7.5 keeps the counter value and
+**What's new in this version:** Submission 5 (**3.7.5**, `Toolbox-3.7.5.appx`)
+carries the texts below in all four listings. 3.7.5 keeps the counter value and
 the automatic counting speed apart and forwards water from the widget or Siri
 immediately.
 
@@ -542,12 +543,14 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] Build `Toolbox-3.7.3.appx` from commit `ab5c0f5` with the brand header
       (run `44847964079`, checksum verified)
 - [x] Replace the package and submit Submission 4 with `Toolbox-3.7.3.appx`
-      (21 Nov 2026, in certification)
+      (21 Nov 2026, later published as 3.7.3)
 - [x] Update the 3.7.3 "What's new" texts in all four Store listings
 - [x] Build `Toolbox-3.7.4.appx` from the `v3.7.4` tag (run `46014096867`, checksum verified)
 - [x] Prepare the 3.7.4 "What's new" texts in all four languages (superseded by 3.7.5)
 - [x] Build `Toolbox-3.7.5.appx` from the `v3.7.5` tag (run `46139026803`, checksum verified)
 - [x] Prepare the 3.7.5 "What's new" texts in all four languages
-- [ ] Check in Partner Center whether Submission 4 (3.7.3) is still in certification
-- [ ] Upload `Toolbox-3.7.5.appx`, paste the 3.7.5 "What's new" texts into the
-      four Store listings and submit
+- [x] Confirm Submission 4 (3.7.3) passed certification and published
+- [x] Upload `Toolbox-3.7.5.appx`, enter the 3.7.5 "What's new" texts in all four
+      listings and submit Submission 5 (29 Nov 2026, `1152921505702542254`)
+- [ ] Wait for Submission 5 to pass certification and publish 3.7.5
+- [ ] After publication, update the live version here and in `README.md`
