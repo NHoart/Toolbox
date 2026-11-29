@@ -1,16 +1,10 @@
 ## Verified release state
 
-3.7.5 fixes the counter sync: the count and the automatic count speed now carry
-separate change times, so changing only the speed on one device can no longer
-overwrite a newer count from another device. It also forwards water logged from
-the widget or via Siri to the running app, so those entries reach the other
-devices immediately. The Windows test suite (52 tests) and the headless
-Swift↔Windows interop test run with this release; the Xcode
-builds for macOS and iOS are produced by the GitHub Actions workflows, and
-`scripts/test-apple-localization.sh` verifies on the built bundles that every
-app and widget catalog key resolves in German, Spanish and French and falls back
-to English for unsupported languages. A test on physical devices, a real Wi-Fi
-test, an update run and the native Windows interface are still outstanding.
+The release workflows run the Windows test suite and produce the Xcode builds
+for macOS and iOS. The repository also contains the headless Swift↔Windows
+interop test and `scripts/test-apple-localization.sh`, which verifies on the
+built bundles that every app and widget catalog key resolves in German, Spanish
+and French and falls back to English for unsupported languages.
 
 ## Checklist: first launch and three-device sync
 
