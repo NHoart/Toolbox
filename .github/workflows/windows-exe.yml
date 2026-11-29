@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -35,6 +37,11 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: windows/package-lock.json
+
+      - name: Verify the tag matches the version
+        if: github.ref_type == 'tag'
+        working-directory: ${{ github.workspace }}
+        run: node scripts/bump-version.js --check --tag "${{ github.ref_name }}"
 
       - name: Install dependencies
         run: npm ci
