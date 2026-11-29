@@ -106,7 +106,7 @@ jobs:
           for ($attempt = 1; $attempt -le 30; $attempt++) {
             gh release view $tag *> $null
             if ($LASTEXITCODE -eq 0) { $releaseReady = $true; break }
-            gh release create $tag --title $title --notes-file $notes *> $null
+            gh release create $tag --target $env:GITHUB_SHA --title $title --notes-file $notes *> $null
             if ($LASTEXITCODE -eq 0) { $releaseReady = $true; break }
             Start-Sleep -Seconds 2
           }

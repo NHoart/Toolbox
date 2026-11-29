@@ -101,6 +101,7 @@ jobs:
               break
             fi
             if gh release create "$tag" \
+              --target "$GITHUB_SHA" \
               --title "Toolbox $version" \
               --notes-file "$notes" > /dev/null 2>&1; then
               release_ready=true
