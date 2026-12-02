@@ -194,18 +194,20 @@ async function main() {
   const oldest = commits[0]
   const hashes = [...new Set(commits.map(commit => commit.hash))]
 
-  let uiCommits = []
+  let uiChanges = []
+  let uiSummary = ''
   let uncommitted = []
   if (gitAvailable && oldest) {
-    const log = git([
-      `--since=@${oldest.timestamp}`, '--format=%h%x00%ad%x00%s', '--date=short', '--',
+    // Compare trees instead of listing commits: a merge or a same-day commit
+    // that does not change the UI would otherwise look like a stale capture.
+    const diff = git([
+      'diff', '--stat', oldest.hash, 'HEAD', '--',
       ...UI_PATHS.filter(uiPath => fs.existsSync(path.join(repoRoot, uiPath))),
     ])
-    if (log) {
-      uiCommits = log.split('\n').filter(Boolean).map(line => {
-        const [hash, date, subject] = line.split('\u0000')
-        return { hash, date, subject }
-      })
+    if (diff) {
+      const lines = diff.split('\n').filter(Boolean).map(line => line.trim())
+      uiChanges = lines.filter(line => line.includes('|'))
+      uiSummary = lines.find(line => /\bfiles? changed\b/.test(line)) || ''
     }
 
     // -z keeps the two-character status prefix intact; trimming the output
@@ -218,8 +220,8 @@ async function main() {
 
   const dirtyUi = uncommitted.filter(entry => !entry.startsWith(SCREENSHOT_PATH))
   const dirtyScreenshots = uncommitted.filter(entry => entry.startsWith(SCREENSHOT_PATH))
-  if (uiCommits.length) {
-    reviews.push(`${uiCommits.length} UI commit(s) after the screenshots were captured`)
+  if (uiChanges.length) {
+    reviews.push(`UI files changed since the screenshots were captured (${oldest.hash})`)
   }
   if (dirtyUi.length) reviews.push('uncommitted UI changes')
   if (dirtyScreenshots.length) {
@@ -263,13 +265,12 @@ async function main() {
     }
   }
 
-  if (uiCommits.length) {
-    console.log(`  UI since: ${uiCommits.length} commit(s) after the capture`)
-    for (const commit of uiCommits) {
-      console.log(`              ${commit.hash} ${commit.date} ${commit.subject}`)
-    }
+  if (uiChanges.length) {
+    console.log(`  UI diff:  ${uiChanges.length} file(s) changed since ${oldest.hash}`)
+    for (const line of uiChanges) console.log(`              ${line}`)
+    if (uiSummary) console.log(`              ${uiSummary}`)
   } else if (gitAvailable && oldest) {
-    console.log(`  UI since: none in ${UI_PATHS.join(', ')}`)
+    console.log(`  UI diff:  none since ${oldest.hash} in ${UI_PATHS.join(', ')}`)
   }
   if (dirtyUi.length) {
     console.log(`  Uncommitted UI changes:`)
