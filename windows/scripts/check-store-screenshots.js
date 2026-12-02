@@ -222,6 +222,9 @@ async function main() {
     reviews.push(`${uiCommits.length} UI commit(s) after the screenshots were captured`)
   }
   if (dirtyUi.length) reviews.push('uncommitted UI changes')
+  if (dirtyScreenshots.length) {
+    reviews.push(`${dirtyScreenshots.length} screenshot file(s) differ from the committed set`)
+  }
 
   let listings = []
   if (live) {
@@ -273,7 +276,8 @@ async function main() {
     for (const entry of dirtyUi) console.log(`              ${entry}`)
   }
   if (dirtyScreenshots.length) {
-    console.log(`  Uncommitted screenshots: ${dirtyScreenshots.length} path(s)`)
+    console.log(`  Modified screenshots: ${dirtyScreenshots.length} path(s) differ from the committed set`)
+    for (const entry of dirtyScreenshots) console.log(`              ${entry}`)
   }
   for (const note of notes) console.log(`  Note:     ${note}`)
 
@@ -299,7 +303,7 @@ async function main() {
     console.log(`Verdict: FAIL – ${problems.length} problem(s)`)
     for (const problem of problems) console.log(`  ${problem}`)
   } else if (reviews.length) {
-    console.log(`Verdict: REVIEW – re-render the set on Windows and compare the motifs before submitting`)
+    console.log(`Verdict: REVIEW – commit and re-render the set on Windows, then compare the motifs before submitting`)
     for (const review of reviews) console.log(`  ${review}`)
   } else {
     console.log('Verdict: UP TO DATE – the local set matches the current UI and its size requirements')
