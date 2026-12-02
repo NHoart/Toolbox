@@ -14,17 +14,11 @@ const fs = require('node:fs')
 
 const { ToolboxStore } = require('../src/store')
 const { UpdateService } = require('../src/updater')
-
-const VIEWPORT = { width: 2464, height: 1648 }
-const LANGUAGES = ['de', 'en', 'es', 'fr']
-const TABS = [
-  { id: 'today', name: '01-today' },
-  { id: 'history', name: '02-history' },
-  { id: 'units', name: '03-units' },
-  { id: 'counter', name: '04-counter' },
-  { id: 'download', name: '05-download' },
-  { id: 'energy', name: '06-energy' },
-]
+const {
+  SCREENSHOT_LANGUAGES: LANGUAGES,
+  SCREENSHOT_TABS: TABS,
+  SCREENSHOT_VIEWPORT: VIEWPORT,
+} = require('./store-screenshot-set')
 
 app.commandLine.appendSwitch('force-device-scale-factor', '1')
 app.disableHardwareAcceleration()

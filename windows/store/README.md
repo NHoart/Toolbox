@@ -423,6 +423,10 @@ window chrome, at 2464 × 1648. Regenerate them from `windows` with:
 node_modules/.bin/electron scripts/capture-store-screenshots.js
 ```
 
+Before uploading, `node scripts/check-store-screenshots.js` reports missing or
+outdated images; `--live` also compares the four Store listings with the catalog
+(count and size; the Store re-encodes uploads).
+
 The script renders the six tabs in German, English, Spanish and French and
 writes them to `windows/store/screenshots/<language>/`. Upload the new set for
 all four languages; the live listing keeps the older set until the corrected

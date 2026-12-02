@@ -1,0 +1,316 @@
+#!/usr/bin/env node
+'use strict'
+
+// Checks whether the Microsoft Store screenshots match the current Windows UI
+// and, with --live, what the Store catalog currently serves. Run from anywhere
+// in the repository:
+//
+//   node windows/scripts/check-store-screenshots.js
+//   node windows/scripts/check-store-screenshots.js --live
+//
+// Exits with 1 when files are missing or the UI changed after the capture, so
+// the check can gate a Store submission. The Store re-encodes uploaded images,
+// so the live check compares count and dimensions, not image bytes.
+
+const fs = require('node:fs')
+const path = require('node:path')
+const { spawnSync } = require('node:child_process')
+
+const { APPX_LANGUAGES } = require('./appx-languages')
+const {
+  SCREENSHOT_LANGUAGES,
+  SCREENSHOT_TABS,
+  SCREENSHOT_VIEWPORT,
+} = require('./store-screenshot-set')
+
+const windowsRoot = path.join(__dirname, '..')
+const repoRoot = path.join(windowsRoot, '..')
+const screenshotRoot = path.join(windowsRoot, 'store', 'screenshots')
+const store = readJson(path.join(windowsRoot, 'store', 'store.config.json'))
+const packageJson = readJson(path.join(windowsRoot, 'package.json'))
+
+// Screenshots show the renderer; preload.js supplies its data.
+const UI_PATHS = ['windows/renderer', 'windows/preload.js']
+const SCREENSHOT_PATH = 'windows/store/screenshots'
+const MARKET_BY_LOCALE = { 'en-US': 'US', 'de-DE': 'DE', 'es-ES': 'ES', 'fr-FR': 'FR' }
+const PNG_SIGNATURE = '89504e470d0a1a0a'
+const CATALOG_URL = 'https://displaycatalog.mp.microsoft.com/v7.0/products'
+
+function readJson(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    console.error(`Could not read ${path.relative(repoRoot, file)}: ${error.message}`)
+    process.exit(1)
+  }
+}
+
+function git(args, { raw = false } = {}) {
+  const result = spawnSync('git', args, {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    maxBuffer: 8 * 1024 * 1024,
+  })
+  if (result.error || result.status !== 0) return null
+  return raw ? result.stdout : result.stdout.trim()
+}
+
+function pngSize(file) {
+  const header = Buffer.alloc(24)
+  const handle = fs.openSync(file, 'r')
+  try {
+    fs.readSync(handle, header, 0, header.length, 0)
+  } finally {
+    fs.closeSync(handle)
+  }
+  if (header.subarray(0, 8).toString('hex') !== PNG_SIGNATURE) return null
+  if (header.subarray(12, 16).toString('ascii') !== 'IHDR') return null
+  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) }
+}
+
+function megabytes(bytes) {
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+async function liveListings() {
+  const entries = []
+  for (const locale of APPX_LANGUAGES) {
+    const market = MARKET_BY_LOCALE[locale] || 'US'
+    const url = `${CATALOG_URL}?bigIds=${encodeURIComponent(store.storeId)}`
+      + `&market=${market}&languages=${locale.toLowerCase()}`
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': 'toolbox-store-screenshot-check' },
+        signal: AbortSignal.timeout(15000),
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const data = await response.json()
+      const product = data.Products && data.Products[0]
+      if (!product) throw new Error('no product in the response')
+      const localized = (product.LocalizedProperties && product.LocalizedProperties[0]) || {}
+      const screenshots = (localized.Images || []).filter(image => image.ImagePurpose === 'Screenshot')
+      const packages = (product.DisplaySkuAvailabilities || [])
+        .flatMap(entry => (entry.Sku && entry.Sku.Properties && entry.Sku.Properties.Packages) || [])
+      entries.push({
+        locale,
+        count: screenshots.length,
+        sizes: [...new Set(screenshots.map(image => `${image.Width} × ${image.Height}`))],
+        packageFullName: packages[0] ? packages[0].PackageFullName : null,
+      })
+    } catch (error) {
+      entries.push({ locale, error: error.message })
+    }
+  }
+  return entries
+}
+
+function parseVersion(packageFullName) {
+  const match = packageFullName && packageFullName.match(/^[^_]+_([\d.]+)_/)
+  return match ? match[1] : null
+}
+
+async function main() {
+  const live = process.argv.includes('--live')
+  if (!store.storeId) {
+    console.error('windows/store/store.config.json has no storeId; the Store page cannot be checked.')
+    process.exit(1)
+  }
+
+  const expected = []
+  for (const language of SCREENSHOT_LANGUAGES) {
+    for (const tab of SCREENSHOT_TABS) {
+      expected.push({
+        language,
+        relative: path.join(language, `${language}-${tab.name}.png`),
+      })
+    }
+  }
+
+  const problems = []
+  const reviews = []
+  const notes = []
+  let bytes = 0
+  let present = 0
+
+  for (const item of expected) {
+    const file = path.join(screenshotRoot, item.relative)
+    if (!fs.existsSync(file)) {
+      problems.push(`missing: ${path.join(SCREENSHOT_PATH, item.relative)}`)
+      continue
+    }
+    const size = pngSize(file)
+    if (!size) {
+      problems.push(`not a readable PNG: ${path.join(SCREENSHOT_PATH, item.relative)}`)
+      continue
+    }
+    present += 1
+    bytes += fs.statSync(file).size
+    if (size.width !== SCREENSHOT_VIEWPORT.width || size.height !== SCREENSHOT_VIEWPORT.height) {
+      problems.push(
+        `${path.join(SCREENSHOT_PATH, item.relative)} is ${size.width} × ${size.height}, `
+        + `expected ${SCREENSHOT_VIEWPORT.width} × ${SCREENSHOT_VIEWPORT.height}`
+      )
+    }
+  }
+
+  const expectedFiles = new Set(expected.map(item => item.relative))
+  if (fs.existsSync(screenshotRoot)) {
+    for (const entry of fs.readdirSync(screenshotRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory()) {
+        problems.push(`unexpected file: ${path.join(SCREENSHOT_PATH, entry.name)}`)
+        continue
+      }
+      for (const name of fs.readdirSync(path.join(screenshotRoot, entry.name))) {
+        const relative = path.join(entry.name, name)
+        if (!expectedFiles.has(relative)) {
+          problems.push(`unexpected file: ${path.join(SCREENSHOT_PATH, relative)}`)
+        }
+      }
+    }
+  }
+
+  const gitAvailable = git(['rev-parse', '--is-inside-work-tree']) === 'true'
+  const commits = []
+  if (gitAvailable) {
+    for (const item of expected) {
+      const file = path.join(screenshotRoot, item.relative)
+      if (!fs.existsSync(file)) continue
+      const output = git([
+        'log', '-1', '--format=%h%x00%ct%x00%ad', '--date=short', '--',
+        path.relative(repoRoot, file),
+      ])
+      if (!output) {
+        notes.push(`not tracked by git: ${path.join(SCREENSHOT_PATH, item.relative)}`)
+        continue
+      }
+      const [hash, timestamp, date] = output.split('\u0000')
+      commits.push({ hash, timestamp: Number(timestamp), date })
+    }
+  } else {
+    notes.push('git is not available; the UI comparison was skipped')
+  }
+
+  commits.sort((a, b) => a.timestamp - b.timestamp)
+  const oldest = commits[0]
+  const hashes = [...new Set(commits.map(commit => commit.hash))]
+
+  let uiCommits = []
+  let uncommitted = []
+  if (gitAvailable && oldest) {
+    const log = git([
+      `--since=@${oldest.timestamp}`, '--format=%h%x00%ad%x00%s', '--date=short', '--',
+      ...UI_PATHS.filter(uiPath => fs.existsSync(path.join(repoRoot, uiPath))),
+    ])
+    if (log) {
+      uiCommits = log.split('\n').filter(Boolean).map(line => {
+        const [hash, date, subject] = line.split('\u0000')
+        return { hash, date, subject }
+      })
+    }
+
+    // -z keeps the two-character status prefix intact; trimming the output
+    // would remove the leading space of the first entry.
+    const status = git(['status', '--porcelain', '-z', '--', ...UI_PATHS, SCREENSHOT_PATH], { raw: true })
+    if (status) {
+      uncommitted = status.split('\u0000').filter(Boolean).map(entry => entry.slice(3))
+    }
+  }
+
+  const dirtyUi = uncommitted.filter(entry => !entry.startsWith(SCREENSHOT_PATH))
+  const dirtyScreenshots = uncommitted.filter(entry => entry.startsWith(SCREENSHOT_PATH))
+  if (uiCommits.length) {
+    reviews.push(`${uiCommits.length} UI commit(s) after the screenshots were captured`)
+  }
+  if (dirtyUi.length) reviews.push('uncommitted UI changes')
+
+  let listings = []
+  if (live) {
+    listings = await liveListings()
+    for (const entry of listings) {
+      if (entry.error) continue
+      const expectedSize = `${SCREENSHOT_VIEWPORT.width} × ${SCREENSHOT_VIEWPORT.height}`
+      if (entry.count !== expected.length / SCREENSHOT_LANGUAGES.length) {
+        reviews.push(`${entry.locale} lists ${entry.count} screenshots, expected ${SCREENSHOT_TABS.length}`)
+      } else if (entry.sizes.length !== 1 || entry.sizes[0] !== expectedSize) {
+        reviews.push(`${entry.locale} screenshots are ${entry.sizes.join(', ')}, expected ${expectedSize}`)
+      }
+    }
+    if (listings.some(entry => entry.error)) {
+      notes.push('some live listings could not be read; see the lines above')
+    }
+  }
+
+  console.log('Microsoft Store screenshots')
+  console.log(`  Store:    ${store.storeId} – ${store.displayName || packageJson.productName}`)
+  console.log(`  Folder:   ${SCREENSHOT_PATH}`)
+  console.log(
+    `  Expected: ${SCREENSHOT_LANGUAGES.length} languages (${SCREENSHOT_LANGUAGES.join(', ')}) `
+    + `× ${SCREENSHOT_TABS.length} motifs at ${SCREENSHOT_VIEWPORT.width} × ${SCREENSHOT_VIEWPORT.height}`
+  )
+  console.log('')
+  console.log('Local set')
+  console.log(`  Files:    ${present}/${expected.length} present, ${megabytes(bytes)}${present === expected.length ? ', sizes OK' : ''}`)
+
+  if (oldest) {
+    console.log(`  Oldest:   ${oldest.hash} ${oldest.date}`)
+    if (hashes.length > 1) {
+      console.log(`  Mixed:    ${hashes.length} commits; ${hashes.join(', ')}`)
+    } else {
+      console.log(`  Source:   all files from this commit`)
+    }
+  }
+
+  if (uiCommits.length) {
+    console.log(`  UI since: ${uiCommits.length} commit(s) after the capture`)
+    for (const commit of uiCommits) {
+      console.log(`              ${commit.hash} ${commit.date} ${commit.subject}`)
+    }
+  } else if (gitAvailable && oldest) {
+    console.log(`  UI since: none in ${UI_PATHS.join(', ')}`)
+  }
+  if (dirtyUi.length) {
+    console.log(`  Uncommitted UI changes:`)
+    for (const entry of dirtyUi) console.log(`              ${entry}`)
+  }
+  if (dirtyScreenshots.length) {
+    console.log(`  Uncommitted screenshots: ${dirtyScreenshots.length} path(s)`)
+  }
+  for (const note of notes) console.log(`  Note:     ${note}`)
+
+  if (live) {
+    console.log('')
+    console.log('Live Store catalog')
+    for (const entry of listings) {
+      if (entry.error) {
+        console.log(`  ${entry.locale.padEnd(6)} could not be read: ${entry.error}`)
+      } else {
+        console.log(`  ${entry.locale.padEnd(6)} ${entry.count} screenshots at ${entry.sizes.join(', ') || 'unknown size'}`)
+      }
+    }
+    const packageFullName = listings.map(entry => entry.packageFullName).find(Boolean)
+    if (packageFullName) {
+      console.log(`  Package: ${packageFullName} (repository: ${packageJson.version})`)
+    }
+    console.log('  Note:    the Store re-encodes uploads; this checks count and size, not the motifs.')
+  }
+
+  console.log('')
+  if (problems.length) {
+    console.log(`Verdict: FAIL – ${problems.length} problem(s)`)
+    for (const problem of problems) console.log(`  ${problem}`)
+  } else if (reviews.length) {
+    console.log(`Verdict: REVIEW – re-render the set on Windows and compare the motifs before submitting`)
+    for (const review of reviews) console.log(`  ${review}`)
+  } else {
+    console.log('Verdict: UP TO DATE – the local set matches the current UI and its size requirements')
+  }
+  console.log('')
+  console.log('Re-render on Windows: cd windows && node_modules/.bin/electron scripts/capture-store-screenshots.js')
+
+  process.exitCode = problems.length || reviews.length ? 1 : 0
+}
+
+main().catch(error => {
+  console.error(`Error: ${error.message}`)
+  process.exit(1)
+})
