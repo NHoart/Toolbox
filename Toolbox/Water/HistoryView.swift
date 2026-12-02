@@ -7,11 +7,17 @@ struct HistoryView: View {
     @AppStorage(WaterStore.Key.goal, store: WaterStore.defaults) private var goal = 2000
     @State private var days: [WaterStore.DayEntry] = []
 
-    private var average: Int {
-        days.isEmpty ? 0 : days.map(\.ml).reduce(0, +) / days.count
+    private var stats: WaterStore.Statistics {
+        WaterStore.statistics(of: days, goal: goal)
     }
-    private var daysReached: Int { days.filter { $0.ml >= goal }.count }
-    private var best: Int { days.map(\.ml).max() ?? 0 }
+
+    private var goalReachedText: LocalizedStringKey {
+        let count = stats.trackedDays.count
+        if count == 1 {
+            return "\(stats.goalsReached) of \(count) day"
+        }
+        return "\(stats.goalsReached) of \(count) days"
+    }
 
     var body: some View {
         NavigationStack {
@@ -41,20 +47,29 @@ struct HistoryView: View {
                     Text("Green = daily goal reached. Dashed line = goal (\(goal) ml).")
                 }
 
-                Section("Statistics") {
-                    statRow("Average", "\(average) ml")
-                    statRow("Goal reached", "\(daysReached) of \(days.count) days")
-                    statRow("Best day", "\(best) ml")
+                Section {
+                    statRow("Average", "\(stats.averageML) ml")
+                    statRow("Goal reached", goalReachedText)
+                    statRow("Best day", "\(stats.bestML) ml")
+                } header: {
+                    Text("Statistics")
+                } footer: {
+                    Text("Only days with an entry are counted.")
                 }
 
                 Section("Days") {
-                    ForEach(days.reversed()) { d in
-                        HStack {
-                            Text(d.date, format: .dateTime.weekday(.abbreviated).day().month())
-                            Spacer()
-                            Text("\(d.ml) ml").monospacedDigit()
-                            Image(systemName: d.ml >= goal ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(d.ml >= goal ? .green : .secondary)
+                    if stats.trackedDays.isEmpty {
+                        Text("No entries yet.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(stats.trackedDays.reversed()) { d in
+                            HStack {
+                                Text(d.date, format: .dateTime.weekday(.abbreviated).day().month())
+                                Spacer()
+                                Text("\(d.ml) ml").monospacedDigit()
+                                Image(systemName: d.ml >= goal ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(d.ml >= goal ? .green : .secondary)
+                            }
                         }
                     }
                 }
@@ -74,7 +89,7 @@ struct HistoryView: View {
         }
     }
 
-    private func statRow(_ title: LocalizedStringKey, _ value: String) -> some View {
+    private func statRow(_ title: LocalizedStringKey, _ value: LocalizedStringKey) -> some View {
         HStack {
             Text(title)
             Spacer()

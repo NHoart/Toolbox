@@ -65,7 +65,7 @@ The app is split into tabs:
 | Tab | Description |
 | --- | --- |
 | **Today** | Water tracker: progress ring, quick pick for glass and bottle, custom amount (1–10,000 ml) and “Undo” for the last entry. |
-| **History** | Chart of the last 30 days (Charts) with the daily goal, average, number of goals reached and the best day. |
+| **History** | Chart of the last 30 days (Charts) with the daily goal, average, number of goals reached and the best day; days without an entry stay out of the statistics. |
 | **Units** | Conversion between MB/GB and Mbit/MB. |
 | **Counter** | Manual counter with plus/minus, undo, reset, auto-count mode (1–100 steps per second), haptic and sound feedback plus named, saved counter values in a sidebar. |
 | **Download time** | Estimated download duration from file size and speed (Mbit/s or MB/s). |

@@ -41,6 +41,33 @@ enum WaterStore {
         let date: Date
         let ml: Int
         var id: Date { date }
+
+        /// Whether water was logged that day. `lastDays` fills every other day
+        /// with 0, so a 0 amount marks a day without an entry.
+        var hasEntry: Bool { ml > 0 }
+    }
+
+    /// Statistics over a range of days, counted only on days with an entry.
+    struct Statistics {
+        /// The days that were actually tracked, oldest first.
+        let trackedDays: [DayEntry]
+        let averageML: Int
+        let goalsReached: Int
+        let bestML: Int
+    }
+
+    /// Aggregates the given days for the history page. Days without an entry
+    /// are left out of every value, so a skipped day cannot pull the average
+    /// down or count as a missed goal.
+    static func statistics(of days: [DayEntry], goal: Int) -> Statistics {
+        let tracked = days.filter(\.hasEntry)
+        let total = tracked.reduce(0) { $0 + $1.ml }
+        return Statistics(
+            trackedDays: tracked,
+            averageML: tracked.isEmpty ? 0 : total / tracked.count,
+            goalsReached: tracked.filter { $0.ml >= goal }.count,
+            bestML: tracked.map(\.ml).max() ?? 0
+        )
     }
 
     static var glassML: Int {

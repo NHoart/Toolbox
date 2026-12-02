@@ -240,27 +240,41 @@ function renderToday() {
 
 // ------------------------------------------------------------------ Verlauf
 
+// Days without an entry stay out of every statistic and get no bar in the
+// chart: as 0 ml they would drag the average down.
+const hasWaterEntry = day => day.ml > 0
+
 function renderHistory() {
   if (!state) return
-  const days = state.water.days
+  const tracked = state.water.days.filter(hasWaterEntry)
   const goal = Math.max(state.water.goal, 1)
-  const total = days.reduce((sum, day) => sum + day.ml, 0)
+  const total = tracked.reduce((sum, day) => sum + day.ml, 0)
+  const best = tracked.reduce((value, day) => Math.max(value, day.ml), 0)
 
-  $('histAvg').textContent = `${formatInteger(Math.round(total / Math.max(days.length, 1)))} ml`
+  $('histAvg').textContent = `${formatInteger(Math.round(total / Math.max(tracked.length, 1)))} ml`
   $('histReached').textContent = T('{reached} von {total}', {
-    reached: days.filter(day => day.ml >= goal).length,
-    total: days.length,
+    reached: tracked.filter(day => day.ml >= goal).length,
+    total: tracked.length,
   })
-  $('histBest').textContent = `${formatInteger(Math.max(0, ...days.map(day => day.ml)))} ml`
+  $('histReachedLabel').textContent = T(tracked.length === 1 ? 'Tag' : 'Tagen')
+  $('histBest').textContent = `${formatInteger(best)} ml`
 
-  renderDayList(days, goal)
+  renderDayList(tracked, goal)
 }
 
-function renderDayList(days, goal) {
+function renderDayList(trackedDays, goal) {
   const list = $('dayList')
   list.replaceChildren()
 
-  for (const day of [...days].reverse()) {
+  if (trackedDays.length === 0) {
+    const empty = document.createElement('div')
+    empty.className = 'day-empty'
+    empty.textContent = T('Noch keine Einträge.')
+    list.append(empty)
+    return
+  }
+
+  for (const day of [...trackedDays].reverse()) {
     const row = document.createElement('div')
     row.className = 'day-row'
 
@@ -348,21 +362,24 @@ function drawChart() {
   for (let index = 0; index < days.length; index += 1) {
     const day = days[index]
     const x = padding.left + slot * index + (slot - barWidth) / 2
-    const top = yFor(day.ml)
-    const barHeight = Math.max(day.ml > 0 ? 2 : 1, baseline - top)
 
-    const gradient = ctx.createLinearGradient(0, top, 0, baseline)
-    if (day.ml >= goal) {
-      gradient.addColorStop(0, '#5fe3a8')
-      gradient.addColorStop(1, '#33d4ed')
-    } else {
-      gradient.addColorStop(0, 'rgba(74, 163, 255, 0.95)')
-      gradient.addColorStop(1, 'rgba(74, 163, 255, 0.28)')
+    if (hasWaterEntry(day)) {
+      const top = yFor(day.ml)
+      const barHeight = Math.max(2, baseline - top)
+
+      const gradient = ctx.createLinearGradient(0, top, 0, baseline)
+      if (day.ml >= goal) {
+        gradient.addColorStop(0, '#5fe3a8')
+        gradient.addColorStop(1, '#33d4ed')
+      } else {
+        gradient.addColorStop(0, 'rgba(74, 163, 255, 0.95)')
+        gradient.addColorStop(1, 'rgba(74, 163, 255, 0.28)')
+      }
+      ctx.fillStyle = gradient
+      ctx.beginPath()
+      ctx.roundRect(x, top, barWidth, barHeight, 3)
+      ctx.fill()
     }
-    ctx.fillStyle = gradient
-    ctx.beginPath()
-    ctx.roundRect(x, top, barWidth, barHeight, 3)
-    ctx.fill()
 
     if (index % 7 === 0 || (index === days.length - 1 && index - lastLabeledIndex >= 4)) {
       ctx.fillStyle = label

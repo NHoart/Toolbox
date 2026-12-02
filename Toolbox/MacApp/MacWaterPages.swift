@@ -354,34 +354,43 @@ struct MacHistoryPage: View {
     @AppStorage(WaterStore.Key.goal, store: WaterStore.defaults) private var goal = 2000
     @State private var days: [WaterStore.DayEntry] = []
 
-    private var average: Int {
-        days.isEmpty ? 0 : days.map(\.ml).reduce(0, +) / days.count
+    private var stats: WaterStore.Statistics {
+        WaterStore.statistics(of: days, goal: goal)
     }
-    private var daysReached: Int { days.filter { $0.ml >= goal }.count }
-    private var best: Int { days.map(\.ml).max() ?? 0 }
+
+    private var daysLabel: LocalizedStringKey {
+        stats.trackedDays.count == 1 ? "day" : "days"
+    }
 
     var body: some View {
         MacPage(title: "History",
                 subtitle: "The last 30 days at a glance",
                 showSettings: $showSettings) {
-            HStack(spacing: 16) {
-                MacMetricTile(title: "Average",
-                              value: "\(average) ml",
-                              detail: "per day",
-                              systemImage: "chart.line.uptrend.xyaxis",
-                              tint: MacTheme.accent)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 16) {
+                    MacMetricTile(title: "Average",
+                                  value: "\(stats.averageML) ml",
+                                  detail: "per day",
+                                  systemImage: "chart.line.uptrend.xyaxis",
+                                  tint: MacTheme.accent)
 
-                MacMetricTile(title: "Goal reached",
-                              value: "\(daysReached) of \(days.count)",
-                              detail: "days",
-                              systemImage: "checkmark.seal.fill",
-                              tint: MacTheme.mint)
+                    MacMetricTile(title: "Goal reached",
+                                  value: String(localized: "\(stats.goalsReached) of \(stats.trackedDays.count)"),
+                                  detail: daysLabel,
+                                  systemImage: "checkmark.seal.fill",
+                                  tint: MacTheme.mint)
 
-                MacMetricTile(title: "Best day",
-                              value: "\(best) ml",
-                              detail: "Maximum",
-                              systemImage: "trophy.fill",
-                              tint: MacTheme.amber)
+                    MacMetricTile(title: "Best day",
+                                  value: "\(stats.bestML) ml",
+                                  detail: "Maximum",
+                                  systemImage: "trophy.fill",
+                                  tint: MacTheme.amber)
+                }
+
+                Text("Only days with an entry are counted.")
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 4)
             }
 
             chartCard
@@ -449,30 +458,37 @@ struct MacHistoryPage: View {
         VStack(alignment: .leading, spacing: 12) {
             MacCardHeader(title: "DAYS", systemImage: "calendar", tint: MacTheme.violet)
 
-            VStack(spacing: 0) {
-                ForEach(Array(days.reversed().enumerated()), id: \.element.id) { index, day in
-                    HStack(spacing: 12) {
-                        Text(day.date, format: .dateTime.weekday(.abbreviated).day().month())
-                            .font(.system(size: 12, weight: .medium))
-                            .frame(width: 108, alignment: .leading)
+            if stats.trackedDays.isEmpty {
+                Text("No entries yet.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 4)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(stats.trackedDays.reversed().enumerated()), id: \.element.id) { index, day in
+                        HStack(spacing: 12) {
+                            Text(day.date, format: .dateTime.weekday(.abbreviated).day().month())
+                                .font(.system(size: 12, weight: .medium))
+                                .frame(width: 108, alignment: .leading)
 
-                        Text("\(day.ml) ml")
-                            .font(.system(size: 12, weight: .medium, design: .rounded))
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            Text("\(day.ml) ml")
+                                .font(.system(size: 12, weight: .medium, design: .rounded))
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
 
-                        Spacer()
+                            Spacer()
 
-                        Image(systemName: day.ml >= goal ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(day.ml >= goal ? MacTheme.mint : Color.secondary.opacity(0.45))
-                    }
-                    .padding(.vertical, 8)
+                            Image(systemName: day.ml >= goal ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(day.ml >= goal ? MacTheme.mint : Color.secondary.opacity(0.45))
+                        }
+                        .padding(.vertical, 8)
 
-                    if index < days.count - 1 {
-                        Rectangle()
-                            .fill(Color.primary.opacity(0.06))
-                            .frame(height: 1)
+                        if index < stats.trackedDays.count - 1 {
+                            Rectangle()
+                                .fill(Color.primary.opacity(0.06))
+                                .frame(height: 1)
+                        }
                     }
                 }
             }
