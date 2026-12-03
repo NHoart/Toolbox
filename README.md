@@ -8,8 +8,6 @@ The screenshots show the English interface; German, Spanish and French are avail
 
 ![Today: water tracker with progress ring and quick picks](docs/screenshots/today.png)
 
-![History: chart of the last 30 days](docs/screenshots/history.png)
-
 ![Units: conversion between MB/GB and Mbit/MB](docs/screenshots/units.png)
 
 ![Counter with plus, minus, undo and saved counter values](docs/screenshots/counter.png)

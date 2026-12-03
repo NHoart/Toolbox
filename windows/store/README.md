@@ -482,10 +482,11 @@ changed to the singular at zero; only `fr/fr-02-history.png` changed, the other
 repeated runs produce identical images.
 
 `capture-store-screenshots.js` writes `manifest.json` next to the images with a
-SHA-256 of the Windows interface (`windows/renderer`, `windows/preload.js`) and
-of every image. The checker compares both, so a re-rendered set no longer looks
-stale just because an image is byte-identical to an older commit. The French
-zero-day wording is fixed; the empty state now reads “0 sur 0 jour”.
+SHA-256 of the Windows interface (`windows/renderer`, `windows/preload.js`,
+`windows/src/store.js`, `windows/src/protocol.js`) and of every image. The
+checker compares both, so a re-rendered set no longer looks stale just because
+an image is byte-identical to an older commit. The French zero-day wording is
+fixed; the empty state now reads “0 sur 0 jour”.
 
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
