@@ -26,14 +26,16 @@ submitted.
 3 December 2026; the live version remains 3.7.5 until the new AppX is
 submitted.
 
-- Package: `Toolbox-3.7.7.appx`, version `3.7.7.0`, x64, 156 MB
-- Workflow: the `v3.7.7` tag run; the checksum is recorded after the build
+- Package: `Toolbox-3.7.7.appx`, version `3.7.7.0`, x64, 156.2 MB
+- SHA256: `42970e4dfa4873ff41c9b7b8b623d3961d17ae9fcbd9f2387fa58731548af0c3`
+- Workflow run `47114149334` from the `v3.7.7` tag (commit `336d626`),
+  3 Dec 2026
 - Content: days without an entry no longer count in the water statistics, the
   day list shows an empty state instead of 30 rows with 0 ml, and French shows
   “0 sur 0 jour” instead of “0 sur 0 jours”
 - Store screenshots re-rendered for 3.7.7 and recorded in a capture manifest;
   only the French history image changed
-- Local copy: `build/store/v3.7.7/Toolbox-3.7.7.appx`
+- Local copy: `build/release-verify/v3.7.7/appx/Toolbox-3.7.7.appx`
 
 **3.7.6 was built but never submitted:** `Toolbox-3.7.6.appx` (version
 `3.7.6.0`, SHA256
@@ -85,6 +87,7 @@ supersedes it.
 
 | Version | Package | Workflow run | SHA256 |
 | --- | --- | --- | --- |
+| 3.7.7 | `Toolbox-3.7.7.appx`, `3.7.7.0` | `47114149334` (3 Dec 2026) | `42970e4dfa4873ff41c9b7b8b623d3961d17ae9fcbd9f2387fa58731548af0c3` |
 | 3.7.6 | `Toolbox-3.7.6.appx`, `3.7.6.0` | `47000294108` (3 Dec 2026) | `fb4992ed975bc672ae5cad4feb2b732c8b5d516992a335b68ac158d8493b9176` |
 | 3.7.5 | `Toolbox-3.7.5.appx`, `3.7.5.0` | `46139026803` (28 Nov 2026) | `4190fc136a5291c2b4e56cc2dc0fa5f3cbd97ff5294cfd86f23a1f4088e6b85b` |
 | 3.7.4 | `Toolbox-3.7.4.appx`, `3.7.4.0` | `46014096867` (27 Nov 2026) | `b667707c43085a9c8d29369ff30a9a72bfd3a7960f07c54b06e021ac92677c1e` |
@@ -122,6 +125,7 @@ yet submitted. Remaining:
 | 29 Nov 2026 | Submission 4 (3.7.3) confirmed live; Submission 5 (`1152921505702542254`) submitted with `Toolbox-3.7.5.appx` and in certification |
 | 29 Nov 2026 | Submission 5 passed certification and 3.7.5 published |
 | 3 Dec 2026 | 3.7.6 released; `Toolbox-3.7.6.appx` built (run `47000294108`, checksum verified); history screenshots re-rendered |
+| 3 Dec 2026 | 3.7.7 released; `Toolbox-3.7.7.appx` built (run `47114149334`, checksum verified); French history screenshot and capture manifest updated |
 
 ### Checks performed
 
@@ -147,6 +151,16 @@ yet submitted. Remaining:
   matches `latest.yml`, AppX SHA-256 and manifest)
 - Store screenshots re-rendered on 3 Dec 2026: 20 of 24 images were
   byte-identical to the accepted set; only the four history images changed
+- GitHub Actions runs `47114149142` (macOS DMG), `47114149174` (Windows
+  Installer) and `47114149334` (Store AppX): **success** for 3.7.7
+- `node scripts/verify-release.js v3.7.7`: **PASS** (DMG valid, EXE SHA-512
+  matches `latest.yml`, AppX SHA-256 and manifest)
+- AppX 3.7.7 SHA256 matches `SHA256SUMS.txt`; manifest identity
+  `NHoartApps.ToolboxforWindows`, version `3.7.7.0`, x64, four languages with
+  `en-US` first, capabilities `runFullTrust` and `privateNetworkClientServer`
+- 3.7.7 Store screenshots: the checker reports **UP TO DATE** with the capture
+  manifest; only `fr/fr-02-history.png` changed (77 pixels, the removed “s”)
+- Windows `npm test`: **55/55 passed**; `npm run smoke:sync`: passed
 
 ## One-time setup
 
@@ -494,8 +508,8 @@ all four languages; the live listing keeps the older set until the corrected
 submission passes certification.
 
 The **package languages** in `windows/package.json` are `en-US`, `de-DE`,
-`es-ES` and `fr-FR`. The 3.7.5 AppX `Toolbox-3.7.5.appx` declares the same four
-languages in its `AppxManifest.xml`, with `en-US` listed first, and it adds the
+`es-ES` and `fr-FR`. The 3.7.7 AppX `Toolbox-3.7.7.appx` declares the same four
+languages in its `AppxManifest.xml`, with `en-US` listed first, and it keeps the
 manual language choice.
 
 ### Pricing and availability
@@ -627,6 +641,9 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] Re-render the Store screenshots for 3.7.6 (only the history motif changed)
 - [x] 3.7.6 was built but not submitted; 3.7.7 supersedes it
 - [x] Prepare the 3.7.7 "What's new" texts in all four languages
-- [ ] After the 3.7.7 release, build `Toolbox-3.7.7.appx`, paste the 3.7.7
-      "What's new" texts and the re-rendered screenshots into the four Store
-      listings and submit
+- [x] Build `Toolbox-3.7.7.appx` from the `v3.7.7` tag (run `47114149334`,
+      checksum verified) and record it in the capture manifest
+- [x] Re-render the Store screenshots for 3.7.7 (only the French history motif
+      changed)
+- [ ] Upload `Toolbox-3.7.7.appx`, paste the 3.7.7 "What's new" texts and the
+      re-rendered screenshots into the four Store listings and submit
