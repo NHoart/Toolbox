@@ -5,9 +5,15 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { APPX_LANGUAGES } = require('../scripts/appx-languages')
+const {
+  SCREENSHOT_LANGUAGES,
+  SCREENSHOT_TABS,
+  SCREENSHOT_VIEWPORT,
+} = require('../scripts/store-screenshot-set')
 
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'))
 const rendererDir = path.join(__dirname, '..', 'renderer')
+const manifestFile = path.join(__dirname, '..', 'store', 'screenshots', 'manifest.json')
 
 test('AppX build declares the four Store languages', () => {
   assert.deepEqual(APPX_LANGUAGES, ['en-US', 'de-DE', 'es-ES', 'fr-FR'])
@@ -52,6 +58,26 @@ test('the Store build removes the Updates section from Settings', () => {
   assert.match(app, /const card = \$\('updateCard'\)/)
   assert.match(app, /if \(updateState\.storeManaged\) \{\s*if \(card\) card\.remove\(\)\s*return\s*\}/)
   assert.match(app, /if \(card\) card\.hidden = false/)
+})
+
+test('The Store screenshot manifest covers the complete set', () => {
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
+  const expected = []
+  for (const language of SCREENSHOT_LANGUAGES) {
+    for (const tab of SCREENSHOT_TABS) {
+      expected.push(`${language}/${language}-${tab.name}.png`)
+    }
+  }
+
+  assert.deepEqual(Object.keys(manifest.screenshots).sort(), expected.sort())
+  assert.deepEqual(manifest.viewport, {
+    width: SCREENSHOT_VIEWPORT.width,
+    height: SCREENSHOT_VIEWPORT.height,
+  })
+  assert.match(manifest.ui.sha256, /^[0-9a-f]{64}$/)
+  for (const hash of Object.values(manifest.screenshots)) {
+    assert.match(hash, /^[0-9a-f]{64}$/)
+  }
 })
 
 test('Store-only update copy is gone from every translation', () => {

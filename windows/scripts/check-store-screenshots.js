@@ -9,8 +9,12 @@
 //   node windows/scripts/check-store-screenshots.js --live
 //
 // Exits with 1 when files are missing or the UI changed after the capture, so
-// the check can gate a Store submission. The Store re-encodes uploaded images,
-// so the live check compares count and dimensions, not image bytes.
+// the check can gate a Store submission. The capture script writes a manifest
+// with a hash of the interface and of every image; that separates a
+// re-rendered set from a stale one even when images are byte-identical to an
+// older commit. Without a manifest the checker falls back to git history.
+// The Store re-encodes uploaded images, so the live check compares count and
+// dimensions, not image bytes.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -22,15 +26,16 @@ const {
   SCREENSHOT_TABS,
   SCREENSHOT_VIEWPORT,
 } = require('./store-screenshot-set')
+const { UI_PATHS_REPO, hashFile, hashUi } = require('./ui-hash')
 
 const windowsRoot = path.join(__dirname, '..')
 const repoRoot = path.join(windowsRoot, '..')
 const screenshotRoot = path.join(windowsRoot, 'store', 'screenshots')
+const manifestFile = path.join(screenshotRoot, 'manifest.json')
 const store = readJson(path.join(windowsRoot, 'store', 'store.config.json'))
 const packageJson = readJson(path.join(windowsRoot, 'package.json'))
 
-// Screenshots show the renderer; preload.js supplies its data.
-const UI_PATHS = ['windows/renderer', 'windows/preload.js']
+const UI_PATHS = UI_PATHS_REPO
 const SCREENSHOT_PATH = 'windows/store/screenshots'
 const MARKET_BY_LOCALE = { 'en-US': 'US', 'de-DE': 'DE', 'es-ES': 'ES', 'fr-FR': 'FR' }
 const PNG_SIGNATURE = '89504e470d0a1a0a'
@@ -70,6 +75,12 @@ function pngSize(file) {
 
 function megabytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function capturedAt(value) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return String(value || 'unknown date')
+  return `${date.toISOString().replace('T', ' ').slice(0, 16)} UTC`
 }
 
 async function liveListings() {
@@ -157,6 +168,7 @@ async function main() {
   if (fs.existsSync(screenshotRoot)) {
     for (const entry of fs.readdirSync(screenshotRoot, { withFileTypes: true })) {
       if (!entry.isDirectory()) {
+        if (entry.name === 'manifest.json') continue
         problems.push(`unexpected file: ${path.join(SCREENSHOT_PATH, entry.name)}`)
         continue
       }
@@ -169,9 +181,61 @@ async function main() {
     }
   }
 
+  // The manifest ties the images to the interface they were rendered from.
+  // Without it, fall back to the commit history of the image files.
+  let manifest = null
+  if (fs.existsSync(manifestFile)) {
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
+    } catch (error) {
+      reviews.push(`the capture manifest is not valid JSON: ${error.message}`)
+    }
+  }
+
+  let manifestUiMatches = false
+  if (manifest) {
+    const recordedHash = manifest.ui && manifest.ui.sha256
+    manifestUiMatches = recordedHash === hashUi()
+    if (!manifestUiMatches) {
+      reviews.push(`the UI changed since the screenshots were captured (${capturedAt(manifest.capturedAt)})`)
+    }
+    if (!manifest.viewport
+        || manifest.viewport.width !== SCREENSHOT_VIEWPORT.width
+        || manifest.viewport.height !== SCREENSHOT_VIEWPORT.height) {
+      const recorded = manifest.viewport
+        ? `${manifest.viewport.width} × ${manifest.viewport.height}`
+        : 'no viewport'
+      reviews.push(
+        `the capture manifest records ${recorded}, `
+        + `expected ${SCREENSHOT_VIEWPORT.width} × ${SCREENSHOT_VIEWPORT.height}`
+      )
+    }
+
+    const recordedFiles = manifest.screenshots || {}
+    const recordedKeys = new Set()
+    for (const item of expected) {
+      const key = item.relative.split(path.sep).join('/')
+      recordedKeys.add(key)
+      const file = path.join(screenshotRoot, item.relative)
+      if (!fs.existsSync(file)) continue
+      if (!recordedFiles[key]) {
+        reviews.push(`${path.join(SCREENSHOT_PATH, item.relative)} is missing from the capture manifest`)
+      } else if (recordedFiles[key] !== hashFile(file)) {
+        reviews.push(`${path.join(SCREENSHOT_PATH, item.relative)} differs from the capture manifest`)
+      }
+    }
+    for (const key of Object.keys(recordedFiles)) {
+      if (!recordedKeys.has(key)) {
+        reviews.push(`the capture manifest lists an unknown screenshot: ${key}`)
+      }
+    }
+  } else if (fs.existsSync(screenshotRoot)) {
+    notes.push('no capture manifest; comparing with the committed screenshots')
+  }
+
   const gitAvailable = git(['rev-parse', '--is-inside-work-tree']) === 'true'
   const commits = []
-  if (gitAvailable) {
+  if (gitAvailable && !manifest) {
     for (const item of expected) {
       const file = path.join(screenshotRoot, item.relative)
       if (!fs.existsSync(file)) continue
@@ -186,7 +250,7 @@ async function main() {
       const [hash, timestamp, date] = output.split('\u0000')
       commits.push({ hash, timestamp: Number(timestamp), date })
     }
-  } else {
+  } else if (!gitAvailable) {
     notes.push('git is not available; the UI comparison was skipped')
   }
 
@@ -197,17 +261,19 @@ async function main() {
   let uiChanges = []
   let uiSummary = ''
   let uncommitted = []
-  if (gitAvailable && oldest) {
+  if (gitAvailable) {
     // Compare trees instead of listing commits: a merge or a same-day commit
     // that does not change the UI would otherwise look like a stale capture.
-    const diff = git([
-      'diff', '--stat', oldest.hash, 'HEAD', '--',
-      ...UI_PATHS.filter(uiPath => fs.existsSync(path.join(repoRoot, uiPath))),
-    ])
-    if (diff) {
-      const lines = diff.split('\n').filter(Boolean).map(line => line.trim())
-      uiChanges = lines.filter(line => line.includes('|'))
-      uiSummary = lines.find(line => /\bfiles? changed\b/.test(line)) || ''
+    if (oldest && !manifest) {
+      const diff = git([
+        'diff', '--stat', oldest.hash, 'HEAD', '--',
+        ...UI_PATHS.filter(uiPath => fs.existsSync(path.join(repoRoot, uiPath))),
+      ])
+      if (diff) {
+        const lines = diff.split('\n').filter(Boolean).map(line => line.trim())
+        uiChanges = lines.filter(line => line.includes('|'))
+        uiSummary = lines.find(line => /\bfiles? changed\b/.test(line)) || ''
+      }
     }
 
     // -z keeps the two-character status prefix intact; trimming the output
@@ -256,21 +322,28 @@ async function main() {
   console.log('Local set')
   console.log(`  Files:    ${present}/${expected.length} present, ${megabytes(bytes)}${present === expected.length ? ', sizes OK' : ''}`)
 
-  if (oldest) {
+  if (manifest) {
+    console.log(`  Manifest: ${manifest.version || 'unknown version'}, captured ${capturedAt(manifest.capturedAt)}`)
+    if (manifestUiMatches) {
+      console.log(`  UI diff:  none since the capture in ${UI_PATHS.join(', ')}`)
+    } else {
+      console.log(`  UI diff:  changed since the capture in ${UI_PATHS.join(', ')}`)
+    }
+  } else if (oldest) {
     console.log(`  Oldest:   ${oldest.hash} ${oldest.date}`)
     if (hashes.length > 1) {
       console.log(`  Mixed:    ${hashes.length} commits; ${hashes.join(', ')}`)
     } else {
       console.log(`  Source:   all files from this commit`)
     }
-  }
 
-  if (uiChanges.length) {
-    console.log(`  UI diff:  ${uiChanges.length} file(s) changed since ${oldest.hash}`)
-    for (const line of uiChanges) console.log(`              ${line}`)
-    if (uiSummary) console.log(`              ${uiSummary}`)
-  } else if (gitAvailable && oldest) {
-    console.log(`  UI diff:  none since ${oldest.hash} in ${UI_PATHS.join(', ')}`)
+    if (uiChanges.length) {
+      console.log(`  UI diff:  ${uiChanges.length} file(s) changed since ${oldest.hash}`)
+      for (const line of uiChanges) console.log(`              ${line}`)
+      if (uiSummary) console.log(`              ${uiSummary}`)
+    } else {
+      console.log(`  UI diff:  none since ${oldest.hash} in ${UI_PATHS.join(', ')}`)
+    }
   }
   if (dirtyUi.length) {
     console.log(`  Uncommitted UI changes:`)
@@ -304,7 +377,7 @@ async function main() {
     console.log(`Verdict: FAIL – ${problems.length} problem(s)`)
     for (const problem of problems) console.log(`  ${problem}`)
   } else if (reviews.length) {
-    console.log(`Verdict: REVIEW – commit and re-render the set on Windows, then compare the motifs before submitting`)
+    console.log(`Verdict: REVIEW – re-render the set and compare the motifs before submitting`)
     for (const review of reviews) console.log(`  ${review}`)
   } else {
     console.log('Verdict: UP TO DATE – the local set matches the current UI and its size requirements')

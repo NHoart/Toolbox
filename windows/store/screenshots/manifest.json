@@ -1,0 +1,38 @@
+{
+  "version": "3.7.7",
+  "capturedAt": "2026-12-03T13:16:06.860Z",
+  "viewport": {
+    "width": 2464,
+    "height": 1648
+  },
+  "ui": {
+    "sha256": "6a5a958302ba0905860402900b398d648dc982506db985ae8fd5a4259a7cb1b7",
+    "fileCount": 6
+  },
+  "screenshots": {
+    "en/en-01-today.png": "ba25281299046839c9d4b40ffe112e1e8ee726860a1ff028ed3ef4f43b26cb90",
+    "en/en-02-history.png": "3e17d6a9290fe67d7dceed7d136662141870c8a0a81ebf0c77851f3895b39698",
+    "en/en-03-units.png": "5f0382e425c6e2db878bc17c4a976a86bb9f6c453be64f070268c23dcb890d43",
+    "en/en-04-counter.png": "8fa8581c268ae5bf7e30c216c96c6ac3d81299f4d99e1b8440c96baed4071004",
+    "en/en-05-download.png": "c5411e8de4239ea01dfca7fb5f82f74efbd9772419b55a89cd22815aa933bf71",
+    "en/en-06-energy.png": "0347fdec04fc900f7eac670ee75593c5c47208b9122cac5ed76690b44f7a5811",
+    "de/de-01-today.png": "1624a871c7f3fd2eab0538625a0fdc227246d705984eb90665e6cae4342338bf",
+    "de/de-02-history.png": "af20fc4844a48b684ae163afd81ecb075fab9e024bc6215299f2ad6ef65738a4",
+    "de/de-03-units.png": "888f32d3618b558fd513cd3e822907586a5d48e6e95586cac7b134118899dad5",
+    "de/de-04-counter.png": "c42d4a9eec970e0b1b28bd4596f62e9685ca1dcd4e5369b7b1a34161645b592a",
+    "de/de-05-download.png": "4644a77ad6e2d3592be577e3761d7163934d4960883f55d76c3b62d0aa1e444a",
+    "de/de-06-energy.png": "dc8ac8730222d00fc437803847d5954cb03ae5e9a329fbd029250e93e7074fb3",
+    "es/es-01-today.png": "fbf826d48ab221de2c76183c3ebc6819ee3fa38171778d37b1b889e045a30585",
+    "es/es-02-history.png": "a4055d4492140d4b6a1a036ea0018059fcda178184ee4fa3f09a29dd43cd0db6",
+    "es/es-03-units.png": "fdb970fc9785dd6b0f4d3c2a62df4928f0dbf7275cfe2ae1514e953b1ceb0b00",
+    "es/es-04-counter.png": "70f3eb53d977eac22fe342a6df6d43712e189911b2d838384cfb6410d257b05a",
+    "es/es-05-download.png": "110b6cbace13a6b78be19c186033efec98ad43a5f7a1b5ff7cf21ade2e27d98a",
+    "es/es-06-energy.png": "a68c3a4cb991bb45e74bc9a2204fef96216cf67e1a912c5d31490dc25c175657",
+    "fr/fr-01-today.png": "504223d673dc626775d7b8d396c56b7ff81f9a4f7cbb7a87872a5867782f2bcd",
+    "fr/fr-02-history.png": "f3fc08e4a382503444d8623810c203138e3813ee39ca25558621e6bd75950d4d",
+    "fr/fr-03-units.png": "5720c39d76506b44fa48741061f7129410329477d64488705f7e2cd01f8feb14",
+    "fr/fr-04-counter.png": "31f752f5d4e2f4e9ea03e2e94b4ec3b036206855de77915c7bd9d12ee56264a5",
+    "fr/fr-05-download.png": "fbab85e5f2f66188782a6fd1c3a56d85808c096c00170d4efccad33da57cee86",
+    "fr/fr-06-energy.png": "e114289196b518caa145423e5ee4637016c9aed381f35c151fd0ee04b480e172"
+  }
+}

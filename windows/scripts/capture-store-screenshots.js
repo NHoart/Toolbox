@@ -19,6 +19,7 @@ const {
   SCREENSHOT_TABS: TABS,
   SCREENSHOT_VIEWPORT: VIEWPORT,
 } = require('./store-screenshot-set')
+const { uiFiles, hashFile, hashUi } = require('./ui-hash')
 
 app.commandLine.appendSwitch('force-device-scale-factor', '1')
 app.disableHardwareAcceleration()
@@ -35,6 +36,18 @@ let store
 let updater
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+// A screenshot must not catch a transition halfway. Animations and transitions
+// are switched off on every page, so two capture runs produce the same images.
+const STILL_CAPTURE_CSS = `
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+`
 
 function syncStatus() {
   return {
@@ -91,6 +104,11 @@ function registerIpc() {
 }
 
 async function waitForPage(win) {
+  await win.webContents.executeJavaScript(`(() => {
+    const style = document.createElement('style')
+    style.textContent = ${JSON.stringify(STILL_CAPTURE_CSS)}
+    document.head.append(style)
+  })()`)
   await win.webContents.executeJavaScript(
     'document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true'
   )
@@ -125,6 +143,33 @@ async function capture(win) {
   }
 }
 
+// Records the captured UI and every image, so the checker can separate a
+// re-rendered set from a stale one without relying on commit history.
+function writeManifest() {
+  const screenshots = {}
+  for (const language of LANGUAGES) {
+    for (const tab of TABS) {
+      const relative = `${language}/${language}-${tab.name}.png`
+      screenshots[relative] = hashFile(path.join(outputRoot, relative))
+    }
+  }
+
+  const manifest = {
+    version,
+    capturedAt: new Date().toISOString(),
+    viewport: { width: VIEWPORT.width, height: VIEWPORT.height },
+    ui: { sha256: hashUi(), fileCount: uiFiles().length },
+    screenshots,
+  }
+
+  fs.writeFileSync(
+    path.join(outputRoot, 'manifest.json'),
+    `${JSON.stringify(manifest, null, 2)}\n`,
+    'utf8'
+  )
+  console.log(`manifest: ${Object.keys(screenshots).length} screenshots, UI ${manifest.ui.sha256.slice(0, 12)}`)
+}
+
 async function run() {
   store = new ToolboxStore({ filePath: path.join(tempRoot, 'data.json') })
   updater = new UpdateService({
@@ -157,10 +202,15 @@ async function run() {
   await win.loadFile(path.join(windowsRoot, 'renderer', 'index.html'))
   await waitForPage(win)
   await capture(win)
+  writeManifest()
 
   win.destroy()
   store.dispose()
-  fs.rmSync(tempRoot, { recursive: true, force: true })
+  try {
+    fs.rmSync(tempRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
+  } catch (error) {
+    console.warn(`Could not remove the temporary directory ${tempRoot}: ${error.message}`)
+  }
   app.quit()
 }
 
