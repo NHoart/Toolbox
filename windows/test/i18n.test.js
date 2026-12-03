@@ -80,3 +80,21 @@ test('English is fully translated', () => {
   assert.equal(i18n.translateFor('en', 'Einstellungen'), 'Settings')
   assert.equal(i18n.translateFor('de', 'Heute'), 'Heute')
 })
+
+test('French counts zero days with the singular', () => {
+  assert.equal(i18n.pluralFor('fr', 0, 'Tag', 'Tagen'), 'Tag')
+  assert.equal(i18n.pluralFor('fr', 1, 'Tag', 'Tagen'), 'Tag')
+  assert.equal(i18n.pluralFor('fr', 2, 'Tag', 'Tagen'), 'Tagen')
+  assert.equal(i18n.translateFor('fr', i18n.pluralFor('fr', 0, 'Tag', 'Tagen')), 'jour')
+  assert.equal(i18n.translateFor('fr', i18n.pluralFor('fr', 2, 'Tag', 'Tagen')), 'jours')
+})
+
+test('German, English and Spanish count zero days with the plural', () => {
+  for (const language of ['de', 'en', 'es']) {
+    assert.equal(i18n.pluralFor(language, 0, 'Tag', 'Tagen'), 'Tagen')
+    assert.equal(i18n.pluralFor(language, 1, 'Tag', 'Tagen'), 'Tag')
+  }
+  assert.equal(i18n.translateFor('de', i18n.pluralFor('de', 0, 'Tag', 'Tagen')), 'Tagen')
+  assert.equal(i18n.translateFor('en', i18n.pluralFor('en', 0, 'Tag', 'Tagen')), 'days')
+  assert.equal(i18n.translateFor('es', i18n.pluralFor('es', 0, 'Tag', 'Tagen')), 'días')
+})

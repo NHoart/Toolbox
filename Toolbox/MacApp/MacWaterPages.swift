@@ -359,7 +359,7 @@ struct MacHistoryPage: View {
     }
 
     private var daysLabel: LocalizedStringKey {
-        stats.trackedDays.count == 1 ? "day" : "days"
+        dayCountIsSingular(stats.trackedDays.count) ? "day" : "days"
     }
 
     var body: some View {

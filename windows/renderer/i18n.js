@@ -659,6 +659,16 @@
     return translateFor(locale, text, variables)
   }
 
+  // French counts zero with the singular ("0 jour"); German, English and
+  // Spanish use the plural from zero upwards ("0 Tage", "0 days", "0 días").
+  function pluralFor(language, count, singular, pluralForm) {
+    return new Intl.PluralRules(language).select(count) === 'one' ? singular : pluralForm
+  }
+
+  function plural(count, singular, pluralForm) {
+    return pluralFor(locale, count, singular, pluralForm)
+  }
+
   function localizeDom(documentRoot) {
     const doc = documentRoot || (typeof document !== 'undefined' ? document : null)
     if (!doc) return
@@ -717,6 +727,8 @@
     setLocalePreference,
     t,
     translateFor,
+    plural,
+    pluralFor,
     localizeDom,
     missingKeys
   }

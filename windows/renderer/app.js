@@ -4,6 +4,7 @@ const api = window.toolbox
 const $ = id => document.getElementById(id)
 const I18N = window.ToolboxI18n
 const T = (text, variables) => (I18N ? I18N.t(text, variables) : text)
+const plural = (count, singular, pluralForm) => (I18N ? I18N.plural(count, singular, pluralForm) : (count === 1 ? singular : pluralForm))
 const localeTag = I18N ? I18N.localeTag : 'en-US'
 const language = I18N ? I18N.language : 'en'
 
@@ -256,7 +257,7 @@ function renderHistory() {
     reached: tracked.filter(day => day.ml >= goal).length,
     total: tracked.length,
   })
-  $('histReachedLabel').textContent = T(tracked.length === 1 ? 'Tag' : 'Tagen')
+  $('histReachedLabel').textContent = T(plural(tracked.length, 'Tag', 'Tagen'))
   $('histBest').textContent = `${formatInteger(best)} ml`
 
   renderDayList(tracked, goal)
