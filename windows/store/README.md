@@ -137,6 +137,8 @@ yet submitted. Remaining:
 - AppX 3.7.6 SHA256 matches `SHA256SUMS.txt`; manifest identity
   `NHoartApps.ToolboxforWindows`, version `3.7.6.0`, x64, four languages with
   `en-US` first, capabilities `runFullTrust` and `privateNetworkClientServer`
+- `node scripts/verify-release.js v3.7.6`: **PASS** (DMG valid, EXE SHA-512
+  matches `latest.yml`, AppX SHA-256 and manifest)
 - Store screenshots re-rendered on 3 Dec 2026: 20 of 24 images were
   byte-identical to the accepted set; only the four history images changed
 
@@ -453,6 +455,11 @@ screenshots.
 The 3.7.6 set was re-rendered on 3 December 2026 after the History tab stopped
 listing days without an entry; only the four history images changed, the other
 five motifs were reproduced unchanged.
+
+The checker still reports REVIEW for this set because it attributes the 20
+byte-identical images to their original commit (`ff0f722`) and compares the UI
+against that older commit; all 24 images were re-rendered, and the four changed
+history images were reviewed before uploading.
 
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
