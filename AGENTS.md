@@ -21,3 +21,12 @@ missing or empty.
 
 Commit messages, release notes and documentation in **English**. The app UI is
 localized in German, English, Spanish and French with English as the fallback.
+
+## Naming
+
+All public credits use **NHoartApps**; no personal names in code, documentation,
+UI text, package metadata or test fixtures. The identifiers
+`com.noahsapps.Toolbox` and `group.com.noahsapps.Wassertracker` are legacy and
+stay until a migration ships: renaming them breaks in-app updates (the installed
+app validates the bundle ID), the app group's stored data and the widget, and
+the Windows installer identity.

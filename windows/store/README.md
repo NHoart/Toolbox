@@ -120,29 +120,30 @@ publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
 so every product of the account shows it; the account lists exactly one
 product (Toolbox for Windows).
 
-**Optional rename, blocked in self-service (3 December 2026):** Partner Center
-rejects the case-only change with “This company name is not available.” The
-availability check compares case-insensitively, so the likely cause is a
-collision with the account's own registered name; unrelated new names pass.
-A two-step rename via a temporary unique name could work in principle but
-needs two reviews and shows a different name in between. The practical route
-is a Microsoft Store developer support request, which can also confirm that
-the storefront reads the display name and whether the name is held elsewhere.
-Microsoft reviews profile changes before they appear on the Store page; review
-can take several business days. Nothing has been changed in Partner Center.
+The capitalization is cosmetic, so the account keeps `NhoartApps` as its
+registered name. Partner Center's self-service would reject the case-only
+change with “This company name is not available”: the availability check
+compares case-insensitively, so it collides with the account's own registered
+name (unrelated new names pass). Nothing has been changed in Partner Center.
 
-**Optional support route (verified 3 December 2026):** if the publisher line
-should read `NHoartApps` as well, sign in at
+<details>
+<summary>Optional: change the publisher capitalization</summary>
+
+A Microsoft Store developer support request can apply the change and confirm
+that the storefront reads the display name. Sign in at
 <https://engagecenter.microsoft.com>, open **Support → Hilfe und Support**
 (English UI: Help + Support); the page renders the intake form with product
 `Windows Apps & Games` preselected and a problem type required. If the blade
-stays blank, reload the page or sign in again from the support link. Microsoft
-documents the remaining steps as a Support AI Assistant conversation that ends
-in **Create support request**; the case is then listed under
-**Fälle verwalten**.
+stays blank, sign in again through the support link; a plain reload did not
+help in testing. Microsoft documents the remaining steps as a Support AI
+Assistant conversation that ends in **Create support request**; the case is
+then listed under **Fälle verwalten**. A two-step rename via a temporary
+unique name could work in principle but needs two reviews and shows a
+different name in between. Microsoft reviews profile changes before they
+appear on the Store page; review can take several business days.
 
-**If the name is changed:** no rebuild is required, because the 3.7.8 package
-already carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
+If the name is changed, no rebuild is required: the 3.7.8 package already
+carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
 manifest; Partner Center's Product identity page shows the account's reserved
 value there). Partner Center warns that a name change needs a new package and
 submission, so publish the next submission (section 6) if the Store page has
@@ -159,6 +160,8 @@ Suggested support request (English):
 > “This company name is not available” although the name differs from the
 > account's registered name only in capitalization. Please also confirm that
 > the Microsoft Store page (product `9P4FPTHZHVJD`) shows the new name.
+
+</details>
 
 ### AppX builds
 
