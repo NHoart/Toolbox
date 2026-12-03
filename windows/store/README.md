@@ -131,12 +131,13 @@ name and whether the name is held elsewhere. Microsoft reviews profile changes
 before they appear on the Store page; review can take several business days.
 Nothing has been changed in Partner Center.
 
-**Support intake (verified 3 December 2026):** after signing in, Engage
-Center's **Help + Support** page (German UI: **Hilfe und Support**) renders the
-intake form: product `Windows Apps & Games` is preselected and a problem type
-must be chosen. If the page stays blank, reload it. Microsoft documents the
-remaining steps as a Support AI Assistant conversation that ends in
-**Create support request**; the case is then listed under
+**Support intake (verified 3 December 2026):** after signing in at
+<https://engagecenter.microsoft.com>, open **Support → Hilfe und Support**
+(English UI: Help + Support); the page renders the intake form with product
+`Windows Apps & Games` preselected and a problem type required. If the blade
+stays blank, reload the page or sign in again from the support link. Microsoft
+documents the remaining steps as a Support AI Assistant conversation that ends
+in **Create support request**; the case is then listed under
 **Fälle verwalten**.
 
 **After approval:** no rebuild is required, because the 3.7.8 package already
