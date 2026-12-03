@@ -383,6 +383,15 @@ water-tracker sync and keeps Undo limited to the current day:
 - es-ES: `Se acabaron las cantidades de agua inesperadas al sincronizar: cambiar el tamaño del vaso o de la botella o el objetivo diario ya no sobrescribe un nivel de agua más reciente de otro dispositivo. «Deshacer» ahora solo afecta al día actual.`
 - fr-FR: `Fin des quantités d’eau inattendues lors de la synchronisation : modifier la taille du verre ou de la bouteille, ou l’objectif quotidien, n’écrase plus un niveau d’eau plus récent d’un autre appareil. « Annuler » ne concerne désormais que le jour actuel.`
 
+**3.7.6 texts (prepared, use after the 3.7.6 release):** the next Store
+submission covers the water statistics fix. Build `Toolbox-3.7.6.appx` from the
+`v3.7.6` tag and use these texts:
+
+- de-DE: `Tage ohne Eintrag zählen nicht mehr in der Wasserstatistik: Der Durchschnitt, die erreichten Tagesziele und die Tagesliste verwenden nur noch Tage, an denen tatsächlich Wasser eingetragen wurde. Ein ausgelassener Tag senkt den Durchschnitt daher nicht mehr und gilt nicht als verpasstes Ziel; das Diagramm zeigt weiterhin die letzten 30 Tage. Ohne Einträge erscheint in der Liste „Noch keine Einträge.“ statt 30 Zeilen mit 0 ml.`
+- en-US: `Days without an entry no longer count in the water statistics: the average, the number of goals reached and the day list now use only days on which water was actually logged. A skipped day therefore no longer lowers the average or counts as a missed goal; the chart still spans the last 30 days. When nothing was logged, the list now says “No entries yet.” instead of 30 rows with 0 ml.`
+- es-ES: `Los días sin registro ya no cuentan en las estadísticas de agua: la media, los objetivos alcanzados y la lista de días solo usan los días en los que se registró agua. Por eso, un día omitido ya no reduce la media ni cuenta como un objetivo incumplido; el gráfico sigue mostrando los últimos 30 días. Si no hay registros, la lista muestra «Aún no hay registros» en lugar de 30 filas con 0 ml.`
+- fr-FR: `Les jours sans saisie ne comptent plus dans les statistiques d’eau : la moyenne, les objectifs atteints et la liste des jours n’utilisent désormais que les jours où de l’eau a réellement été saisie. Un jour ignoré ne fait donc plus baisser la moyenne et ne compte plus comme un objectif manqué ; le graphique couvre toujours les 30 derniers jours. Sans saisie, la liste affiche « Aucune saisie pour le moment » au lieu de 30 lignes à 0 ml.`
+
 **3.7.5 texts (current):** built from the `v3.7.5` tag by run `46139026803` on
 28 Nov 2026. These texts cover the counter-sync fix, the immediate widget/Siri
 sync and the auto-count behavior:
@@ -560,3 +569,6 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
       listings and submit Submission 5 (29 Nov 2026, `1152921505702542254`)
 - [x] Submission 5 passed certification and 3.7.5 published (29 Nov 2026)
 - [x] Updated the live version here and in `README.md`
+- [x] Prepare the 3.7.6 "What's new" texts in all four languages
+- [ ] After the 3.7.6 release, build `Toolbox-3.7.6.appx`, paste the 3.7.6
+      "What's new" texts into the four Store listings and submit

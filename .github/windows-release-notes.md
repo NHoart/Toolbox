@@ -6,6 +6,19 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.7.6
+
+- **Skipped days no longer count in the water statistics:** the average, the
+  number of days the goal was reached and the day list on the History tab now
+  use only days on which water was actually logged. A day without an entry
+  therefore no longer lowers the average or counts as a missed goal; the chart
+  still spans the last 30 days.
+- **Clear history when nothing was logged:** instead of 30 rows with 0 ml, the
+  day list now shows “No entries yet.”
+- **No other functional changes on Windows:** the tools, water tracker,
+  installer update check, Wi-Fi sync and the Microsoft Store version behave as
+  in 3.7.5.
+
 ### New in 3.7.5
 
 - **No more unexpected counter resets when syncing:** the counter value and the
