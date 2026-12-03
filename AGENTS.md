@@ -26,6 +26,6 @@ localized in German, English, Spanish and French with English as the fallback.
 
 Public credits use **NHoartApps**; user-visible text and test fixtures contain
 no personal names. The technical identifiers `com.noahsapps.Toolbox` and
-`group.com.noahsapps.Wassertracker` are the permanent namespace and stay: they
-are not user-facing, and renaming them would break updates, app-group data and
-the widget.
+`group.com.noahsapps.Wassertracker` are the deliberate, permanent exception and
+stay: they are not user-facing, and renaming them would break updates, app-group
+data and the widget.
