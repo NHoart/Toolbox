@@ -5,21 +5,17 @@ unchanged; the Store version uses the same sync engine and the same local data.
 
 ## Status
 
-**In certification:** Submission 7 (`1152921505702585880`) with
-`Toolbox-3.7.8.appx` has been in Microsoft Store certification since
-3 December 2026. The package is validated. All four listings credit
-**NHoartApps** as the developer and copyright holder and carry the 3.7.8
-“What's new” texts. The Store publishes 3.7.8 after certification.
-
-**Live in the Store:** Toolbox 3.7.7 is live in the Microsoft Store since
-3 December 2026. It was built from the `v3.7.7` tag (commit `336d626`) and
-contains the 3.7.7 water-statistics fix. 3.7.8 supersedes it with corrected
-developer and copyright details and no functional changes.
+**Live in the Store:** Toolbox 3.7.8 is live in the Microsoft Store since
+3 December 2026. Submission 7 (`1152921505702585880`) passed certification the
+same day and the catalog serves
+`NHoartApps.ToolboxforWindows_3.7.8.0_x64__3k56c0689t70p`.
 
 - Store page: <https://apps.microsoft.com/detail/9P4FPTHZHVJD>
-- Package: `Toolbox-3.7.7.appx`, version `3.7.7.0`, x64, 156.2 MB
-- Submission 6 (`1152921505702585213`) passed certification and published
-  3.7.7 on 3 December 2026
+- Package: `Toolbox-3.7.8.appx`, version `3.7.8.0`, x64, 156.1 MB
+- Submission 7 passed certification and published 3.7.8 on 3 December 2026
+- Developer: **NHoartApps**; copyright: **© 2026 NHoartApps**
+- Publisher display name: still `NhoartApps` – see
+  [Publisher display name](#publisher-display-name)
 - `STORE_URL` is set as a repository variable to the URL above, so the release
   notes of new releases carry the Store row
 
@@ -27,9 +23,9 @@ Newer GitHub releases do not automatically reach the Store; every Store version
 needs its own submission (section 6). 3.5.0 and 3.6.1 were deliberately not
 submitted.
 
-**3.7.8 is submitted:** Toolbox 3.7.8 was released on 3 December 2026. The
-AppX was validated and submitted as Submission 7 on the same day; the live
-version remains 3.7.7 until certification finishes.
+**3.7.8 is published:** Toolbox 3.7.8 was released on 3 December 2026. The
+AppX was validated and submitted as Submission 7 on the same day; certification
+passed and the Store published it that day.
 
 - Package: `Toolbox-3.7.8.appx`, version `3.7.8.0`, x64, 156.1 MB
 - SHA256: `e32d6df16048e28449ba5a625e59c5eeae6607f7236a336ede9d422c99d4e8ef`
@@ -85,6 +81,46 @@ SHA256 `b667707c43085a9c8d29369ff30a9a72bfd3a7960f07c54b06e021ac92677c1e`) was
 built from the `v3.7.4` tag by run `46014096867` on 27 Nov 2026, but 3.7.5
 supersedes it.
 
+### Publisher display name
+
+The Store page derives two names from different places:
+
+- **Developer** and **copyright** come from the listing (`devStudio` and
+  `copyright`). 3.7.8 sets both to **NHoartApps**.
+- The **publisher** line comes from the account-wide **Publisher display name**
+  under **Account settings → Legal info → Developer → Contact info →
+  Publisher name**. It is still `NhoartApps` because that is how the name was
+  registered when the developer account was created.
+
+Changing that field does **not** affect the package identity or the product:
+`Package/Identity/Name` (`NhoartApps.ToolboxforWindows` in Partner Center, the
+manifest uses `NHoartApps.ToolboxforWindows`), `Package/Identity/Publisher`
+(`CN=4C6F0CE5-5A19-4199-945D-0218158D3762`) and the package family name
+(`NhoartApps.ToolboxforWindows_3k56c0689t70p`) are permanent, and the Windows
+publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
+so every product of the account shows it; the account currently lists exactly
+one product (Toolbox for Windows). 3.7.8 already carries `NHoartApps` in
+`Properties/PublisherDisplayName`, so no repackaging is needed.
+
+**Blocked in self-service (3 December 2026):** Partner Center rejects the
+case-only change with “This company name is not available.” Its availability
+check compares case-insensitively, so `NHoartApps` collides with the account's
+own registered name `NhoartApps`; unrelated new names pass the check. The
+correction therefore needs a Microsoft Store developer support request
+(**Contact Support** in Partner Center). Microsoft reviews such a profile
+change before it appears on the Store page; manual review typically takes
+2–5 business days. Nothing was changed in Partner Center.
+
+Suggested support request (English):
+
+> Please correct the publisher display name of seller ID `97355160` from
+> “NhoartApps” to “NHoartApps” – only the capitalization of the second letter
+> changes. The Windows publisher ID must stay `NhoartApps` and the package
+> identity must not change. The Partner Center publisher-name check reports
+> “This company name is not available” because it compares case-insensitively
+> against the account's own registered name. Product: Toolbox for Windows,
+> Store ID `9P4FPTHZHVJD`.
+
 ### Partner Center
 
 | Field | Value |
@@ -92,12 +128,12 @@ supersedes it.
 | Product ID | `9P4FPTHZHVJD` |
 | Submission ID | `1152921505702585880` (Submission 7) |
 | Product name | Toolbox for Windows |
-| Status | in certification since 3 Dec 2026; live 3.7.7 |
-| Package | `Toolbox-3.7.8.appx` – validated on upload |
+| Status | published 3 Dec 2026 (Submission 7); 3.7.8 live |
+| Package | `Toolbox-3.7.8.appx` – validated and published |
 | Package version | `3.7.8.0`, x64 |
 | Device family | Windows 10/11 Desktop, at least `10.0.17763.0` |
 | Submission last changed | 3 December 2026 |
-| Publication | pending certification (3.7.7 live until then) |
+| Publication | live since 3 December 2026 |
 | Age ratings | USK 0, PEGI 3, ESRB Everyone, IARC 3+, Microsoft Store 3+ |
 
 ### AppX builds
@@ -117,15 +153,15 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-Toolbox 3.7.8 is submitted and in certification. Remaining:
+Remaining:
 
-1. Wait for the certification result; the Store page updates automatically
-   after publication.
-2. After publication, confirm the catalog serves `3.7.8.0` and that the Store
-   page shows **NHoartApps** as the developer and copyright holder; update the
-   live version here and in the root `README.md`.
-3. If certification is rejected, fix the named issue and resubmit; the draft
-   and package stay available in Partner Center.
+1. Correct the account-wide publisher display name from `NhoartApps` to
+   `NHoartApps` through Microsoft Store developer support; Partner Center
+   blocks the case-only change (see
+   [Publisher display name](#publisher-display-name)). Re-check the Store page
+   after Microsoft applies it.
+2. For the next release, follow section 6 again: bump, tag, build, upload and
+   submit.
 
 ### History
 
@@ -147,6 +183,7 @@ Toolbox 3.7.8 is submitted and in certification. Remaining:
 | 3 Dec 2026 | Submission 6 (`1152921505702585213`) submitted with `Toolbox-3.7.7.appx`; package validated, all four listings updated |
 | 3 Dec 2026 | Submission 6 passed certification and 3.7.7 published |
 | 3 Dec 2026 | 3.7.8 released; `Toolbox-3.7.8.appx` built (run `47130887161`, checksum verified); Submission 7 (`1152921505702585880`) submitted with corrected NHoartApps developer and copyright details |
+| 3 Dec 2026 | Submission 7 passed certification and 3.7.8 published; the catalog serves `NHoartApps.ToolboxforWindows_3.7.8.0_x64__3k56c0689t70p`, the Store page credits NHoartApps as developer and copyright holder |
 
 ### Checks performed
 
@@ -192,6 +229,16 @@ Toolbox 3.7.8 is submitted and in certification. Remaining:
   3.7.7 texts (391/436/398/435 characters); the French screenshots were
   replaced (the other 23 images were byte-identical); submission **published**
   on 3 December 2026 (`runFullTrust` approval warning, as before)
+- Submission 7 (3 Dec 2026): package **Validated**, all four listings
+  **Updated** with the 3.7.8 texts, certification passed and 3.7.8 published
+  the same day
+- Public Store data (3 Dec 2026): catalog package
+  `NHoartApps.ToolboxforWindows_3.7.8.0_x64__3k56c0689t70p`; Store page
+  `developerName` **NHoartApps**, `publisherCopyrightInformation`
+  **© 2026 NHoartApps**; `publisherName` still **NhoartApps**
+- Partner Center account (3 Dec 2026): one product, Windows publisher ID and
+  publisher display name `NhoartApps`; the publisher-name availability check
+  rejects the case-only `NHoartApps` as not available
 
 ## One-time setup
 
@@ -271,10 +318,10 @@ The existing `windows-exe.yml` workflow is unchanged. The Store version is
 
 ### 4. Upload the AppX to Partner Center
 
-Current state (3 Dec 2026): 3.7.8 is in certification from Submission 7
-(`1152921505702585880`) with `Toolbox-3.7.8.appx` (version `3.7.8.0`, checksum
-above); 3.7.7 remains live until publication. The steps below describe the flow
-of a submission and apply unchanged to later versions.
+Current state (3 Dec 2026): Submission 7 (`1152921505702585880`) with
+`Toolbox-3.7.8.appx` (version `3.7.8.0`, checksum above) passed certification
+and published 3.7.8. The steps below describe the flow of a submission and
+apply unchanged to later versions.
 
 1. **Start the workflow:** **Actions → Microsoft Store (AppX) → Run workflow**.
    For a release a `v<version>` tag is enough; the workflow then runs
@@ -344,9 +391,9 @@ installation table. Without `STORE_URL` the row stays empty.
 4. The Store updates installed apps; `electron-updater` is disabled in the Store
    version.
 
-Submission 7 uses `Toolbox-3.7.8.appx` from run `47130887161` (3 Dec 2026) and
-is in certification. Submission 6 published 3.7.7 on 3 Dec 2026; it superseded
-3.7.6 and 3.7.5. Submission 5 used `Toolbox-3.7.5.appx` from run `46139026803`
+Submission 7 used `Toolbox-3.7.8.appx` from run `47130887161` (3 Dec 2026) and
+published 3.7.8 on 3 Dec 2026. Submission 6 published 3.7.7 on 3 Dec 2026; it
+superseded 3.7.6 and 3.7.5. Submission 5 used `Toolbox-3.7.5.appx` from run `46139026803`
 (28 Nov 2026) and published 3.7.5 on 29 Nov 2026. It supersedes
 `Toolbox-3.7.4.appx` (run `46014096867`, never submitted) and
 `Toolbox-3.7.3.appx` (run `44847964079`, Submission 4, superseded). The
@@ -455,11 +502,10 @@ repository: <https://github.com/NHoart/Toolbox/blob/main/LICENSE>
 listing. The files live under `windows/store/screenshots/<language>/`
 (`de`, `en`, `es`, `fr`); motifs in tab order: today (water tracker), history,
 units, counter, download time and power usage.  
-**What's new in this version:** the live Store lists **3.7.7**
-(`Toolbox-3.7.7.appx`, Submission 6). Submission 7 with
-`Toolbox-3.7.8.appx` is in certification; its texts are below.
+**What's new in this version:** the live Store lists **3.7.8**
+(`Toolbox-3.7.8.appx`, Submission 7).
 
-**3.7.8 texts (submitted in Submission 7, in certification):** 3.7.8 corrects
+**3.7.8 texts (published in Submission 7):** 3.7.8 corrects
 the developer and copyright details to NHoartApps; there are no functional
 changes.
 
@@ -703,5 +749,5 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] Upload `Toolbox-3.7.8.appx`, paste the 3.7.8 "What's new" texts into the
       four Store listings and submit Submission 7 (3 Dec 2026,
       `1152921505702585880`)
-- [x] Submission 7 is in certification; package validated and all four listings
-      updated
+- [x] Submission 7 passed certification and 3.7.8 published; the catalog
+      serves `3.7.8.0`
