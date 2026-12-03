@@ -22,6 +22,19 @@ Newer GitHub releases do not automatically reach the Store; every Store version
 needs its own submission (section 6). 3.5.0 and 3.6.1 were deliberately not
 submitted.
 
+**3.7.6 is built and ready for the next submission:** Toolbox 3.7.6 was released
+on 3 December 2026 and its AppX is verified, but it is not yet in the Store.
+The live version remains 3.7.5.
+
+- Package: `Toolbox-3.7.6.appx`, version `3.7.6.0`, x64, 156 MB
+- SHA256: `fb4992ed975bc672ae5cad4feb2b732c8b5d516992a335b68ac158d8493b9176`
+- Workflow run `47000294108` from the `v3.7.6` tag (commit `827fb8a`),
+  3 Dec 2026
+- Content: days without an entry no longer count in the water statistics; the
+  day list shows an empty state instead of 30 rows with 0 ml
+- Store screenshots re-rendered for 3.7.6; only the four history images changed
+- Local copy: `build/store/v3.7.6/Toolbox-3.7.6.appx`
+
 **Submission 5 (`1152921505702542254`, 3.7.5) is published:** submitted on
 29 November 2026 with the texts below in all four listings and published the
 same day. Toolbox 3.7.5 was released on 28 November 2026 and its AppX is built
@@ -66,6 +79,7 @@ supersedes it.
 
 | Version | Package | Workflow run | SHA256 |
 | --- | --- | --- | --- |
+| 3.7.6 | `Toolbox-3.7.6.appx`, `3.7.6.0` | `47000294108` (3 Dec 2026) | `fb4992ed975bc672ae5cad4feb2b732c8b5d516992a335b68ac158d8493b9176` |
 | 3.7.5 | `Toolbox-3.7.5.appx`, `3.7.5.0` | `46139026803` (28 Nov 2026) | `4190fc136a5291c2b4e56cc2dc0fa5f3cbd97ff5294cfd86f23a1f4088e6b85b` |
 | 3.7.4 | `Toolbox-3.7.4.appx`, `3.7.4.0` | `46014096867` (27 Nov 2026) | `b667707c43085a9c8d29369ff30a9a72bfd3a7960f07c54b06e021ac92677c1e` |
 | 3.7.3 | `Toolbox-3.7.3.appx`, `3.7.3.0` | `44847964079` (21 Nov 2026) | `4fb97cb4368328304efdc7d0e4ea7921632cbba0d8612250ce96dc0b0db6c756` |
@@ -76,8 +90,15 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-None; 3.7.5 is live and this file and the root `README.md` are updated. The next
-Store version needs its own submission (section 6).
+Toolbox 3.7.6 is built and its Store screenshots are re-rendered, but it is not
+yet submitted. Remaining:
+
+1. Upload `Toolbox-3.7.6.appx` in Partner Center (remove the 3.7.5 package
+   first), wait for **Validated**, and confirm the four package languages.
+2. Paste the prepared 3.7.6 “What's new” texts into all four listings and upload
+   the re-rendered screenshots for all four languages.
+3. Submit for certification; after publication, update the live version here
+   and in the root `README.md`.
 
 ### History
 
@@ -94,6 +115,7 @@ Store version needs its own submission (section 6).
 | 28 Nov 2026 | 3.7.5 released; `Toolbox-3.7.5.appx` built (run `46139026803`, checksum verified) |
 | 29 Nov 2026 | Submission 4 (3.7.3) confirmed live; Submission 5 (`1152921505702542254`) submitted with `Toolbox-3.7.5.appx` and in certification |
 | 29 Nov 2026 | Submission 5 passed certification and 3.7.5 published |
+| 3 Dec 2026 | 3.7.6 released; `Toolbox-3.7.6.appx` built (run `47000294108`, checksum verified); history screenshots re-rendered |
 
 ### Checks performed
 
@@ -111,6 +133,12 @@ Store version needs its own submission (section 6).
   serves package version `3.7.5.0`
 - Store listings: all four languages complete, six screenshots each
 - `STORE_URL` set and included in the 3.7.5 release notes
+- GitHub Actions run `47000294108` (3 Dec 2026): **success** for the 3.7.6 AppX
+- AppX 3.7.6 SHA256 matches `SHA256SUMS.txt`; manifest identity
+  `NHoartApps.ToolboxforWindows`, version `3.7.6.0`, x64, four languages with
+  `en-US` first, capabilities `runFullTrust` and `privateNetworkClientServer`
+- Store screenshots re-rendered on 3 Dec 2026: 20 of 24 images were
+  byte-identical to the accepted set; only the four history images changed
 
 ## One-time setup
 
@@ -422,6 +450,10 @@ The screenshots show the interface in the respective Store language. The images
 were produced with the localized app; the German listing still uses the German
 screenshots.
 
+The 3.7.6 set was re-rendered on 3 December 2026 after the History tab stopped
+listing days without an entry; only the four history images changed, the other
+five motifs were reproduced unchanged.
+
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
 Mac app and showed macOS window controls. The screenshots are now rendered by
@@ -570,5 +602,8 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] Submission 5 passed certification and 3.7.5 published (29 Nov 2026)
 - [x] Updated the live version here and in `README.md`
 - [x] Prepare the 3.7.6 "What's new" texts in all four languages
-- [ ] After the 3.7.6 release, build `Toolbox-3.7.6.appx`, paste the 3.7.6
-      "What's new" texts into the four Store listings and submit
+- [x] Build `Toolbox-3.7.6.appx` from the `v3.7.6` tag (run `47000294108`,
+      checksum verified)
+- [x] Re-render the Store screenshots for 3.7.6 (only the history motif changed)
+- [ ] Upload `Toolbox-3.7.6.appx`, paste the 3.7.6 "What's new" texts and the
+      new screenshots into the four Store listings and submit
