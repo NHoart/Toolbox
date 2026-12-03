@@ -58,8 +58,8 @@ test('Mac and Windows sync water and counter in both directions', async t => {
   const clockA = { value: base }
   const clockB = { value: base + 60_000 }
 
-  const mac = createNode(t, 'Noahs-MacBook-Air', clockA)
-  const windows = createNode(t, 'Noahs-PC', clockB)
+  const mac = createNode(t, 'Test-MacBook-Air', clockA)
+  const windows = createNode(t, 'Test-PC', clockB)
 
   mac.store.addWater(750)
   clockA.value += 1000
@@ -96,9 +96,9 @@ test('Mac -> iPhone -> Windows: the Windows PC receives the current state', asyn
   const clockPhone = { value: base + 60_000 }
   const clockWindows = { value: base + 120_000 }
 
-  const mac = createNode(t, 'Noahs-MacBook-Air', clockMac)
-  const phone = createNode(t, 'Noah iPhone', clockPhone)
-  const windows = createNode(t, 'Noahs-PC', clockWindows)
+  const mac = createNode(t, 'Test-MacBook-Air', clockMac)
+  const phone = createNode(t, 'Test iPhone', clockPhone)
+  const windows = createNode(t, 'Test-PC', clockWindows)
 
   mac.store.addWater(900)
   mac.store.setSizes({ goal: 2200, glass: 250 })

@@ -52,7 +52,7 @@ The Microsoft Store version is an additional installation path and does not repl
 
 [**Toolbox for Windows in the Microsoft Store**](https://apps.microsoft.com/detail/9P4FPTHZHVJD)
 
-3.7.8 corrects the developer and copyright details to **NHoartApps** and has no functional changes. The publisher line on the Store page still reads `NhoartApps`; correcting that account-wide name needs Microsoft support (see the [Store guide](windows/store/README.md#publisher-display-name)). The Store version updates through the Microsoft Store and trails the GitHub release; the newest GitHub release is available first as DMG and EXE. Setup and submission are described in [`windows/store`](windows/store/README.md).
+3.7.8 corrects the developer and copyright details to **NHoartApps** and has no functional changes. The publisher line on the Store page still reads `NhoartApps`; changing that account-wide capitalization is optional and needs Microsoft support (see the [Store guide](windows/store/README.md#publisher-display-name)). The Store version updates through the Microsoft Store and trails the GitHub release; the newest GitHub release is available first as DMG and EXE. Setup and submission are described in [`windows/store`](windows/store/README.md).
 
 The Windows app checks GitHub at most once a day at launch for a newer version. When installed, it downloads the new installer, verifies the SHA-512 checksum published in the release and installs the update in the background; afterwards it restarts. Manually, use **Settings → Updates**; the automatic check can be disabled there as well. The Microsoft Store version updates through the Store and removes the Updates section from Settings entirely.
 

@@ -127,7 +127,7 @@ test('Counter snapshot keeps a separate speed timestamp', () => {
 test('Message matches the Swift format (one line, nil fields omitted)', () => {
   const line = encodeMessage({
     deviceID: 'windows-1',
-    deviceName: 'Noahs-PC',
+    deviceName: 'Test-PC',
     syncName: 'Familie',
     water: {
       history: { '2026-11-13': 750 },
@@ -153,8 +153,8 @@ test('Message matches the Swift format (one line, nil fields omitted)', () => {
 })
 
 test('Group name is compared ignoring whitespace and case', () => {
-  assert.equal(normalizeSyncName('  Familie   Noah '), 'familie noah')
-  assert.equal(sameSyncName('Familie Noah', ' familie  noah '), true)
+  assert.equal(normalizeSyncName('  Familie   Test '), 'familie test')
+  assert.equal(sameSyncName('Familie Test', ' familie  test '), true)
   assert.equal(sameSyncName('Familie', 'Office'), false)
   assert.equal(sameSyncName('', ''), false)
   assert.equal(sameSyncName('   ', '   '), false)
@@ -163,7 +163,7 @@ test('Group name is compared ignoring whitespace and case', () => {
 test('Swift message with numeric data is decoded', () => {
   const line = JSON.stringify({
     deviceID: 'mac-1',
-    deviceName: 'Noahs-MacBook-Air',
+    deviceName: 'Test-MacBook-Air',
     syncName: 'Familie',
     water: {
       history: { '2026-11-13': 1250 },
@@ -185,7 +185,7 @@ test('Swift message with numeric data is decoded', () => {
 
   const message = decodeMessageLine(line)
   assert.equal(message.deviceID, 'mac-1')
-  assert.equal(message.deviceName, 'Noahs-MacBook-Air')
+  assert.equal(message.deviceName, 'Test-MacBook-Air')
   assert.equal(message.syncName, 'Familie')
   assert.equal(message.water.total, 1250)
   assert.equal(message.water.updatedAt, 812_345_678.5)

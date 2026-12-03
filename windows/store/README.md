@@ -14,7 +14,7 @@ same day and the catalog serves
 - Package: `Toolbox-3.7.8.appx`, version `3.7.8.0`, x64, 156.1 MB
 - Submission 7 passed certification and published 3.7.8 on 3 December 2026
 - Developer: **NHoartApps**; copyright: **© 2026 NHoartApps**
-- Publisher display name: still `NhoartApps` – see
+- Publisher display name: `NhoartApps` – cosmetic, see
   [Publisher display name](#publisher-display-name)
 - `STORE_URL` is set as a repository variable to the URL above, so the release
   notes of new releases carry the Store row
@@ -120,18 +120,19 @@ publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
 so every product of the account shows it; the account lists exactly one
 product (Toolbox for Windows).
 
-**Blocked in self-service (3 December 2026):** Partner Center rejects the
-case-only change with “This company name is not available.” The availability
-check compares case-insensitively, so the likely cause is a collision with the
-account's own registered name; unrelated new names pass. A two-step rename via
-a temporary unique name could work in principle but needs two reviews and shows
-a different name in between. The practical route is a Microsoft Store developer
-support request, which can also confirm that the storefront reads the display
-name and whether the name is held elsewhere. Microsoft reviews profile changes
-before they appear on the Store page; review can take several business days.
-Nothing has been changed in Partner Center.
+**Optional rename, blocked in self-service (3 December 2026):** Partner Center
+rejects the case-only change with “This company name is not available.” The
+availability check compares case-insensitively, so the likely cause is a
+collision with the account's own registered name; unrelated new names pass.
+A two-step rename via a temporary unique name could work in principle but
+needs two reviews and shows a different name in between. The practical route
+is a Microsoft Store developer support request, which can also confirm that
+the storefront reads the display name and whether the name is held elsewhere.
+Microsoft reviews profile changes before they appear on the Store page; review
+can take several business days. Nothing has been changed in Partner Center.
 
-**Support intake (verified 3 December 2026):** after signing in at
+**Optional support route (verified 3 December 2026):** if the publisher line
+should read `NHoartApps` as well, sign in at
 <https://engagecenter.microsoft.com>, open **Support → Hilfe und Support**
 (English UI: Help + Support); the page renders the intake form with product
 `Windows Apps & Games` preselected and a problem type required. If the blade
@@ -140,8 +141,8 @@ documents the remaining steps as a Support AI Assistant conversation that ends
 in **Create support request**; the case is then listed under
 **Fälle verwalten**.
 
-**After approval:** no rebuild is required, because the 3.7.8 package already
-carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
+**If the name is changed:** no rebuild is required, because the 3.7.8 package
+already carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
 manifest; Partner Center's Product identity page shows the account's reserved
 value there). Partner Center warns that a name change needs a new package and
 submission, so publish the next submission (section 6) if the Store page has
@@ -158,9 +159,6 @@ Suggested support request (English):
 > “This company name is not available” although the name differs from the
 > account's registered name only in capitalization. Please also confirm that
 > the Microsoft Store page (product `9P4FPTHZHVJD`) shows the new name.
-
-Case number: _none yet_ – replace with the number from **Fälle verwalten**
-after submitting.
 
 ### AppX builds
 
@@ -179,12 +177,10 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-Remaining:
-
-1. Submit the publisher-name support request from the account owner's session
-   (see [Publisher display name](#publisher-display-name)), record the case
-   number in this file, and re-check the Store page after Microsoft applies it.
-   Nothing has been submitted yet.
+Nothing is outstanding. The Store page credits `NHoartApps` as developer and
+copyright holder; the account-wide publisher line keeps its registered
+capitalization `NhoartApps`, which is cosmetic. Changing it is optional (see
+[Publisher display name](#publisher-display-name)).
 
 ### History
 
