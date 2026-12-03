@@ -24,9 +24,10 @@ localized in German, English, Spanish and French with English as the fallback.
 
 ## Naming
 
-All public credits use **NHoartApps**; no personal names in code, documentation,
-UI text, package metadata or test fixtures. The identifiers
-`com.noahsapps.Toolbox` and `group.com.noahsapps.Wassertracker` are legacy and
-stay until a migration ships: renaming them breaks in-app updates (the installed
-app validates the bundle ID), the app group's stored data and the widget, and
-the Windows installer identity.
+Public credits use **NHoartApps**. User-visible text (UI, documentation, Store
+listing, package metadata) and test fixtures contain no personal names. The
+technical identifiers `com.noahsapps.Toolbox` and
+`group.com.noahsapps.Wassertracker` are the deliberate exception: they are not
+shown to users, and renaming them breaks in-app updates (the installed app
+validates the bundle ID), the app group's stored data and the widget, and the
+Windows installer identity.

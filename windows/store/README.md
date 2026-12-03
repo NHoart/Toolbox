@@ -134,9 +134,9 @@ that the storefront reads the display name. Sign in at
 <https://engagecenter.microsoft.com>, open **Support → Hilfe und Support**
 (English UI: Help + Support); the page renders the intake form with product
 `Windows Apps & Games` preselected and a problem type required. If the blade
-stays blank, sign in again through the support link; a plain reload did not
-help in testing. Microsoft documents the remaining steps as a Support AI
-Assistant conversation that ends in **Create support request**; the case is
+stays blank, sign in again through the support link. Microsoft documents the
+remaining steps as a Support AI Assistant conversation that ends in
+**Create support request**; the case is
 then listed under **Fälle verwalten**. A two-step rename via a temporary
 unique name could work in principle but needs two reviews and shows a
 different name in between. Microsoft reviews profile changes before they
