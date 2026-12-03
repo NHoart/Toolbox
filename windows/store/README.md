@@ -126,11 +126,18 @@ check compares case-insensitively, so the likely cause is a collision with the
 account's own registered name; unrelated new names pass. A two-step rename via
 a temporary unique name could work in principle but needs two reviews and shows
 a different name in between. The practical route is a Microsoft Store developer
-support request (**Contact Support** in Partner Center), which can also confirm
-that the storefront reads the display name and whether the name is held
-elsewhere. Microsoft reviews profile changes before they appear on the Store
-page; manual review typically takes 2–5 business days. Nothing has been changed
-in Partner Center.
+support request, which can also confirm that the storefront reads the display
+name and whether the name is held elsewhere. Microsoft reviews profile changes
+before they appear on the Store page; review can take several business days.
+Nothing has been changed in Partner Center.
+
+**Support intake (verified 3 December 2026):** after signing in, Engage
+Center's **Help + Support** page (German UI: **Hilfe und Support**) renders the
+intake form: product `Windows Apps & Games` is preselected and a problem type
+must be chosen. If the page stays blank, reload it. Microsoft documents the
+remaining steps as a Support AI Assistant conversation that ends in
+**Create support request**; the case is then listed under
+**Fälle verwalten**.
 
 **After approval:** no rebuild is required, because the 3.7.8 package already
 carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
@@ -151,6 +158,9 @@ Suggested support request (English):
 > account's registered name only in capitalization. Please also confirm that
 > the Microsoft Store page (product `9P4FPTHZHVJD`) shows the new name.
 
+Case number: _none yet_ – replace with the number from **Fälle verwalten**
+after submitting.
+
 ### AppX builds
 
 | Version | Package | Workflow run | SHA256 |
@@ -170,11 +180,10 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 Remaining:
 
-1. Correct the account-wide publisher display name from `NhoartApps` to
-   `NHoartApps` through Microsoft Store developer support; Partner Center
-   blocks the case-only change (see
-   [Publisher display name](#publisher-display-name)). No support request has
-   been filed yet. Re-check the Store page after Microsoft applies it.
+1. Submit the publisher-name support request from the account owner's session
+   (see [Publisher display name](#publisher-display-name)), record the case
+   number in this file, and re-check the Store page after Microsoft applies it.
+   Nothing has been submitted yet.
 
 ### History
 
