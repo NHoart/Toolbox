@@ -33,7 +33,8 @@ passed and the Store published it that day.
   3 Dec 2026
 - Content: corrects the developer and copyright details to NHoartApps; no
   functional changes
-- Local copy: `build/release-verify/v3.7.8/appx/Toolbox-3.7.8.appx`
+- Artifact: `Toolbox-appx` from run `47130887161`, checked against
+  `SHA256SUMS.txt`
 
 **3.7.7 is published:** Toolbox 3.7.7 was released on 3 December 2026 and
 published by the Store the same day after passing certification.
@@ -81,57 +82,6 @@ SHA256 `b667707c43085a9c8d29369ff30a9a72bfd3a7960f07c54b06e021ac92677c1e`) was
 built from the `v3.7.4` tag by run `46014096867` on 27 Nov 2026, but 3.7.5
 supersedes it.
 
-### Publisher display name
-
-The Store page derives two names from different places:
-
-- **Developer** and **copyright** come from the listing (`devStudio` and
-  `copyright`). 3.7.8 sets both to **NHoartApps**.
-- The **publisher** line comes from the account-wide **Publisher display name**
-  under **Account settings → Legal info → Developer → Contact info →
-  Publisher name**. It is still `NhoartApps` because that is how the name was
-  registered when the developer account was created.
-
-Changing that field does **not** affect the package identity or the product:
-`Package/Identity/Name` (`NhoartApps.ToolboxforWindows` in Partner Center, the
-manifest uses `NHoartApps.ToolboxforWindows`; the Store compares it
-case-insensitively), `Package/Identity/Publisher`
-(`CN=4C6F0CE5-5A19-4199-945D-0218158D3762`) and the package family name
-(`NhoartApps.ToolboxforWindows_3k56c0689t70p`) are permanent, and the Windows
-publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
-so every product of the account shows it; the account currently lists exactly
-one product (Toolbox for Windows).
-
-The Store page is expected to take the publisher line from that display name.
-No rebuild is required: 3.7.8 already carries `NHoartApps` in
-`Properties/PublisherDisplayName`. Partner Center's warning that a name change
-needs a new package and submission still applies in general, so after Microsoft
-approves the rename, publish the next submission (section 6) if the Store page
-has not picked up the name by then.
-
-**Blocked in self-service (3 December 2026):** Partner Center rejects the
-case-only change with “This company name is not available.” The availability
-check compares case-insensitively, so the likely cause is that `NHoartApps`
-collides with the account's own registered name `NhoartApps`; unrelated new
-names pass the check. A two-step rename via a temporary unique name could work
-in principle, but it needs two reviews and shows a different name on the Store
-in between, so it is not the recommended path. The practical route is a
-Microsoft Store developer support request (**Contact Support** in Partner
-Center), which can also confirm whether the name is held elsewhere. Microsoft
-reviews such a profile change before it appears on the Store page; manual
-review typically takes 2–5 business days. Nothing was changed in Partner
-Center.
-
-Suggested support request (English):
-
-> Please correct the publisher display name of seller ID `97355160` from
-> “NhoartApps” to “NHoartApps” – only the capitalization of the second letter
-> changes. The Windows publisher ID must stay `NhoartApps` and the package
-> identity must not change. The Partner Center publisher-name check reports
-> “This company name is not available” although the name differs from the
-> account's registered name only in capitalization. Product: Toolbox for
-> Windows, Store ID `9P4FPTHZHVJD`.
-
 ### Partner Center
 
 | Field | Value |
@@ -146,6 +96,58 @@ Suggested support request (English):
 | Submission last changed | 3 December 2026 |
 | Publication | live since 3 December 2026 |
 | Age ratings | USK 0, PEGI 3, ESRB Everyone, IARC 3+, Microsoft Store 3+ |
+
+### Publisher display name
+
+The Store page uses two different names:
+
+- **Developer** and **copyright** come from the listing (`devStudio` and
+  `copyright`). 3.7.8 sets both to `NHoartApps`.
+- The **publisher** line is expected to come from the account-wide **Publisher
+  display name** under **Account settings → Legal info → Developer → Contact
+  info → Publisher name**. It is still `NhoartApps`, the name registered when
+  the developer account was created.
+
+Changing that field does not affect the package identity:
+`Package/Identity/Name` (`NhoartApps.ToolboxforWindows` in Partner Center; the
+manifest uses `NHoartApps.ToolboxforWindows`, compared case-insensitively),
+`Package/Identity/Publisher`
+(`CN=4C6F0CE5-5A19-4199-945D-0218158D3762`) and the package family name
+(`NhoartApps.ToolboxforWindows_3k56c0689t70p`) are permanent, and the Windows
+publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
+so every product of the account shows it; the account lists exactly one
+product (Toolbox for Windows).
+
+**Blocked in self-service (3 December 2026):** Partner Center rejects the
+case-only change with “This company name is not available.” The availability
+check compares case-insensitively, so the likely cause is a collision with the
+account's own registered name; unrelated new names pass. A two-step rename via
+a temporary unique name could work in principle but needs two reviews and shows
+a different name in between. The practical route is a Microsoft Store developer
+support request (**Contact Support** in Partner Center), which can also confirm
+that the storefront reads the display name and whether the name is held
+elsewhere. Microsoft reviews profile changes before they appear on the Store
+page; manual review typically takes 2–5 business days. Nothing has been changed
+in Partner Center.
+
+**After approval:** no rebuild is required, because the 3.7.8 package already
+carries `Properties/PublisherDisplayName` `NHoartApps` (verified in the
+manifest; Partner Center's Product identity page shows the account's reserved
+value there). Partner Center warns that a name change needs a new package and
+submission, so publish the next submission (section 6) if the Store page has
+not picked up the name. If an upload is rejected for a publisher-display-name
+mismatch while the review is pending, wait for the approval instead of
+rebuilding.
+
+Suggested support request (English):
+
+> Please correct the publisher display name of seller ID `97355160` from
+> “NhoartApps” to “NHoartApps” – only the capitalization of the second letter
+> changes. The Windows publisher ID must stay `NhoartApps` and the package
+> identity must not change. The Partner Center publisher-name check reports
+> “This company name is not available” although the name differs from the
+> account's registered name only in capitalization. Please also confirm that
+> the Microsoft Store page (product `9P4FPTHZHVJD`) shows the new name.
 
 ### AppX builds
 
@@ -171,8 +173,6 @@ Remaining:
    blocks the case-only change (see
    [Publisher display name](#publisher-display-name)). Re-check the Store page
    after Microsoft applies it.
-2. For the next release, follow section 6 again: bump, tag, build, upload and
-   submit.
 
 ### History
 
@@ -218,6 +218,9 @@ Remaining:
   AppX SHA256 and manifest)
 - 3.7.8 EXE/AppX metadata checked: `CompanyName`/`LegalCopyright` contain
   **NHoartApps**, no incorrect personal name
+- 3.7.8 AppX manifest (workflow artifact, SHA256 matches):
+  `Properties/PublisherDisplayName` is `NHoartApps`, identity
+  `NHoartApps.ToolboxforWindows`, x64, version `3.7.8.0`
 - AppX 3.7.6 SHA256 matches `SHA256SUMS.txt`; manifest identity
   `NHoartApps.ToolboxforWindows`, version `3.7.6.0`, x64, four languages with
   `en-US` first, capabilities `runFullTrust` and `privateNetworkClientServer`
