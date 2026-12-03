@@ -128,9 +128,9 @@ Suggested support request (English):
 > “NhoartApps” to “NHoartApps” – only the capitalization of the second letter
 > changes. The Windows publisher ID must stay `NhoartApps` and the package
 > identity must not change. The Partner Center publisher-name check reports
-> “This company name is not available” because it compares case-insensitively
-> against the account's own registered name. Product: Toolbox for Windows,
-> Store ID `9P4FPTHZHVJD`.
+> “This company name is not available” although the name differs from the
+> account's registered name only in capitalization. Product: Toolbox for
+> Windows, Store ID `9P4FPTHZHVJD`.
 
 ### Partner Center
 
