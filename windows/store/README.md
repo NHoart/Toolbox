@@ -190,8 +190,8 @@ Toolbox 3.7.8 is submitted and in certification. Remaining:
 - Partner Center Submission 6 (3 Dec 2026): package **Validated**, all four
   package languages **Updated**, all four Store listings **Updated** with the
   3.7.7 texts (391/436/398/435 characters); the French screenshots were
-  replaced (the other 23 images were byte-identical); submission **in
-  certification** (`runFullTrust` approval warning, as before)
+  replaced (the other 23 images were byte-identical); submission **published**
+  on 3 December 2026 (`runFullTrust` approval warning, as before)
 
 ## One-time setup
 
@@ -271,9 +271,9 @@ The existing `windows-exe.yml` workflow is unchanged. The Store version is
 
 ### 4. Upload the AppX to Partner Center
 
-Current state (3 Dec 2026): 3.7.7 is in certification from Submission 6
-(`1152921505702585213`) with `Toolbox-3.7.7.appx` (version `3.7.7.0`, checksum
-above); 3.7.5 remains live until publication. The steps below describe the flow
+Current state (3 Dec 2026): 3.7.8 is in certification from Submission 7
+(`1152921505702585880`) with `Toolbox-3.7.8.appx` (version `3.7.8.0`, checksum
+above); 3.7.7 remains live until publication. The steps below describe the flow
 of a submission and apply unchanged to later versions.
 
 1. **Start the workflow:** **Actions → Microsoft Store (AppX) → Run workflow**.
@@ -344,14 +344,14 @@ installation table. Without `STORE_URL` the row stays empty.
 4. The Store updates installed apps; `electron-updater` is disabled in the Store
    version.
 
-Submission 6 uses `Toolbox-3.7.7.appx` from run `47114149334` (3 Dec 2026) and
-is in certification; once published it supersedes 3.7.6 and 3.7.5. Submission 5
-uses `Toolbox-3.7.5.appx` from run `46139026803` (28 Nov 2026) and published
-3.7.5 on 29 Nov 2026. It supersedes `Toolbox-3.7.4.appx` (run `46014096867`,
-never submitted) and `Toolbox-3.7.3.appx` (run `44847964079`, Submission 4,
-superseded). The existing `v3.7.1` artifact was built before the
-Settings change and must not be reused; `Toolbox-3.7.2.appx` predates the brand
-header.
+Submission 7 uses `Toolbox-3.7.8.appx` from run `47130887161` (3 Dec 2026) and
+is in certification. Submission 6 published 3.7.7 on 3 Dec 2026; it superseded
+3.7.6 and 3.7.5. Submission 5 used `Toolbox-3.7.5.appx` from run `46139026803`
+(28 Nov 2026) and published 3.7.5 on 29 Nov 2026. It supersedes
+`Toolbox-3.7.4.appx` (run `46014096867`, never submitted) and
+`Toolbox-3.7.3.appx` (run `44847964079`, Submission 4, superseded). The
+existing `v3.7.1` artifact was built before the Settings change and must not be
+reused; `Toolbox-3.7.2.appx` predates the brand header.
 
 Later automation can use the Microsoft Store Developer CLI with an Entra ID app.
 That requires seller ID, tenant ID, client ID and client secret; these
@@ -383,7 +383,7 @@ ID: `9P4FPTHZHVJD`.
 
 > **Historical note:** `Toolbox-3.6.0.appx` carried the four languages and the
 > manual language choice and was published in the Store on 18 Nov 2026; it is
-> superseded. 3.7.5 is live and declares the same four languages. 3.3.2 was
+> superseded. 3.7.7 is live and declares the same four languages. 3.3.2 was
 > removed from that earlier submission. The build runs on Windows or through the
 > **Microsoft Store (AppX)** workflow; it is not possible on macOS.
 
