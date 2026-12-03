@@ -94,22 +94,33 @@ The Store page derives two names from different places:
 
 Changing that field does **not** affect the package identity or the product:
 `Package/Identity/Name` (`NhoartApps.ToolboxforWindows` in Partner Center, the
-manifest uses `NHoartApps.ToolboxforWindows`), `Package/Identity/Publisher`
+manifest uses `NHoartApps.ToolboxforWindows`; the Store compares it
+case-insensitively), `Package/Identity/Publisher`
 (`CN=4C6F0CE5-5A19-4199-945D-0218158D3762`) and the package family name
 (`NhoartApps.ToolboxforWindows_3k56c0689t70p`) are permanent, and the Windows
 publisher ID `NhoartApps` cannot be renamed. The display name is account-wide,
 so every product of the account shows it; the account currently lists exactly
-one product (Toolbox for Windows). 3.7.8 already carries `NHoartApps` in
-`Properties/PublisherDisplayName`, so no repackaging is needed.
+one product (Toolbox for Windows).
+
+The Store page is expected to take the publisher line from that display name.
+No rebuild is required: 3.7.8 already carries `NHoartApps` in
+`Properties/PublisherDisplayName`. Partner Center's warning that a name change
+needs a new package and submission still applies in general, so after Microsoft
+approves the rename, publish the next submission (section 6) if the Store page
+has not picked up the name by then.
 
 **Blocked in self-service (3 December 2026):** Partner Center rejects the
-case-only change with “This company name is not available.” Its availability
-check compares case-insensitively, so `NHoartApps` collides with the account's
-own registered name `NhoartApps`; unrelated new names pass the check. The
-correction therefore needs a Microsoft Store developer support request
-(**Contact Support** in Partner Center). Microsoft reviews such a profile
-change before it appears on the Store page; manual review typically takes
-2–5 business days. Nothing was changed in Partner Center.
+case-only change with “This company name is not available.” The availability
+check compares case-insensitively, so the likely cause is that `NHoartApps`
+collides with the account's own registered name `NhoartApps`; unrelated new
+names pass the check. A two-step rename via a temporary unique name could work
+in principle, but it needs two reviews and shows a different name on the Store
+in between, so it is not the recommended path. The practical route is a
+Microsoft Store developer support request (**Contact Support** in Partner
+Center), which can also confirm whether the name is held elsewhere. Microsoft
+reviews such a profile change before it appears on the Store page; manual
+review typically takes 2–5 business days. Nothing was changed in Partner
+Center.
 
 Suggested support request (English):
 
@@ -269,8 +280,12 @@ Remaining:
 }
 ```
 
-`identityName` and `publisher` must match the Partner Center values **exactly**.
-The Store re-signs the package later; a certificate of your own is not needed.
+`identityName` and `publisher` must match the Partner Center values; the Store
+compares the identity name case-insensitively (the manifest uses
+`NHoartApps.ToolboxforWindows` while Partner Center displays
+`NhoartApps.ToolboxforWindows`, and the package validates). The `publisher` CN
+must match exactly. The Store re-signs the package later; a certificate of your
+own is not needed.
 
 The values are already set for this product:
 
@@ -430,7 +445,7 @@ ID: `9P4FPTHZHVJD`.
 
 > **Historical note:** `Toolbox-3.6.0.appx` carried the four languages and the
 > manual language choice and was published in the Store on 18 Nov 2026; it is
-> superseded. 3.7.7 is live and declares the same four languages. 3.3.2 was
+> superseded. 3.7.8 is live and declares the same four languages. 3.3.2 was
 > removed from that earlier submission. The build runs on Windows or through the
 > **Microsoft Store (AppX)** workflow; it is not possible on macOS.
 
@@ -600,7 +615,7 @@ all four languages; the live listing keeps the older set until the corrected
 submission passes certification.
 
 The **package languages** in `windows/package.json` are `en-US`, `de-DE`,
-`es-ES` and `fr-FR`. The 3.7.7 AppX `Toolbox-3.7.7.appx` declares the same four
+`es-ES` and `fr-FR`. The 3.7.8 AppX `Toolbox-3.7.8.appx` declares the same four
 languages in its `AppxManifest.xml`, with `en-US` listed first, and it keeps the
 manual language choice.
 
