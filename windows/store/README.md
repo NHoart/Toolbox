@@ -49,7 +49,8 @@ published by the Store the same day after passing certification.
 - Store screenshots re-rendered for 3.7.7 and recorded in a capture manifest;
   only the French history image changed
 - Superseded by 3.7.8, which corrects the developer and copyright details
-- Local copy: `build/release-verify/v3.7.7/appx/Toolbox-3.7.7.appx`
+- Artifact: `Toolbox-appx` from run `47114149334`, checked against
+  `SHA256SUMS.txt`
 
 **3.7.6 was built but never submitted:** `Toolbox-3.7.6.appx` (version
 `3.7.6.0`, SHA256
@@ -69,7 +70,8 @@ and verified:
   change times, so a speed-only change no longer overwrites a newer value from
   another device; water logged from the widget or via Siri reaches the other
   devices immediately while the app is running
-- Local copy: `build/release-verify/v3.7.5/appx/Toolbox-3.7.5.appx`
+- Artifact: `Toolbox-appx` from run `46139026803`, checked against
+  `SHA256SUMS.txt`
 
 **Submission 4 (`1152921505702465324`, 3.7.3) was live until 29 November 2026:**
 `Toolbox-3.7.3.appx` (version `3.7.3.0`, x64, SHA256
@@ -105,8 +107,8 @@ The Store page uses two different names:
   `copyright`). 3.7.8 sets both to `NHoartApps`.
 - The **publisher** line is expected to come from the account-wide **Publisher
   display name** under **Account settings → Legal info → Developer → Contact
-  info → Publisher name**. It is still `NhoartApps`, the name registered when
-  the developer account was created.
+  info → Publisher name**. It is still `NhoartApps`, the account's current
+  registered name.
 
 Changing that field does not affect the package identity:
 `Package/Identity/Name` (`NhoartApps.ToolboxforWindows` in Partner Center; the
@@ -171,8 +173,8 @@ Remaining:
 1. Correct the account-wide publisher display name from `NhoartApps` to
    `NHoartApps` through Microsoft Store developer support; Partner Center
    blocks the case-only change (see
-   [Publisher display name](#publisher-display-name)). Re-check the Store page
-   after Microsoft applies it.
+   [Publisher display name](#publisher-display-name)). No support request has
+   been filed yet. Re-check the Store page after Microsoft applies it.
 
 ### History
 
