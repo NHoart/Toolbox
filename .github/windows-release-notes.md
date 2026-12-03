@@ -6,6 +6,14 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.7.8
+
+- **Corrected developer and copyright details:** Windows file properties, Apps &
+  Features and the Microsoft Store listing now show **NHoartApps** instead of an
+  incorrect personal name.
+- **No functional changes on Windows:** the tools, water tracker, installer
+  update check, Wi-Fi sync and the Microsoft Store version behave as in 3.7.7.
+
 ### New in 3.7.7
 
 - **Correct French day label at zero:** on the History tab the day label now

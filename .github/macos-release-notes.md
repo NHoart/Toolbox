@@ -11,6 +11,14 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.7.8
+
+- **Corrected developer and copyright details on Windows:** the Microsoft Store
+  listing and the Windows package now credit **NHoartApps** instead of an
+  incorrect personal name.
+- **No functional changes on macOS:** the tools, water tracker, sync, widget and
+  Siri shortcuts behave exactly as in 3.7.7.
+
 ### New in 3.7.7
 
 - **Correct French day label at zero:** the History statistics now read

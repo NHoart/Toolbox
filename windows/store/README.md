@@ -422,8 +422,10 @@ identical.
 `Wassertracker` · `Wasser trinken` · `Zähler` · `Einheitenrechner` ·
 `Downloadzeit berechnen` · `Stromverbrauch berechnen` · `WLAN Sync`
 
-**Copyright:** © 2026 Noah Hartmann  
-**Developed by:** Noah Hartmann  
+**Copyright:** © 2026 NHoartApps
+
+**Developed by:** NHoartApps
+
 **Support:** <https://github.com/NHoart/Toolbox/issues>  
 **Website:** <https://github.com/NHoart/Toolbox>  
 **Privacy policy:** <https://github.com/NHoart/Toolbox/blob/main/PRIVACY.md>  

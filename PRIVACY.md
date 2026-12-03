@@ -7,7 +7,7 @@ account and no server operated by the provider.
 
 ## Controller
 
-Noah Hartmann
+NHoartApps
 Contact: https://github.com/NHoart/Toolbox/issues
 
 ## Local data

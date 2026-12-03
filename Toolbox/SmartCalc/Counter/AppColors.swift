@@ -2,7 +2,7 @@
 //  AppColors.swift
 //  counter
 //
-//  Created by Noah H on 02.11.26.
+//  Created by NHoartApps on 02.11.26.
 //
 
 import SwiftUI
