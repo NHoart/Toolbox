@@ -22,18 +22,24 @@ Newer GitHub releases do not automatically reach the Store; every Store version
 needs its own submission (section 6). 3.5.0 and 3.6.1 were deliberately not
 submitted.
 
-**3.7.6 is built and ready for the next submission:** Toolbox 3.7.6 was released
-on 3 December 2026 and its AppX is verified, but it is not yet in the Store.
-The live version remains 3.7.5.
+**3.7.7 is ready for the next submission:** Toolbox 3.7.7 was released on
+3 December 2026; the live version remains 3.7.5 until the new AppX is
+submitted.
 
-- Package: `Toolbox-3.7.6.appx`, version `3.7.6.0`, x64, 156 MB
-- SHA256: `fb4992ed975bc672ae5cad4feb2b732c8b5d516992a335b68ac158d8493b9176`
-- Workflow run `47000294108` from the `v3.7.6` tag (commit `827fb8a`),
-  3 Dec 2026
-- Content: days without an entry no longer count in the water statistics; the
-  day list shows an empty state instead of 30 rows with 0 ml
-- Store screenshots re-rendered for 3.7.6; only the four history images changed
-- Local copy: `build/store/v3.7.6/Toolbox-3.7.6.appx`
+- Package: `Toolbox-3.7.7.appx`, version `3.7.7.0`, x64, 156 MB
+- Workflow: the `v3.7.7` tag run; the checksum is recorded after the build
+- Content: days without an entry no longer count in the water statistics, the
+  day list shows an empty state instead of 30 rows with 0 ml, and French shows
+  “0 sur 0 jour” instead of “0 sur 0 jours”
+- Store screenshots re-rendered for 3.7.7 and recorded in a capture manifest;
+  only the French history image changed
+- Local copy: `build/store/v3.7.7/Toolbox-3.7.7.appx`
+
+**3.7.6 was built but never submitted:** `Toolbox-3.7.6.appx` (version
+`3.7.6.0`, SHA256
+`fb4992ed975bc672ae5cad4feb2b732c8b5d516992a335b68ac158d8493b9176`) came from
+run `47000294108` at the `v3.7.6` tag (commit `827fb8a`) and is superseded by
+3.7.7.
 
 **Submission 5 (`1152921505702542254`, 3.7.5) is published:** submitted on
 29 November 2026 with the texts below in all four listings and published the
@@ -90,12 +96,12 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-Toolbox 3.7.6 is built and its Store screenshots are re-rendered, but it is not
+Toolbox 3.7.7 is built and its Store screenshots are re-rendered, but it is not
 yet submitted. Remaining:
 
-1. Upload `Toolbox-3.7.6.appx` in Partner Center (remove the 3.7.5 package
+1. Upload `Toolbox-3.7.7.appx` in Partner Center (remove the 3.7.5 package
    first), wait for **Validated**, and confirm the four package languages.
-2. Paste the prepared 3.7.6 “What's new” texts into all four listings and upload
+2. Paste the prepared 3.7.7 “What's new” texts into all four listings and upload
    the re-rendered screenshots for all four languages.
 3. Submit for certification; after publication, update the live version here
    and in the root `README.md`.
@@ -401,17 +407,22 @@ listing. The files live under `windows/store/screenshots/<language>/`
 (`de`, `en`, `es`, `fr`); motifs in tab order: today (water tracker), history,
 units, counter, download time and power usage.  
 **What's new in this version:** the Store currently lists **3.7.5**
-(`Toolbox-3.7.5.appx`, Submission 5). The 3.7.6 texts for the next submission
+(`Toolbox-3.7.5.appx`, Submission 5). The 3.7.7 texts for the next submission
 come first; the 3.7.5 texts are the live listing.
 
-**3.7.6 texts (next submission, not yet in the Store):** the AppX is built
-from the `v3.7.6` tag (run `47000294108`, checksum and manifest verified). Use
-these texts in the next submission:
+**3.7.7 texts (next submission, not yet in the Store):** 3.7.7 supersedes the
+built 3.7.6 AppX and adds the French zero-day label to the water statistics
+fix. Use these texts in the next submission:
 
 - de-DE: `Tage ohne Eintrag zählen nicht mehr in der Wasserstatistik: Der Durchschnitt, die erreichten Tagesziele und die Tagesliste beziehen sich nur noch auf Tage, an denen tatsächlich Wasser eingetragen wurde. Ein ausgelassener Tag senkt den Durchschnitt daher nicht mehr und gilt nicht als verpasstes Ziel; das Diagramm zeigt weiterhin die letzten 30 Tage. Ohne Einträge erscheint in der Liste „Noch keine Einträge.“ statt 30 Zeilen mit 0 ml.`
 - en-US: `Days without an entry no longer count in the water statistics: the average, the number of goals reached and the day list are based only on days on which water was actually logged. A skipped day therefore no longer lowers the average or counts as a missed goal; the chart still spans the last 30 days. When nothing was logged, the list now says “No entries yet.” instead of 30 rows with 0 ml.`
 - es-ES: `Los días sin registro ya no cuentan en las estadísticas de agua: la media, los objetivos alcanzados y la lista de días se basan solo en los días en los que se registró agua. Por eso, un día omitido ya no reduce la media ni cuenta como un objetivo incumplido; el gráfico sigue mostrando los últimos 30 días. Si no hay registros, la lista muestra «Aún no hay registros» en lugar de 30 filas con 0 ml.`
-- fr-FR: `Les jours sans saisie ne comptent plus dans les statistiques d’eau : la moyenne, les objectifs atteints et la liste des jours ne portent désormais que sur les jours où de l’eau a réellement été saisie. Un jour ignoré ne fait donc plus baisser la moyenne et ne compte plus comme un objectif manqué ; le graphique couvre toujours les 30 derniers jours. Sans saisie, la liste affiche « Aucune saisie pour le moment » au lieu de 30 lignes à 0 ml.`
+- fr-FR: `Les jours sans saisie ne comptent plus dans les statistiques d’eau : moyenne, objectifs atteints et liste des jours ne portent que sur les jours réellement saisis. Un jour ignoré ne fait donc plus baisser la moyenne et ne compte plus comme un objectif manqué ; le graphique couvre toujours les 30 derniers jours. Sans saisie, la liste affiche « Aucune saisie pour le moment » et le libellé « 0 sur 0 jour » au lieu de 30 lignes à 0 ml.`
+
+**3.7.6 texts (built but never submitted; superseded by 3.7.7):** the de-DE,
+en-US and es-ES texts are identical to the 3.7.7 block; only the French text
+changed. `Toolbox-3.7.6.appx` was built from the `v3.7.6` tag (run
+`47000294108`, checksum and manifest verified) but is not submitted.
 
 **3.7.5 texts (live in the Store, Submission 5):** built from the `v3.7.5` tag
 by run `46139026803` on 28 Nov 2026. These texts cover the counter-sync fix,
@@ -451,18 +462,16 @@ The screenshots show the interface in the respective Store language. The images
 were produced with the localized app; the German listing still uses the German
 screenshots.
 
-The 3.7.6 set was re-rendered on 3 December 2026 after the History tab stopped
-listing days without an entry; only the four history images changed, the other
-five motifs were reproduced unchanged.
+The 3.7.7 set was re-rendered on 3 December 2026 after the French history label
+changed to the singular at zero; only `fr/fr-02-history.png` changed, the other
+23 images were reproduced byte for byte. The capture disables animations, so
+repeated runs produce identical images.
 
-The checker still reports REVIEW for this set because it attributes the 20
-byte-identical images to their original commit (`ff0f722`) and compares the UI
-against that older commit; all 24 images were re-rendered, and the four changed
-history images were reviewed before uploading.
-
-Known wording limitation: the French empty state reads “0 sur 0 jours”; French
-uses the singular for zero, but the shared plural rule switches only at exactly
-one. The statistics are unaffected; fix it in a later app version.
+`capture-store-screenshots.js` writes `manifest.json` next to the images with a
+SHA-256 of the Windows interface (`windows/renderer`, `windows/preload.js`) and
+of every image. The checker compares both, so a re-rendered set no longer looks
+stale just because an image is byte-identical to an older commit. The French
+zero-day wording is fixed; the empty state now reads “0 sur 0 jour”.
 
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
@@ -475,8 +484,9 @@ node_modules/.bin/electron scripts/capture-store-screenshots.js
 ```
 
 Before uploading, `node scripts/check-store-screenshots.js` reports missing or
-outdated images; `--live` also compares the four Store listings with the catalog
-(count and size; the Store re-encodes uploads).
+outdated images and verifies the capture manifest; `--live` also compares the
+four Store listings with the catalog (count and size; the Store re-encodes
+uploads).
 
 The script renders the six tabs in German, English, Spanish and French and
 writes them to `windows/store/screenshots/<language>/`. Upload the new set for
@@ -615,5 +625,8 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] Build `Toolbox-3.7.6.appx` from the `v3.7.6` tag (run `47000294108`,
       checksum verified)
 - [x] Re-render the Store screenshots for 3.7.6 (only the history motif changed)
-- [ ] Upload `Toolbox-3.7.6.appx`, paste the 3.7.6 "What's new" texts and the
-      new screenshots into the four Store listings and submit
+- [x] 3.7.6 was built but not submitted; 3.7.7 supersedes it
+- [x] Prepare the 3.7.7 "What's new" texts in all four languages
+- [ ] After the 3.7.7 release, build `Toolbox-3.7.7.appx`, paste the 3.7.7
+      "What's new" texts and the re-rendered screenshots into the four Store
+      listings and submit

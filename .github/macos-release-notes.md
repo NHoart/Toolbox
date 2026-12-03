@@ -11,6 +11,14 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.7.7
+
+- **Correct French day label at zero:** the History statistics now read
+  “0 sur 0 jour” instead of “0 sur 0 jours”, because French uses the singular
+  for zero. The numbers themselves are unchanged.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.7.6.
+
 ### New in 3.7.6
 
 - **Skipped days no longer count in the water statistics:** the average, the
