@@ -13,8 +13,9 @@ const path = require('node:path')
 
 const windowsRoot = path.join(__dirname, '..')
 
-// The renderer and the preload script that supplies its data.
-const UI_PATHS = Object.freeze(['renderer', 'preload.js'])
+// The renderer, the preload script that supplies its data and the store that
+// computes the day list the History screenshots show.
+const UI_PATHS = Object.freeze(['renderer', 'preload.js', 'src/store.js'])
 const UI_PATHS_REPO = Object.freeze(UI_PATHS.map(uiPath => `windows/${uiPath}`))
 
 function collect(directory, prefix) {
@@ -54,4 +55,4 @@ function hashUi() {
   return hash.digest('hex')
 }
 
-module.exports = { UI_PATHS, UI_PATHS_REPO, uiFiles, hashFile, hashUi }
+module.exports = { UI_PATHS_REPO, uiFiles, hashFile, hashUi }

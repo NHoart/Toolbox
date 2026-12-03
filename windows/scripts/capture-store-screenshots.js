@@ -115,6 +115,18 @@ async function waitForPage(win) {
   await wait(600)
 }
 
+// Waits until the new tab has been laid out and painted. Two frames make the
+// capture independent of a busy machine; without them the first screenshot of
+// a run could still show the sidebar from before the click.
+async function settle(win) {
+  await win.webContents.executeJavaScript(`
+    new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.body.getBoundingClientRect()
+      resolve(true)
+    })))
+  `)
+}
+
 async function capture(win) {
   for (const language of LANGUAGES) {
     await win.webContents.executeJavaScript(
@@ -133,6 +145,7 @@ async function capture(win) {
       await win.webContents.executeJavaScript(
         `document.querySelector('.nav-row[data-tab="${tab.id}"]').click()`
       )
+      await settle(win)
       await wait(450)
 
       const image = await win.webContents.capturePage()

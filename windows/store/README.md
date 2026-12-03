@@ -642,8 +642,8 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
 - [x] 3.7.6 was built but not submitted; 3.7.7 supersedes it
 - [x] Prepare the 3.7.7 "What's new" texts in all four languages
 - [x] Build `Toolbox-3.7.7.appx` from the `v3.7.7` tag (run `47114149334`,
-      checksum verified) and record it in the capture manifest
-- [x] Re-render the Store screenshots for 3.7.7 (only the French history motif
-      changed)
+      checksum verified)
+- [x] Re-render the Store screenshots for 3.7.7 and record them in the capture
+      manifest (only the French history motif changed)
 - [ ] Upload `Toolbox-3.7.7.appx`, paste the 3.7.7 "What's new" texts and the
       re-rendered screenshots into the four Store listings and submit

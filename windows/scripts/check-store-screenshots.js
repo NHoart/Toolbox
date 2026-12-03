@@ -25,8 +25,9 @@ const {
   SCREENSHOT_LANGUAGES,
   SCREENSHOT_TABS,
   SCREENSHOT_VIEWPORT,
+  screenshotFiles,
 } = require('./store-screenshot-set')
-const { UI_PATHS_REPO, hashFile, hashUi } = require('./ui-hash')
+const { UI_PATHS_REPO, uiFiles, hashFile, hashUi } = require('./ui-hash')
 
 const windowsRoot = path.join(__dirname, '..')
 const repoRoot = path.join(windowsRoot, '..')
@@ -115,11 +116,6 @@ async function liveListings() {
   return entries
 }
 
-function parseVersion(packageFullName) {
-  const match = packageFullName && packageFullName.match(/^[^_]+_([\d.]+)_/)
-  return match ? match[1] : null
-}
-
 async function main() {
   const live = process.argv.includes('--live')
   if (!store.storeId) {
@@ -127,15 +123,9 @@ async function main() {
     process.exit(1)
   }
 
-  const expected = []
-  for (const language of SCREENSHOT_LANGUAGES) {
-    for (const tab of SCREENSHOT_TABS) {
-      expected.push({
-        language,
-        relative: path.join(language, `${language}-${tab.name}.png`),
-      })
-    }
-  }
+  const expected = screenshotFiles().map(file => ({
+    relative: path.join(...file.split('/')),
+  }))
 
   const problems = []
   const reviews = []
@@ -195,9 +185,18 @@ async function main() {
   let manifestUiMatches = false
   if (manifest) {
     const recordedHash = manifest.ui && manifest.ui.sha256
+    const uiFileCount = uiFiles().length
     manifestUiMatches = recordedHash === hashUi()
     if (!manifestUiMatches) {
       reviews.push(`the UI changed since the screenshots were captured (${capturedAt(manifest.capturedAt)})`)
+    }
+    if (!manifest.ui
+        || !Number.isInteger(manifest.ui.fileCount)
+        || manifest.ui.fileCount !== uiFileCount) {
+      const recordedCount = manifest.ui && manifest.ui.fileCount !== undefined
+        ? manifest.ui.fileCount
+        : 'an unknown number of'
+      reviews.push(`the capture manifest covers ${recordedCount} UI files, expected ${uiFileCount}`)
     }
     if (!manifest.viewport
         || manifest.viewport.width !== SCREENSHOT_VIEWPORT.width

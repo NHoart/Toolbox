@@ -25,6 +25,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD="$ROOT/build/localization"
 CONFIGURATION="${CONFIGURATION:-Debug}"
 PROBE="$BUILD/localization-fallback-probe"
+DAY_PROBE="$BUILD/day-plural-probe"
 MACOS_APP="$BUILD/macos/Toolbox.app"
 IOS_APP="$BUILD/ios/Toolbox.app"
 APP_CATALOG="$ROOT/Toolbox/Localizable.xcstrings"
@@ -182,6 +183,11 @@ for platform in macos ios; do
         --info-plist-key NSLocalNetworkUsageDescription \
         --missing-key NSLocalNetworkUsageDescription
 done
+
+echo
+echo "==> Day label plural rule"
+swiftc -O "$ROOT/Toolbox/Water/DayPlural.swift" "$ROOT/scripts/day-plural-probe.swift" -o "$DAY_PROBE"
+"$DAY_PROBE"
 
 echo
 if [[ "$FAILURES" -gt 0 ]]; then

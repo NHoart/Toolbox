@@ -25,4 +25,20 @@ const SCREENSHOT_TABS = Object.freeze([
 // The capture window is rendered at 2x, so the PNGs have exactly this size.
 const SCREENSHOT_VIEWPORT = Object.freeze({ width: 2464, height: 1648 })
 
-module.exports = { SCREENSHOT_LANGUAGES, SCREENSHOT_TABS, SCREENSHOT_VIEWPORT }
+// All screenshots of the set as POSIX paths, language by language.
+function screenshotFiles() {
+  const files = []
+  for (const language of SCREENSHOT_LANGUAGES) {
+    for (const tab of SCREENSHOT_TABS) {
+      files.push(`${language}/${language}-${tab.name}.png`)
+    }
+  }
+  return files
+}
+
+module.exports = {
+  SCREENSHOT_LANGUAGES,
+  SCREENSHOT_TABS,
+  SCREENSHOT_VIEWPORT,
+  screenshotFiles,
+}

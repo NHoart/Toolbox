@@ -1,13 +1,13 @@
 {
   "version": "3.7.7",
-  "capturedAt": "2026-12-03T13:16:06.860Z",
+  "capturedAt": "2026-12-03T13:35:11.647Z",
   "viewport": {
     "width": 2464,
     "height": 1648
   },
   "ui": {
-    "sha256": "6a5a958302ba0905860402900b398d648dc982506db985ae8fd5a4259a7cb1b7",
-    "fileCount": 6
+    "sha256": "071ac0b036027213f1d35832e9d1db50982c6486f549ab5e60855c8a28eead61",
+    "fileCount": 7
   },
   "screenshots": {
     "en/en-01-today.png": "ba25281299046839c9d4b40ffe112e1e8ee726860a1ff028ed3ef4f43b26cb90",

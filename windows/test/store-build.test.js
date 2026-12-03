@@ -6,9 +6,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { APPX_LANGUAGES } = require('../scripts/appx-languages')
 const {
-  SCREENSHOT_LANGUAGES,
-  SCREENSHOT_TABS,
   SCREENSHOT_VIEWPORT,
+  screenshotFiles,
 } = require('../scripts/store-screenshot-set')
 
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'))
@@ -62,14 +61,8 @@ test('the Store build removes the Updates section from Settings', () => {
 
 test('The Store screenshot manifest covers the complete set', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
-  const expected = []
-  for (const language of SCREENSHOT_LANGUAGES) {
-    for (const tab of SCREENSHOT_TABS) {
-      expected.push(`${language}/${language}-${tab.name}.png`)
-    }
-  }
 
-  assert.deepEqual(Object.keys(manifest.screenshots).sort(), expected.sort())
+  assert.deepEqual(Object.keys(manifest.screenshots).sort(), screenshotFiles().sort())
   assert.deepEqual(manifest.viewport, {
     width: SCREENSHOT_VIEWPORT.width,
     height: SCREENSHOT_VIEWPORT.height,
