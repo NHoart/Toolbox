@@ -5,6 +5,14 @@ unchanged; the Store version uses the same sync engine and the same local data.
 
 ## Status
 
+**In certification:** Submission 6 (`1152921505702585213`) with
+`Toolbox-3.7.7.appx` has been in Microsoft Store certification since
+3 December 2026. The package is validated, and all four listings were updated
+with the 3.7.7 “What's new” texts; the French screenshots were replaced with the
+re-rendered set, while the other 23 images were byte-identical and stayed
+unchanged. The Store publishes 3.7.7 after certification; until then, the live
+version is 3.7.5.
+
 **Live in the Store:** Toolbox 3.7.5 is certified and live in the Microsoft
 Store since 29 November 2026. It was built from the `v3.7.5` tag (commit
 `6f2f59e`) and contains the brand header, so the live app shows the logo title
@@ -22,9 +30,9 @@ Newer GitHub releases do not automatically reach the Store; every Store version
 needs its own submission (section 6). 3.5.0 and 3.6.1 were deliberately not
 submitted.
 
-**3.7.7 is ready for the next submission:** Toolbox 3.7.7 was released on
-3 December 2026; the live version remains 3.7.5 until the new AppX is
-submitted.
+**3.7.7 is submitted:** Toolbox 3.7.7 was released on 3 December 2026. The
+AppX was validated and submitted as Submission 6 on the same day; the live
+version remains 3.7.5 until certification finishes.
 
 - Package: `Toolbox-3.7.7.appx`, version `3.7.7.0`, x64, 156.2 MB
 - SHA256: `42970e4dfa4873ff41c9b7b8b623d3961d17ae9fcbd9f2387fa58731548af0c3`
@@ -73,14 +81,14 @@ supersedes it.
 | Field | Value |
 | --- | --- |
 | Product ID | `9P4FPTHZHVJD` |
-| Submission ID | `1152921505702542254` (Submission 5) |
+| Submission ID | `1152921505702585213` (Submission 6) |
 | Product name | Toolbox for Windows |
-| Status | live 3.7.5; Submission 5 published 29 Nov 2026 |
-| Package | `Toolbox-3.7.5.appx` – validated on upload |
-| Package version | `3.7.5.0`, x64 |
+| Status | in certification since 3 Dec 2026; live 3.7.5 |
+| Package | `Toolbox-3.7.7.appx` – validated on upload |
+| Package version | `3.7.7.0`, x64 |
 | Device family | Windows 10/11 Desktop, at least `10.0.17763.0` |
-| Submission last changed | 29 November 2026 |
-| Publication | 29 November 2026 (immediately after certification) |
+| Submission last changed | 3 December 2026 |
+| Publication | pending certification (3.7.5 live until then) |
 | Age ratings | USK 0, PEGI 3, ESRB Everyone, IARC 3+, Microsoft Store 3+ |
 
 ### AppX builds
@@ -99,15 +107,14 @@ The `v3.7.1` artifact predates the Settings change and must not be reused;
 
 ### Remaining Store work
 
-Toolbox 3.7.7 is built and its Store screenshots are re-rendered, but it is not
-yet submitted. Remaining:
+Toolbox 3.7.7 is submitted and in certification. Remaining:
 
-1. Upload `Toolbox-3.7.7.appx` in Partner Center (remove the 3.7.5 package
-   first), wait for **Validated**, and confirm the four package languages.
-2. Paste the prepared 3.7.7 “What's new” texts into all four listings and upload
-   the re-rendered screenshots for all four languages.
-3. Submit for certification; after publication, update the live version here
-   and in the root `README.md`.
+1. Wait for the certification result; the Store page updates automatically
+   after publication.
+2. After publication, confirm the catalog serves `3.7.7.0` and update the live
+   version here and in the root `README.md`.
+3. If certification is rejected, fix the named issue and resubmit; the draft
+   and package stay available in Partner Center.
 
 ### History
 
@@ -126,6 +133,7 @@ yet submitted. Remaining:
 | 29 Nov 2026 | Submission 5 passed certification and 3.7.5 published |
 | 3 Dec 2026 | 3.7.6 released; `Toolbox-3.7.6.appx` built (run `47000294108`, checksum verified); history screenshots re-rendered |
 | 3 Dec 2026 | 3.7.7 released; `Toolbox-3.7.7.appx` built (run `47114149334`, checksum verified); French history screenshot and capture manifest updated |
+| 3 Dec 2026 | Submission 6 (`1152921505702585213`) submitted with `Toolbox-3.7.7.appx`; package validated, all four listings updated, in certification |
 
 ### Checks performed
 
@@ -161,6 +169,11 @@ yet submitted. Remaining:
 - 3.7.7 Store screenshots: the checker reports **UP TO DATE** with the capture
   manifest; only `fr/fr-02-history.png` changed (77 pixels, the removed “s”)
 - Windows `npm test`: **55/55 passed**; `npm run smoke:sync`: passed
+- Partner Center Submission 6 (3 Dec 2026): package **Validated**, all four
+  package languages **Updated**, all four Store listings **Updated** with the
+  3.7.7 texts (391/436/398/435 characters); the French screenshots were
+  replaced (the other 23 images were byte-identical); submission **in
+  certification** (`runFullTrust` approval warning, as before)
 
 ## One-time setup
 
@@ -240,10 +253,10 @@ The existing `windows-exe.yml` workflow is unchanged. The Store version is
 
 ### 4. Upload the AppX to Partner Center
 
-Current state (29 Nov 2026): 3.7.5 is live from Submission 5
-(`1152921505702542254`) with `Toolbox-3.7.5.appx` (version `3.7.5.0`, checksum
-above). The steps below describe the flow of a submission and apply unchanged
-to later versions.
+Current state (3 Dec 2026): 3.7.7 is in certification from Submission 6
+(`1152921505702585213`) with `Toolbox-3.7.7.appx` (version `3.7.7.0`, checksum
+above); 3.7.5 remains live until publication. The steps below describe the flow
+of a submission and apply unchanged to later versions.
 
 1. **Start the workflow:** **Actions → Microsoft Store (AppX) → Run workflow**.
    For a release a `v<version>` tag is enough; the workflow then runs
@@ -313,10 +326,12 @@ installation table. Without `STORE_URL` the row stays empty.
 4. The Store updates installed apps; `electron-updater` is disabled in the Store
    version.
 
-Submission 5 uses `Toolbox-3.7.5.appx` from run `46139026803` (28 Nov 2026) and
-published 3.7.5 on 29 Nov 2026. It supersedes `Toolbox-3.7.4.appx` (run
-`46014096867`, never submitted) and `Toolbox-3.7.3.appx` (run `44847964079`,
-Submission 4, superseded). The existing `v3.7.1` artifact was built before the
+Submission 6 uses `Toolbox-3.7.7.appx` from run `47114149334` (3 Dec 2026) and
+is in certification; once published it supersedes 3.7.6 and 3.7.5. Submission 5
+uses `Toolbox-3.7.5.appx` from run `46139026803` (28 Nov 2026) and published
+3.7.5 on 29 Nov 2026. It supersedes `Toolbox-3.7.4.appx` (run `46014096867`,
+never submitted) and `Toolbox-3.7.3.appx` (run `44847964079`, Submission 4,
+superseded). The existing `v3.7.1` artifact was built before the
 Settings change and must not be reused; `Toolbox-3.7.2.appx` predates the brand
 header.
 
@@ -420,13 +435,14 @@ repository: <https://github.com/NHoart/Toolbox/blob/main/LICENSE>
 listing. The files live under `windows/store/screenshots/<language>/`
 (`de`, `en`, `es`, `fr`); motifs in tab order: today (water tracker), history,
 units, counter, download time and power usage.  
-**What's new in this version:** the Store currently lists **3.7.5**
-(`Toolbox-3.7.5.appx`, Submission 5). The 3.7.7 texts for the next submission
-come first; the 3.7.5 texts are the live listing.
+**What's new in this version:** the live Store still lists **3.7.5**
+(`Toolbox-3.7.5.appx`, Submission 5) until Submission 6 is certified. The
+submitted 3.7.7 texts come first; the 3.7.5 texts remain the live listing until
+publication.
 
-**3.7.7 texts (next submission, not yet in the Store):** 3.7.7 supersedes the
-built 3.7.6 AppX and adds the French zero-day label to the water statistics
-fix. Use these texts in the next submission:
+**3.7.7 texts (submitted in Submission 6, pending certification):** 3.7.7
+supersedes the built 3.7.6 AppX and adds the French zero-day label to the water
+statistics fix. These are the texts in the submitted listing:
 
 - de-DE: `Tage ohne Eintrag zählen nicht mehr in der Wasserstatistik: Der Durchschnitt, die erreichten Tagesziele und die Tagesliste beziehen sich nur noch auf Tage, an denen tatsächlich Wasser eingetragen wurde. Ein ausgelassener Tag senkt den Durchschnitt daher nicht mehr und gilt nicht als verpasstes Ziel; das Diagramm zeigt weiterhin die letzten 30 Tage. Ohne Einträge erscheint in der Liste „Noch keine Einträge.“ statt 30 Zeilen mit 0 ml.`
 - en-US: `Days without an entry no longer count in the water statistics: the average, the number of goals reached and the day list are based only on days on which water was actually logged. A skipped day therefore no longer lowers the average or counts as a missed goal; the chart still spans the last 30 days. When nothing was logged, the list now says “No entries yet.” instead of 30 rows with 0 ml.`
@@ -647,5 +663,8 @@ IARC 3+, Microsoft Store 3+. The IARC terms of use were accepted.
       checksum verified)
 - [x] Re-render the Store screenshots for 3.7.7 and record them in the capture
       manifest (only the French history motif changed)
-- [ ] Upload `Toolbox-3.7.7.appx`, paste the 3.7.7 "What's new" texts and the
+- [x] Upload `Toolbox-3.7.7.appx`, paste the 3.7.7 "What's new" texts and the
       re-rendered screenshots into the four Store listings and submit
+      Submission 6 (3 Dec 2026, `1152921505702585213`)
+- [x] Submission 6 is in certification; package validated and all four listings
+      updated
