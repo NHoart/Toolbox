@@ -12,9 +12,10 @@
 // the check can gate a Store submission. The capture script writes a manifest
 // with a hash of the interface and of every image; that separates a
 // re-rendered set from a stale one even when images are byte-identical to an
-// older commit. Without a manifest the checker falls back to git history.
-// The Store re-encodes uploaded images, so the live check compares count and
-// dimensions, not image bytes.
+// older commit. The manifest contains only content-derived data, so a repeat
+// capture with unchanged files produces the same manifest. The Store re-encodes
+// uploaded images, so the live check compares count and dimensions, not image
+// bytes.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -76,12 +77,6 @@ function pngSize(file) {
 
 function megabytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-function capturedAt(value) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return String(value || 'unknown date')
-  return `${date.toISOString().replace('T', ' ').slice(0, 16)} UTC`
 }
 
 async function liveListings() {
@@ -188,7 +183,7 @@ async function main() {
     const uiFileCount = uiFiles().length
     manifestUiMatches = recordedHash === hashUi()
     if (!manifestUiMatches) {
-      reviews.push(`the UI changed since the screenshots were captured (${capturedAt(manifest.capturedAt)})`)
+      reviews.push('the UI changed since the screenshots were captured')
     }
     if (!manifest.ui
         || !Number.isInteger(manifest.ui.fileCount)
@@ -228,53 +223,15 @@ async function main() {
         reviews.push(`the capture manifest lists an unknown screenshot: ${key}`)
       }
     }
-  } else if (fs.existsSync(screenshotRoot)) {
-    notes.push('no capture manifest; comparing with the committed screenshots')
+  } else {
+    reviews.push('the capture manifest is missing; re-render the set')
   }
 
   const gitAvailable = git(['rev-parse', '--is-inside-work-tree']) === 'true'
-  const commits = []
-  if (gitAvailable && !manifest) {
-    for (const item of expected) {
-      const file = path.join(screenshotRoot, item.relative)
-      if (!fs.existsSync(file)) continue
-      const output = git([
-        'log', '-1', '--format=%h%x00%ct%x00%ad', '--date=short', '--',
-        path.relative(repoRoot, file),
-      ])
-      if (!output) {
-        notes.push(`not tracked by git: ${path.join(SCREENSHOT_PATH, item.relative)}`)
-        continue
-      }
-      const [hash, timestamp, date] = output.split('\u0000')
-      commits.push({ hash, timestamp: Number(timestamp), date })
-    }
-  } else if (!gitAvailable) {
-    notes.push('git is not available; the UI comparison was skipped')
-  }
+  if (!gitAvailable) notes.push('git is not available; the uncommitted-file check was skipped')
 
-  commits.sort((a, b) => a.timestamp - b.timestamp)
-  const oldest = commits[0]
-  const hashes = [...new Set(commits.map(commit => commit.hash))]
-
-  let uiChanges = []
-  let uiSummary = ''
   let uncommitted = []
   if (gitAvailable) {
-    // Compare trees instead of listing commits: a merge or a same-day commit
-    // that does not change the UI would otherwise look like a stale capture.
-    if (oldest && !manifest) {
-      const diff = git([
-        'diff', '--stat', oldest.hash, 'HEAD', '--',
-        ...UI_PATHS.filter(uiPath => fs.existsSync(path.join(repoRoot, uiPath))),
-      ])
-      if (diff) {
-        const lines = diff.split('\n').filter(Boolean).map(line => line.trim())
-        uiChanges = lines.filter(line => line.includes('|'))
-        uiSummary = lines.find(line => /\bfiles? changed\b/.test(line)) || ''
-      }
-    }
-
     // -z keeps the two-character status prefix intact; trimming the output
     // would remove the leading space of the first entry.
     const status = git(['status', '--porcelain', '-z', '--', ...UI_PATHS, SCREENSHOT_PATH], { raw: true })
@@ -285,9 +242,6 @@ async function main() {
 
   const dirtyUi = uncommitted.filter(entry => !entry.startsWith(SCREENSHOT_PATH))
   const dirtyScreenshots = uncommitted.filter(entry => entry.startsWith(SCREENSHOT_PATH))
-  if (uiChanges.length) {
-    reviews.push(`UI files changed since the screenshots were captured (${oldest.hash})`)
-  }
   if (dirtyUi.length) reviews.push('uncommitted UI changes')
   if (dirtyScreenshots.length) {
     reviews.push(`${dirtyScreenshots.length} screenshot file(s) differ from the committed set`)
@@ -322,27 +276,14 @@ async function main() {
   console.log(`  Files:    ${present}/${expected.length} present, ${megabytes(bytes)}${present === expected.length ? ', sizes OK' : ''}`)
 
   if (manifest) {
-    console.log(`  Manifest: ${manifest.version || 'unknown version'}, captured ${capturedAt(manifest.capturedAt)}`)
+    console.log(`  Manifest: ${Object.keys(manifest.screenshots || {}).length} screenshots, ${manifest.ui && manifest.ui.fileCount} UI files`)
     if (manifestUiMatches) {
       console.log(`  UI diff:  none since the capture in ${UI_PATHS.join(', ')}`)
     } else {
       console.log(`  UI diff:  changed since the capture in ${UI_PATHS.join(', ')}`)
     }
-  } else if (oldest) {
-    console.log(`  Oldest:   ${oldest.hash} ${oldest.date}`)
-    if (hashes.length > 1) {
-      console.log(`  Mixed:    ${hashes.length} commits; ${hashes.join(', ')}`)
-    } else {
-      console.log(`  Source:   all files from this commit`)
-    }
-
-    if (uiChanges.length) {
-      console.log(`  UI diff:  ${uiChanges.length} file(s) changed since ${oldest.hash}`)
-      for (const line of uiChanges) console.log(`              ${line}`)
-      if (uiSummary) console.log(`              ${uiSummary}`)
-    } else {
-      console.log(`  UI diff:  none since ${oldest.hash} in ${UI_PATHS.join(', ')}`)
-    }
+  } else {
+    console.log('  Manifest: missing')
   }
   if (dirtyUi.length) {
     console.log(`  Uncommitted UI changes:`)

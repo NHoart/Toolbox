@@ -167,9 +167,9 @@ function writeManifest() {
     }
   }
 
+  // Only content-derived data: a repeat capture with an unchanged interface
+  // produces the same manifest, so it cannot dirty the working tree.
   const manifest = {
-    version,
-    capturedAt: new Date().toISOString(),
     viewport: { width: VIEWPORT.width, height: VIEWPORT.height },
     ui: { sha256: hashUi(), fileCount: uiFiles().length },
     screenshots,

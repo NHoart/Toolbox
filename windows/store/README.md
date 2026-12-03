@@ -485,8 +485,9 @@ repeated runs produce identical images.
 SHA-256 of the Windows interface (`windows/renderer`, `windows/preload.js`,
 `windows/src/store.js`, `windows/src/protocol.js`) and of every image. The
 checker compares both, so a re-rendered set no longer looks stale just because
-an image is byte-identical to an older commit. The French zero-day wording is
-fixed; the empty state now reads “0 sur 0 jour”.
+an image is byte-identical to an older commit. The manifest contains only
+content hashes, so a repeat capture with unchanged files is byte-identical. The
+French zero-day wording is fixed; the empty state now reads “0 sur 0 jour”.
 
 The set from 19 November 2026 was rejected in certification on 20 November 2026
 (policy **10.1.1.3, Inaccurate Representation**): it had been captured from the
