@@ -64,6 +64,16 @@ struct MacWakeOnLANPage: View {
                     .foregroundStyle(feedbackIsError ? .red : MacTheme.mint)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: "info.circle")
+                    .font(.system(size: 10.5))
+                Text("To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.")
+                    .font(.system(size: 10.5))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(.secondary)
+            .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }

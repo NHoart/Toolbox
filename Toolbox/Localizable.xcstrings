@@ -4650,6 +4650,28 @@
         }
       }
     },
+    "To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para despertar un Mac, activa «Esperar acceso a la red» en los ajustes de Energía de ese Mac. En los Mac con Apple silicon, esto funciona mediante Wi-Fi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour réveiller un Mac, activez « Réveil pour accès réseau » dans les réglages Énergie de ce Mac. Sur les Mac Apple silicon, cela passe par le Wi-Fi."
+          }
+        }
+      }
+    },
     "Today" : {
       "localizations" : {
         "de" : {

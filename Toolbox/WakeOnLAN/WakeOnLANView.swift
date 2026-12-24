@@ -31,6 +31,12 @@ struct WakeOnLANView: View {
                     }
                 }
 
+                Section {
+                    EmptyView()
+                } footer: {
+                    Text("To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.")
+                }
+
                 Section("Add device") {
                     TextField("Name", text: $name)
                         .focused($isInputFocused)

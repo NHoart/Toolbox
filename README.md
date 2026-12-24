@@ -68,7 +68,7 @@ The app is split into tabs:
 | **Counter** | Manual counter with plus/minus, undo, reset, auto-count mode (1–100 steps per second), haptic and sound feedback plus named, saved counter values in a sidebar. |
 | **Download time** | Estimated download duration from file size and speed (Mbit/s or MB/s). |
 | **Power usage** | Energy consumption from power × duration, optionally with cost calculation at your own kWh price. |
-| **Wake-on-LAN** | Wake devices in the local network with a magic packet: name, MAC address and optional broadcast address, saved across restarts. |
+| **Wake-on-LAN** | Wake devices in the local network with a magic packet: name, MAC address and optional broadcast address, saved across restarts. To wake a Mac as the target device, turn on **Wake for network access** (“Auf Netzwerkzugriff warten”) in that Mac's Energy settings; on Apple silicon Macs, Wi-Fi handles this. |
 
 The Windows app contains the same tools. The widget and Siri shortcuts exist only in the Apple version.
 

@@ -198,7 +198,8 @@
       'Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.': 'Enter a valid IPv4 address for the broadcast address.',
       'Magic Packet an {name} ({address}) gesendet.': 'Magic packet sent to {name} ({address}).',
       'Magic Packet konnte nicht gesendet werden: {error}': 'Could not send the magic packet: {error}',
-      'Gerät nicht gefunden.': 'Device not found.'
+      'Gerät nicht gefunden.': 'Device not found.',
+      'Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.': 'To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.'
     },
     es: {
       'WERKZEUGE': 'HERRAMIENTAS',
@@ -393,7 +394,8 @@
       'Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.': 'Introduce una dirección IPv4 válida como dirección de difusión.',
       'Magic Packet an {name} ({address}) gesendet.': 'Paquete mágico enviado a {name} ({address}).',
       'Magic Packet konnte nicht gesendet werden: {error}': 'No se pudo enviar el paquete mágico: {error}',
-      'Gerät nicht gefunden.': 'Dispositivo no encontrado.'
+      'Gerät nicht gefunden.': 'Dispositivo no encontrado.',
+      'Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.': 'Para despertar un Mac, activa «Esperar acceso a la red» en los ajustes de Energía de ese Mac. En los Mac con Apple silicon, esto funciona mediante Wi-Fi.'
     },
     fr: {
       'WERKZEUGE': 'OUTILS',
@@ -588,7 +590,8 @@
       'Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.': 'Saisissez une adresse IPv4 valide pour l’adresse de diffusion.',
       'Magic Packet an {name} ({address}) gesendet.': 'Paquet magique envoyé à {name} ({address}).',
       'Magic Packet konnte nicht gesendet werden: {error}': 'Impossible d’envoyer le paquet magique : {error}',
-      'Gerät nicht gefunden.': 'Appareil introuvable.'
+      'Gerät nicht gefunden.': 'Appareil introuvable.',
+      'Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.': 'Pour réveiller un Mac, activez « Réveil pour accès réseau » dans les réglages Énergie de ce Mac. Sur les Mac Apple silicon, cela passe par le Wi-Fi.'
     }
   }
 
