@@ -11,6 +11,20 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.7.9
+
+- **Wake-on-LAN:** wake devices in the local network with a magic packet.
+  Save devices with a name, MAC address and an optional broadcast address;
+  saved devices persist across restarts, and each wake attempt shows its
+  result.
+- **Keep awake with the lid closed:** a new switch keeps the Mac awake when the
+  lid is closed. The first toggle asks once for administrator approval and
+  installs a narrow rule only for `pmset disablesleep 1` and `0`; later toggles
+  work without a password, also after app restarts. Normal sleep returns when
+  switched off, on quit and after a reboot.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.7.8.
+
 ### New in 3.7.8
 
 - **Corrected developer and copyright details on Windows:** the Microsoft Store

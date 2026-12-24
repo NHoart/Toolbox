@@ -6,6 +6,16 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.7.9
+
+- **Wake-on-LAN:** wake devices in the local network with a magic packet.
+  Save devices with a name, MAC address and an optional broadcast address;
+  saved devices persist across restarts, and each wake attempt shows its
+  result.
+- **No other functional changes on Windows:** the tools, water tracker,
+  installer update check, Wi-Fi sync and the Microsoft Store version behave as
+  in 3.7.8.
+
 ### New in 3.7.8
 
 - **Corrected developer and copyright details:** Windows file properties, Apps &
