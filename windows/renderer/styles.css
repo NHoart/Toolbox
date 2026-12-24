@@ -1530,6 +1530,38 @@ body[data-platform="darwin"] .titlebar {
   color: #ff8a9c;
 }
 
+.wake-form-card .field-error {
+  margin: 0 0 10px;
+}
+
+.wake-list-card {
+  min-height: 280px;
+}
+
+.wake-row {
+  cursor: default;
+}
+
+.wake-row .saved-delete {
+  opacity: 1;
+}
+
+.wake-meta {
+  font-size: 9.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wake-row .btn {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

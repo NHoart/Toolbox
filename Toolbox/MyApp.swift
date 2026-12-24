@@ -36,7 +36,7 @@ import SwiftUI
                 }
             }
 
-            // In the View menu: switch tabs with ⌘1–⌘7 without the mouse.
+            // In the View menu: switch tabs with ⌘1–⌘8 without the mouse.
             CommandGroup(before: .sidebar) {
                 ForEach(AppTab.allCases) { tab in
                     Button(tab.title) {

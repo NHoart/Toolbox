@@ -33,6 +33,12 @@ contextBridge.exposeInMainWorld('toolbox', {
     remove: id => ipcRenderer.invoke('counter:delete', id),
   },
 
+  wake: {
+    add: device => ipcRenderer.invoke('wake:add', device),
+    remove: id => ipcRenderer.invoke('wake:delete', id),
+    wake: id => ipcRenderer.invoke('wake:wake', id),
+  },
+
   sync: {
     setEnabled: enabled => ipcRenderer.invoke('sync:set-enabled', enabled),
     setName: name => ipcRenderer.invoke('sync:set-name', name),

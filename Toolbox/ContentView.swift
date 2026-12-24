@@ -9,6 +9,7 @@ enum AppTab: CaseIterable, Identifiable {
     case counter
     case download
     case energy
+    case wakeOnLAN
     #if os(macOS)
     case lidAwake
     #endif
@@ -23,6 +24,7 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "Counter"
         case .download: "Download time"
         case .energy: "Power usage"
+        case .wakeOnLAN: "Wake-on-LAN"
         #if os(macOS)
         case .lidAwake: "Keep awake"
         #endif
@@ -37,6 +39,7 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "plus.circle"
         case .download: "arrow.down.circle"
         case .energy: "bolt.fill"
+        case .wakeOnLAN: "power"
         #if os(macOS)
         case .lidAwake: "moon.zzz.fill"
         #endif
@@ -44,7 +47,7 @@ enum AppTab: CaseIterable, Identifiable {
     }
 
     #if os(macOS)
-    /// Key for the ⌘1–⌘7 shortcut in the Mac app.
+    /// Key for the ⌘1–⌘8 shortcut in the Mac app.
     var shortcut: KeyEquivalent {
         switch self {
         case .today: "1"
@@ -53,7 +56,8 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "4"
         case .download: "5"
         case .energy: "6"
-        case .lidAwake: "7"
+        case .wakeOnLAN: "7"
+        case .lidAwake: "8"
         }
     }
     #endif
@@ -98,6 +102,10 @@ struct ContentView: View {
 
             Tab("Power usage", systemImage: "bolt.fill") {
                 EnergyCostView()
+            }
+
+            Tab("Wake-on-LAN", systemImage: "power") {
+                WakeOnLANView()
             }
         }
         .onChange(of: scenePhase) { _, phase in

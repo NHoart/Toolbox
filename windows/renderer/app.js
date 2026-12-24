@@ -19,9 +19,10 @@ const PAGES = {
   counter: { title: 'Zähler', subtitle: 'Manuell oder automatisch zählen' },
   download: { title: 'Downloadzeit', subtitle: 'Dateigröße und Geschwindigkeit' },
   energy: { title: 'Stromverbrauch', subtitle: 'Leistung, Dauer und Kosten' },
+  wake: { title: 'Wake-on-LAN', subtitle: 'Geräte im Netzwerk aufwecken' },
 }
 
-const TAB_ORDER = ['today', 'history', 'units', 'counter', 'download', 'energy']
+const TAB_ORDER = ['today', 'history', 'units', 'counter', 'download', 'energy', 'wake']
 
 const SIZE_LIMITS = {
   glass: { min: 50, max: 1000 },
@@ -62,6 +63,7 @@ const ICONS = {
   check: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>',
   bookmark: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>',
   trash: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>',
+  power: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M7.5 6.6a7.5 7.5 0 1 0 9 0"/></svg>',
 }
 
 let state = null
@@ -98,6 +100,7 @@ async function init() {
   bindDownload()
   bindEnergy()
   bindCounter()
+  bindWake()
   bindSettings()
   bindUpdates()
   bindModals()
@@ -144,6 +147,7 @@ function applyState(next) {
     requestAnimationFrame(drawChart)
   }
   if (activeTab === 'counter') renderCounter()
+  if (activeTab === 'wake') renderWake()
   if (settingsOpen) renderSettings()
 }
 
@@ -176,6 +180,7 @@ function setTab(tab) {
     requestAnimationFrame(drawChart)
   }
   if (tab === 'counter') renderCounter()
+  if (tab === 'wake') renderWake()
 }
 
 // -------------------------------------------------------------------- Heute
@@ -533,6 +538,161 @@ function computeEnergy() {
   $('energyCost').textContent = price === null
     ? T('Kosten: Kein Strompreis angegeben')
     : T('Kosten: {cost}', { cost: formatCurrency(energy * price) })
+}
+
+// ---------------------------------------------------------------- Wake-on-LAN
+
+function normalizeMacInput(text) {
+  const raw = String(text || '').trim()
+  if (raw === '' || !/^[0-9a-fA-F:.\-]+$/.test(raw)) return null
+  const compact = raw.replace(/[:.\-]/g, '')
+  if (!/^[0-9a-fA-F]{12}$/.test(compact)) return null
+  const hasColon = raw.includes(':')
+  const hasDash = raw.includes('-')
+  const hasDot = raw.includes('.')
+  if ([hasColon, hasDash, hasDot].filter(Boolean).length > 1) return null
+  if (hasColon && !/^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$/.test(raw)) return null
+  if (hasDash && !/^([0-9a-fA-F]{2}-){5}[0-9a-fA-F]{2}$/.test(raw)) return null
+  if (hasDot && !/^([0-9a-fA-F]{4}\.){2}[0-9a-fA-F]{4}$/.test(raw)) return null
+  const upper = compact.toUpperCase()
+  return upper.match(/../g).join(':')
+}
+
+function isValidIpv4Input(text) {
+  const raw = String(text || '').trim()
+  const parts = raw.split('.')
+  if (parts.length !== 4) return false
+  return parts.every(part => /^(0|[1-9]\d{0,2})$/.test(part) && Number(part) >= 0 && Number(part) <= 255)
+}
+
+function bindWake() {
+  $('wakeAdd').addEventListener('click', addWakeDevice)
+  $('wakeName').addEventListener('keydown', event => {
+    if (event.key === 'Enter') addWakeDevice()
+  })
+  $('wakeMac').addEventListener('keydown', event => {
+    if (event.key === 'Enter') addWakeDevice()
+  })
+  $('wakeBroadcast').addEventListener('keydown', event => {
+    if (event.key === 'Enter') addWakeDevice()
+  })
+}
+
+function showWakeError(message) {
+  const element = $('wakeError')
+  element.textContent = message || ''
+  element.hidden = !message
+}
+
+function wakeErrorMessage(code) {
+  if (code === 'name') return T('Gib einen Namen ein.')
+  if (code === 'mac') return T('Gib eine gültige MAC-Adresse ein.')
+  if (code === 'broadcast') return T('Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.')
+  if (code === 'missing') return T('Gerät nicht gefunden.')
+  return T('Magic Packet konnte nicht gesendet werden: {error}', { error: code || '' })
+}
+
+async function addWakeDevice() {
+  const name = $('wakeName').value.trim()
+  const macInput = $('wakeMac').value.trim()
+  const broadcast = $('wakeBroadcast').value.trim()
+  const mac = normalizeMacInput(macInput)
+
+  if (name === '') return showWakeError(T('Gib einen Namen ein.'))
+  if (!mac) return showWakeError(T('Gib eine gültige MAC-Adresse ein.'))
+  if (broadcast !== '' && !isValidIpv4Input(broadcast)) {
+    return showWakeError(T('Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.'))
+  }
+
+  try {
+    const result = await api.wake.add({ name, mac, broadcast })
+    if (!result || !result.ok) {
+      showWakeError(wakeErrorMessage(result && result.error))
+      return
+    }
+    $('wakeName').value = ''
+    $('wakeMac').value = ''
+    $('wakeBroadcast').value = ''
+    showWakeError(null)
+    if (result.state) applyState(result.state)
+  } catch (error) {
+    console.error('Gerät konnte nicht gespeichert werden:', error)
+    toast(T('Aktion fehlgeschlagen'))
+  }
+}
+
+async function wakeDevice(device) {
+  try {
+    const result = await api.wake.wake(device.id)
+    if (result && result.ok) {
+      toast(T('Magic Packet an {name} ({address}) gesendet.', {
+        name: device.name,
+        address: result.address || device.broadcastAddress,
+      }))
+      return
+    }
+    toast(wakeErrorMessage(result && result.error))
+  } catch (error) {
+    console.error('Magic Packet konnte nicht gesendet werden:', error)
+    toast(T('Magic Packet konnte nicht gesendet werden: {error}', { error: String(error?.message || error) }))
+  }
+}
+
+function renderWake() {
+  if (!state) return
+  const devices = Array.isArray(state.wakeDevices) ? state.wakeDevices : []
+  const list = $('wakeList')
+  list.replaceChildren()
+
+  if (devices.length === 0) {
+    const empty = document.createElement('div')
+    empty.className = 'saved-empty'
+    const icon = document.createElement('span')
+    icon.innerHTML = ICONS.power
+    const title = document.createElement('strong')
+    title.textContent = T('Noch keine Geräte')
+    const hint = document.createElement('small')
+    hint.textContent = T('Füge ein Gerät mit seiner MAC-Adresse hinzu, um es aufzuwecken.')
+    empty.append(icon, title, hint)
+    list.append(empty)
+    return
+  }
+
+  for (const device of devices) {
+    const row = document.createElement('div')
+    row.className = 'saved-row wake-row'
+
+    const copy = document.createElement('div')
+    copy.className = 'saved-copy'
+
+    const name = document.createElement('span')
+    name.className = 'saved-name'
+    name.textContent = device.name
+
+    const meta = document.createElement('span')
+    meta.className = 'wake-meta'
+    meta.textContent = `${device.macAddress} · ${device.broadcastAddress}`
+
+    copy.append(name, meta)
+
+    const wake = document.createElement('button')
+    wake.className = 'btn primary'
+    wake.textContent = T('Aufwecken')
+    wake.addEventListener('click', () => wakeDevice(device))
+
+    const remove = document.createElement('button')
+    remove.className = 'saved-delete'
+    remove.title = T('Löschen')
+    remove.setAttribute('aria-label', T('Löschen'))
+    remove.innerHTML = ICONS.trash
+    remove.addEventListener('click', event => {
+      event.stopPropagation()
+      run(api.wake.remove(device.id))
+    })
+
+    row.append(copy, wake, remove)
+    list.append(row)
+  }
 }
 
 // ------------------------------------------------------------------ Counter
@@ -1002,7 +1162,7 @@ function bindKeyboard() {
 
     if (!event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return
 
-    if (event.key >= '1' && event.key <= '6') {
+    if (event.key >= '1' && event.key <= '7') {
       const tab = TAB_ORDER[Number(event.key) - 1]
       if (tab) {
         event.preventDefault()

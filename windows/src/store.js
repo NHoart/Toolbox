@@ -21,6 +21,8 @@ const {
   toAppleTime,
 } = require('./protocol')
 
+const { DEFAULT_BROADCAST, isValidIpv4, normalizeMac } = require('./wakeonlan')
+
 const SAVE_DELAY_MS = 200
 const AUTO_PERSIST_MS = 500
 const AUTO_TICK_MS = 1000 / 30
@@ -73,6 +75,7 @@ class ToolboxStore extends EventEmitter {
         updatedAt: null,
         rateUpdatedAt: null,
       },
+      wakeDevices: [],
     }
   }
 
@@ -140,6 +143,8 @@ class ToolboxStore extends EventEmitter {
           : counter.rateUpdatedAt,
       }
     }
+
+    data.wakeDevices = normalizeWakeDevices(raw.wakeDevices)
 
     return data
   }
@@ -614,6 +619,52 @@ class ToolboxStore extends EventEmitter {
     return false
   }
 
+  // MARK: - Wake-on-LAN
+
+  get wakeDevices() {
+    return this.data.wakeDevices.map(device => ({ ...device }))
+  }
+
+  /** Validates and stores a device. Returns { ok, device } or { ok: false, error }. */
+  addWakeDevice({ name, mac, broadcast } = {}) {
+    const trimmedName = typeof name === 'string' ? name.trim().slice(0, 100) : ''
+    if (trimmedName.length === 0) return { ok: false, error: 'name' }
+
+    const macAddress = normalizeMac(mac)
+    if (!macAddress) return { ok: false, error: 'mac' }
+
+    const rawBroadcast = typeof broadcast === 'string' ? broadcast.trim() : ''
+    let broadcastAddress = DEFAULT_BROADCAST
+    if (rawBroadcast.length > 0) {
+      if (!isValidIpv4(rawBroadcast)) return { ok: false, error: 'broadcast' }
+      broadcastAddress = rawBroadcast
+    }
+
+    const device = {
+      id: crypto.randomUUID(),
+      name: trimmedName,
+      macAddress,
+      broadcastAddress,
+    }
+    this.data.wakeDevices.push(device)
+    this.persistSoon()
+    this.emit('changed', 'wake')
+    return { ok: true, device: { ...device } }
+  }
+
+  deleteWakeDevice(id) {
+    const index = this.data.wakeDevices.findIndex(device => device.id === id)
+    if (index === -1) return false
+    this.data.wakeDevices.splice(index, 1)
+    this.persistSoon()
+    this.emit('changed', 'wake')
+    return true
+  }
+
+  findWakeDevice(id) {
+    return this.data.wakeDevices.find(device => device.id === id) || null
+  }
+
   // MARK: - State for the interface
 
   getState() {
@@ -633,6 +684,7 @@ class ToolboxStore extends EventEmitter {
         autoRunning: this.isAutoRunning,
         savedCounters: this.savedCounters.map(item => ({ ...item })),
       },
+      wakeDevices: this.wakeDevices,
       syncEnabled: this.syncEnabled,
     }
   }
@@ -660,6 +712,27 @@ class ToolboxStore extends EventEmitter {
     this.persistSoon()
     this.emit('changed', 'counter')
   }
+}
+
+function normalizeWakeDevices(raw) {
+  if (!Array.isArray(raw)) return []
+  const devices = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue
+    const name = typeof item.name === 'string' ? item.name.trim().slice(0, 100) : ''
+    const macAddress = normalizeMac(item.macAddress)
+    if (name.length === 0 || !macAddress) continue
+    const broadcast = typeof item.broadcastAddress === 'string' && isValidIpv4(item.broadcastAddress)
+      ? item.broadcastAddress.trim()
+      : DEFAULT_BROADCAST
+    devices.push({
+      id: typeof item.id === 'string' && item.id.length > 0 ? item.id : crypto.randomUUID(),
+      name,
+      macAddress,
+      broadcastAddress: broadcast,
+    })
+  }
+  return devices
 }
 
 module.exports = { ToolboxStore, DEFAULT_SIZES }

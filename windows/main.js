@@ -8,6 +8,7 @@ const { app, BrowserWindow, ipcMain, Menu, nativeTheme, powerMonitor } = require
 const { ToolboxStore } = require('./src/store')
 const { SyncService } = require('./src/sync')
 const { UpdateService } = require('./src/updater')
+const { sendMagicPacket } = require('./src/wakeonlan')
 
 app.setName('Toolbox')
 if (process.platform === 'win32') {
@@ -279,6 +280,26 @@ function registerIpc() {
   ipcMain.handle('sync:set-name', (_event, name) => {
     sync.setSyncName(name)
     return statePayload()
+  })
+
+  ipcMain.handle('wake:add', (_event, device) => {
+    const result = store.addWakeDevice(device && typeof device === 'object' ? device : {})
+    if (!result.ok) return { ok: false, error: result.error }
+    return { ok: true, state: statePayload() }
+  })
+  ipcMain.handle('wake:delete', (_event, id) => {
+    store.deleteWakeDevice(id)
+    return statePayload()
+  })
+  ipcMain.handle('wake:wake', async (_event, id) => {
+    const device = store.findWakeDevice(id)
+    if (!device) return { ok: false, error: 'missing' }
+    const result = await sendMagicPacket({
+      mac: device.macAddress,
+      broadcast: device.broadcastAddress,
+    })
+    if (!result.ok) return { ok: false, error: result.error }
+    return { ok: true, address: result.address }
   })
 
   ipcMain.handle('update:state', () => updater.state())

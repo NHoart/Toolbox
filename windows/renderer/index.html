@@ -67,6 +67,13 @@
           </span>
           <span>Stromverbrauch</span>
         </button>
+
+        <button class="nav-row" data-tab="wake">
+          <span class="nav-icon mint">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M7.5 6.6a7.5 7.5 0 1 0 9 0"/></svg>
+          </span>
+          <span>Wake-on-LAN</span>
+        </button>
       </nav>
 
       <div class="sidebar-spacer"></div>
@@ -410,6 +417,47 @@
               <div class="eyebrow amber">ERGEBNIS</div>
               <div class="result-number" id="energyResult">—</div>
               <p class="muted" id="energyCost">Kosten: Kein Strompreis angegeben</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wake-on-LAN -->
+        <section class="page" data-page="wake" hidden>
+          <div class="split">
+            <div class="card wake-form-card">
+              <div class="card-head"><span class="eyebrow mint">GERÄT HINZUFÜGEN</span></div>
+
+              <label class="field">
+                <span>Name</span>
+                <div class="input-wrap">
+                  <input id="wakeName" type="text" maxlength="100" placeholder="z. B. Wohnzimmer-PC" autocomplete="off" spellcheck="false">
+                </div>
+              </label>
+
+              <label class="field">
+                <span>MAC-Adresse</span>
+                <div class="input-wrap">
+                  <input id="wakeMac" type="text" maxlength="17" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off" spellcheck="false">
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Broadcast-Adresse (optional)</span>
+                <div class="input-wrap">
+                  <input id="wakeBroadcast" type="text" maxlength="15" placeholder="255.255.255.255" autocomplete="off" spellcheck="false">
+                </div>
+              </label>
+
+              <p class="field-error" id="wakeError" hidden></p>
+
+              <div class="action-row end">
+                <button class="btn primary" id="wakeAdd">Hinzufügen</button>
+              </div>
+            </div>
+
+            <div class="card saved-card wake-list-card">
+              <div class="card-head"><span class="eyebrow cyan">GERÄTE</span></div>
+              <div class="saved-list" id="wakeList"></div>
             </div>
           </div>
         </section>
