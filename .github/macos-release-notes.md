@@ -11,6 +11,19 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.1
+
+- **Animated confirmation for wake and shutdown:** tapping “Wake” or “Shut down”
+  no longer opens an “OK” dialog. The button shrinks, a checkmark pops in for
+  about a second and then the normal label returns. On iPhone and iPad a haptic
+  confirms success. If a wake or shutdown fails, the button briefly shows an X
+  and the error message appears inline. Reduce Motion is respected.
+- **Shutdown keeps its confirmation:** the “Shut down” prompt still asks before
+  a device shuts down; only the success message after it is replaced by the
+  animation.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.9.0.
+
 ### New in 3.9.0
 
 - **Shut down Wake-on-LAN devices over SSH:** every saved device now has a

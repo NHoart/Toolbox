@@ -6,6 +6,19 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.1
+
+- **Animated confirmation for wake and shutdown:** clicking “Wake” or “Shut down”
+  no longer shows a success toast. The button shrinks, shows a spinner while a
+  shutdown runs, then a checkmark pops in for about a second and the normal label
+  returns. Failures show an X on the button and the error message as a toast.
+  Reduce Motion is respected.
+- **Shutdown keeps its confirmation:** the “Shut down” question still asks before
+  a device shuts down; only the success message after it is replaced by the
+  animation.
+- **No other functional changes on Windows:** the tools, water tracker, installer
+  update check, Wi-Fi sync and the Microsoft Store version behave as in 3.9.0.
+
 ### New in 3.9.0
 
 - **Shut down Wake-on-LAN devices over SSH:** every saved device now has a
