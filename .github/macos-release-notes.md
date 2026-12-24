@@ -11,6 +11,16 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.8.0
+
+- **Automatic MAC address formatting in Wake-on-LAN:** the MAC address field
+  now formats while typing. Hex pairs are separated with a hyphen
+  (`AA-BB-CC-DD-EE-FF`), addresses pasted with colons, dots or as 12 hex
+  digits are converted to the same format, and the caret stays in place when
+  editing in the middle. Validation, saving and loading work as before.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.7.9.
+
 ### New in 3.7.9
 
 - **Wake-on-LAN:** wake devices in the local network with a magic packet.
