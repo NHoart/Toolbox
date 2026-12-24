@@ -37,6 +37,8 @@ contextBridge.exposeInMainWorld('toolbox', {
     add: device => ipcRenderer.invoke('wake:add', device),
     remove: id => ipcRenderer.invoke('wake:delete', id),
     wake: id => ipcRenderer.invoke('wake:wake', id),
+    setSsh: (id, config) => ipcRenderer.invoke('wake:set-ssh', id, config),
+    shutdown: id => ipcRenderer.invoke('wake:shutdown', id),
   },
 
   sync: {

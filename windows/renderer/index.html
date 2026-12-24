@@ -460,6 +460,7 @@
               <div class="card-head"><span class="eyebrow cyan">GERÄTE</span></div>
               <div class="saved-list" id="wakeList"></div>
               <p class="wake-hint">Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.</p>
+              <p class="wake-hint">Um ein Gerät herunterzufahren, richte über die Schaltfläche mit dem Zahnrad den SSH-Zugang ein.</p>
             </div>
           </div>
         </section>
@@ -698,6 +699,94 @@
         <div class="foot-actions">
           <button class="btn" id="updateLater">Später</button>
           <button class="btn primary" id="updateInstall">Installieren und neu starten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SSH-Zugang fürs Herunterfahren -->
+  <div class="overlay" id="wakeSshModal" hidden>
+    <div class="modal wake-ssh-modal" role="dialog" aria-modal="true" aria-labelledby="wakeSshTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="wakeSshTitle">Herunterfahren (SSH)</h2>
+          <p id="wakeSshSubtitle"></p>
+        </div>
+        <button class="ghost-icon small" data-close="wakeSshModal" aria-label="Schließen">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="hint">Toolbox meldet sich per SSH am Gerät an und führt einen Befehl zum Herunterfahren aus. Passwort oder Schlüssel werden verschlüsselt gespeichert.</p>
+
+        <label class="field">
+          <span>System</span>
+          <div class="input-wrap">
+            <select id="wakeSshSystem">
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+            </select>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Hostname oder IP-Adresse</span>
+          <div class="input-wrap">
+            <input id="wakeSshHost" type="text" placeholder="192.168.1.50" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Port</span>
+          <div class="input-wrap">
+            <input id="wakeSshPort" type="text" inputmode="numeric" placeholder="22" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Benutzername</span>
+          <div class="input-wrap">
+            <input id="wakeSshUser" type="text" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Anmeldung</span>
+          <div class="input-wrap">
+            <select id="wakeSshAuth">
+              <option value="password">Passwort</option>
+              <option value="key">SSH-Schlüssel</option>
+            </select>
+          </div>
+        </label>
+
+        <label class="field" id="wakeSshPasswordField">
+          <span>Passwort</span>
+          <div class="input-wrap">
+            <input id="wakeSshPassword" type="password" autocomplete="off">
+          </div>
+        </label>
+
+        <label class="field" id="wakeSshKeyField" hidden>
+          <span>SSH-Schlüssel</span>
+          <div class="input-wrap">
+            <textarea id="wakeSshKey" rows="5" spellcheck="false" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+          </div>
+        </label>
+
+        <p class="hint" id="wakeSshSecretHint" hidden></p>
+        <p class="hint" id="wakeSshCommand"></p>
+        <p class="hint">Auf Windows muss der OpenSSH-Server eingeschaltet sein. Auf einem Mac muss „Remote Login“ eingeschaltet sein. Damit das Herunterfahren ohne Passwortabfrage klappt, muss der Befehl auf dem Zielgerät ohne Passwort erlaubt sein.</p>
+        <p class="hint error" id="wakeSshError" hidden></p>
+      </div>
+
+      <div class="modal-foot">
+        <span></span>
+        <div class="foot-actions">
+          <button class="btn" data-close="wakeSshModal">Abbrechen</button>
+          <button class="btn primary" id="wakeSshSave">Speichern</button>
         </div>
       </div>
     </div>

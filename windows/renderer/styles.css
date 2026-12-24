@@ -1569,6 +1569,41 @@ body[data-platform="darwin"] .titlebar {
   font-size: 11px;
 }
 
+.wake-ssh-button .i {
+  width: 12px;
+  height: 12px;
+}
+
+.wake-ssh-modal {
+  width: 480px;
+}
+
+.wake-ssh-modal .input-wrap select,
+.wake-ssh-modal .input-wrap textarea {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.wake-ssh-modal .input-wrap textarea {
+  resize: vertical;
+  min-height: 92px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+}
+
+.wake-ssh-modal .hint {
+  margin: 4px 22px 8px;
+}
+
+.wake-ssh-modal .modal-body {
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

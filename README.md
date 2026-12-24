@@ -68,9 +68,19 @@ The app is split into tabs:
 | **Counter** | Manual counter with plus/minus, undo, reset, auto-count mode (1–100 steps per second), haptic and sound feedback plus named, saved counter values in a sidebar. |
 | **Download time** | Estimated download duration from file size and speed (Mbit/s or MB/s). |
 | **Power usage** | Energy consumption from power × duration, optionally with cost calculation at your own kWh price. |
-| **Wake-on-LAN** | Wake devices in the local network with a magic packet: name, MAC address and optional broadcast address, saved across restarts. To wake a Mac as the target device, turn on **Wake for network access** (“Auf Netzwerkzugriff warten”) in that Mac's Energy settings; on Apple silicon Macs, Wi-Fi handles this. |
+| **Wake-on-LAN** | Wake devices in the local network with a magic packet: name, MAC address and optional broadcast address, saved across restarts. To wake a Mac as the target device, turn on **Wake for network access** (“Auf Netzwerkzugriff warten”) in that Mac's Energy settings; on Apple silicon Macs, Wi-Fi handles this. Saved devices can also be shut down over SSH after a confirmation prompt when SSH access is set up for the device. |
 
 The Windows app contains the same tools. The widget and Siri shortcuts exist only in the Apple version.
+
+### Shut down devices over SSH
+
+A magic packet only wakes a device. To shut a saved device down, Toolbox logs in to it over SSH (curve25519-sha256, ssh-ed25519 host key, AES-128-GCM) and runs one shutdown command. Open the gear button next to a saved device to enter the host name or IP address, the port (default 22), the user name and the password or an unencrypted Ed25519 key in OpenSSH format.
+
+The command depends on the selected system: Windows runs `shutdown /s /t 0`, macOS runs `osascript -e 'tell application "System Events" to shut down'` and falls back to a passwordless `shutdown -h now`, Linux runs a passwordless `shutdown -h now`.
+
+- **Target device:** turn on the OpenSSH Server on Windows, or Remote Login on a Mac. Allow the shutdown command on the target without a password prompt, for example through a sudoers rule for the shutdown command.
+- **Secrets:** passwords and keys are stored in the Keychain on macOS, iPhone and iPad, and encrypted with Windows DPAPI (via Electron safeStorage) on Windows. They never appear in `data.json`. A device without SSH access keeps the “Shut down” button disabled with a hint.
+- **Apple app:** the SSH client is built in, so shutdown works on Mac, iPhone and iPad without a helper app.
 
 ### Languages
 

@@ -13,6 +13,9 @@ struct MacWakeOnLANPage: View {
     @State private var formError: String?
     @State private var feedback: String?
     @State private var feedbackIsError = false
+    @State private var editingDevice: WakeDevice?
+    @State private var pendingShutdown: WakeDevice?
+    @State private var shuttingDownID: UUID?
 
     var body: some View {
         MacPage(title: "Wake-on-LAN",
@@ -68,14 +71,36 @@ struct MacWakeOnLANPage: View {
             HStack(alignment: .top, spacing: 6) {
                 Image(systemName: "info.circle")
                     .font(.system(size: 10.5))
-                Text("To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.")
-                    .font(.system(size: 10.5))
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.")
+                    Text("To shut down a device, set up SSH access for it with the gear button.")
+                }
+                .font(.system(size: 10.5))
+                .fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(.secondary)
             .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
+        .sheet(item: $editingDevice) { device in
+            ShutdownSettingsSheet(store: store, device: device)
+        }
+        .alert(
+            pendingShutdown.map { String(format: String(localized: "Shut down %@?"), $0.name) } ?? "",
+            isPresented: Binding(
+                get: { pendingShutdown != nil },
+                set: { if !$0 { pendingShutdown = nil } }
+            ),
+            presenting: pendingShutdown
+        ) { device in
+            Button("Cancel", role: .cancel) { pendingShutdown = nil }
+            Button("Shut down", role: .destructive) {
+                pendingShutdown = nil
+                performShutdown(device)
+            }
+        } message: { device in
+            Text(String(format: String(localized: "%@ will shut down now."), device.name))
+        }
     }
 
     private func deviceRow(_ device: WakeDevice) -> some View {
@@ -102,6 +127,34 @@ struct MacWakeOnLANPage: View {
             }
             .buttonStyle(.glassProminent)
             .tint(MacTheme.mint)
+
+            Button {
+                pendingShutdown = device
+            } label: {
+                if shuttingDownID == device.id {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Label("Shut down", systemImage: "poweroff")
+                        .font(.system(size: 11.5, weight: .semibold))
+                }
+            }
+            .buttonStyle(.glass)
+            .disabled(!device.canShutDown || shuttingDownID != nil)
+            .help(device.canShutDown
+                  ? "Shuts the device down over SSH."
+                  : "Set up SSH access for this device first.")
+
+            Button {
+                editingDevice = device
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .frame(width: 20, height: 20)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .help("Shutdown access")
 
             Button {
                 store.remove(device)
@@ -187,6 +240,21 @@ struct MacWakeOnLANPage: View {
         } catch {
             feedbackIsError = true
             feedback = error.localizedDescription
+        }
+    }
+
+    private func performShutdown(_ device: WakeDevice) {
+        shuttingDownID = device.id
+        Task { @MainActor in
+            do {
+                try await SSHShutdownService.shutdown(device)
+                feedbackIsError = false
+                feedback = String(format: String(localized: "%@ is shutting down."), device.name)
+            } catch {
+                feedbackIsError = true
+                feedback = error.localizedDescription
+            }
+            shuttingDownID = nil
         }
     }
 }

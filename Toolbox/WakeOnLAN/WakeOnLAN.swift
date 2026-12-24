@@ -3,6 +3,77 @@ import Combine
 
 // MARK: - Modell
 
+/// Operating system of a target device. It selects the shutdown command.
+enum ShutdownSystem: String, Codable, CaseIterable, Identifiable {
+    case macos
+    case windows
+    case linux
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .macos: String(localized: "macOS")
+        case .windows: String(localized: "Windows")
+        case .linux: String(localized: "Linux")
+        }
+    }
+
+    /// Command that runs on the target over SSH.
+    var shutdownCommand: String {
+        switch self {
+        case .macos:
+            "osascript -e 'tell application \"System Events\" to shut down' || /usr/bin/sudo -n shutdown -h now"
+        case .windows:
+            "shutdown /s /t 0"
+        case .linux:
+            "/usr/bin/sudo -n shutdown -h now || shutdown -h now"
+        }
+    }
+}
+
+/// How Toolbox logs in to the target over SSH.
+enum SSHAuthMethod: String, Codable, CaseIterable, Identifiable {
+    case password
+    case key
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .password: String(localized: "Password")
+        case .key: String(localized: "SSH key")
+        }
+    }
+}
+
+/// SSH access for shutting a device down. The password or key is never stored
+/// here; it lives in the Keychain and `hasSecret` only records that it exists.
+struct SSHConfiguration: Codable, Equatable {
+    var host: String
+    var port: Int
+    var username: String
+    var system: ShutdownSystem
+    var auth: SSHAuthMethod
+    var hasSecret: Bool
+
+    static let defaultPort = 22
+
+    init(host: String = "",
+         port: Int = SSHConfiguration.defaultPort,
+         username: String = "",
+         system: ShutdownSystem = .windows,
+         auth: SSHAuthMethod = .password,
+         hasSecret: Bool = false) {
+        self.host = host
+        self.port = port
+        self.username = username
+        self.system = system
+        self.auth = auth
+        self.hasSecret = hasSecret
+    }
+}
+
 /// A saved device that can be woken with a magic packet.
 struct WakeDevice: Codable, Identifiable, Equatable {
     let id: UUID
@@ -11,14 +82,26 @@ struct WakeDevice: Codable, Identifiable, Equatable {
     var macAddress: String
     /// Optional IPv4 broadcast address; empty means `255.255.255.255`.
     var broadcastAddress: String
+    /// Optional SSH access for shutting the device down.
+    var ssh: SSHConfiguration?
 
     static let defaultBroadcast = "255.255.255.255"
 
-    init(id: UUID = UUID(), name: String, macAddress: String, broadcastAddress: String = "") {
+    init(id: UUID = UUID(),
+         name: String,
+         macAddress: String,
+         broadcastAddress: String = "",
+         ssh: SSHConfiguration? = nil) {
         self.id = id
         self.name = name
         self.macAddress = macAddress
         self.broadcastAddress = broadcastAddress
+        self.ssh = ssh
+    }
+
+    var canShutDown: Bool {
+        guard let ssh else { return false }
+        return ssh.hasSecret && !ssh.host.isEmpty && !ssh.username.isEmpty
     }
 
     var effectiveBroadcast: String {
@@ -33,6 +116,11 @@ enum WakeOnLANError: LocalizedError {
     case invalidMAC
     case invalidBroadcast
     case sendFailed(String)
+    case invalidHost
+    case invalidPort
+    case invalidUsername
+    case missingSecret
+    case secretStorageFailed(String)
 
     var errorDescription: String? {
         switch self {
@@ -44,6 +132,16 @@ enum WakeOnLANError: LocalizedError {
             String(localized: "Enter a valid IPv4 address for the broadcast address.")
         case .sendFailed(let detail):
             String(localized: "Could not send the magic packet: \(detail)")
+        case .invalidHost:
+            String(localized: "Enter a host name or IP address for SSH.")
+        case .invalidPort:
+            String(localized: "Enter a valid SSH port (1–65535).")
+        case .invalidUsername:
+            String(localized: "Enter a user name for SSH.")
+        case .missingSecret:
+            String(localized: "Enter a password or an SSH key.")
+        case .secretStorageFailed(let detail):
+            String(format: String(localized: "The password or key could not be saved in the Keychain: %@"), detail)
         }
     }
 }
@@ -308,8 +406,53 @@ final class WakeDeviceStore: ObservableObject {
         return device
     }
 
+    /// Saves the SSH settings of a device. `secret` is the password or the
+    /// private key and goes to the Keychain, never to UserDefaults. Pass an
+    /// empty secret to keep the one that is already stored.
+    @discardableResult
+    func updateShutdown(for device: WakeDevice, configuration: SSHConfiguration, secret: String?) throws -> WakeDevice {
+        let trimmedHost = configuration.host.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedHost.isEmpty, !trimmedHost.contains(where: \.isWhitespace) else {
+            throw WakeOnLANError.invalidHost
+        }
+        guard (1...65535).contains(configuration.port) else {
+            throw WakeOnLANError.invalidPort
+        }
+        let trimmedUser = configuration.username.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedUser.isEmpty else {
+            throw WakeOnLANError.invalidUsername
+        }
+
+        let newSecret = secret?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let keepsExisting = newSecret.isEmpty && WakeKeychain.readSecret(for: device.id) != nil
+        if !keepsExisting {
+            guard !newSecret.isEmpty else { throw WakeOnLANError.missingSecret }
+            if configuration.auth == .key, !newSecret.uppercased().contains("PRIVATE KEY") {
+                throw WakeOnLANError.missingSecret
+            }
+            do {
+                try WakeKeychain.saveSecret(newSecret, for: device.id)
+            } catch {
+                throw WakeOnLANError.secretStorageFailed(error.localizedDescription)
+            }
+        }
+
+        var updated = configuration
+        updated.host = trimmedHost
+        updated.username = trimmedUser
+        updated.hasSecret = true
+
+        guard let index = devices.firstIndex(where: { $0.id == device.id }) else {
+            throw WakeOnLANError.invalidUsername
+        }
+        devices[index].ssh = updated
+        save()
+        return devices[index]
+    }
+
     func remove(_ device: WakeDevice) {
         devices.removeAll { $0.id == device.id }
+        WakeKeychain.deleteSecret(for: device.id)
         save()
     }
 }

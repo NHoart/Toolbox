@@ -6,6 +6,22 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.0
+
+- **Shut down Wake-on-LAN devices over SSH:** every saved device now has a
+  “Shut down” button. It asks for confirmation, shows a progress state and
+  reports success or a clear error. Devices without SSH access keep the
+  button disabled with a hint.
+- **SSH settings per device:** enter host name or IP address, port, user name
+  and either a password or an unencrypted Ed25519 key in OpenSSH format, plus
+  the target system (Windows, macOS or Linux). The dialog shows the command
+  that runs and what the target device needs.
+- **Encrypted secrets:** passwords and keys are encrypted with Windows DPAPI
+  and stored separately, never in plain text in `data.json`. Deleting a device
+  removes its saved secret.
+- **Wake-on-LAN unchanged:** waking devices and the MAC address formatting
+  work as in 3.8.1.
+
 ### New in 3.8.1
 
 - **No functional changes on Windows:** the app is identical to 3.8.0. This

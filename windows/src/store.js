@@ -22,6 +22,7 @@ const {
 } = require('./protocol')
 
 const { DEFAULT_BROADCAST, isValidIpv4, normalizeMac } = require('./wakeonlan')
+const { SHUTDOWN_SYSTEMS, AUTH_METHODS } = require('./shutdown')
 
 const SAVE_DELAY_MS = 200
 const AUTO_PERSIST_MS = 500
@@ -35,10 +36,11 @@ const DEFAULT_SIZES = {
 }
 
 class ToolboxStore extends EventEmitter {
-  constructor({ filePath, now = () => Date.now() } = {}) {
+  constructor({ filePath, now = () => Date.now(), secretStore = null } = {}) {
     super()
     this.filePath = filePath
     this.now = now
+    this.secretStore = secretStore
     this.saveTimer = null
     this.autoTimer = null
     this.autoRemainder = 0
@@ -622,7 +624,16 @@ class ToolboxStore extends EventEmitter {
   // MARK: - Wake-on-LAN
 
   get wakeDevices() {
-    return this.data.wakeDevices.map(device => ({ ...device }))
+    return this.data.wakeDevices.map(device => {
+      const copy = { ...device }
+      if (copy.ssh) {
+        copy.ssh = {
+          ...copy.ssh,
+          hasSecret: Boolean(copy.ssh.hasSecret) && (!this.secretStore || this.secretStore.has(device.id)),
+        }
+      }
+      return copy
+    })
   }
 
   /** Validates and stores a device. Returns { ok, device } or { ok: false, error }. */
@@ -645,6 +656,7 @@ class ToolboxStore extends EventEmitter {
       name: trimmedName,
       macAddress,
       broadcastAddress,
+      ssh: null,
     }
     this.data.wakeDevices.push(device)
     this.persistSoon()
@@ -652,10 +664,69 @@ class ToolboxStore extends EventEmitter {
     return { ok: true, device: { ...device } }
   }
 
+  /**
+   * Saves the SSH access of a device. The secret goes to the encrypted secret
+   * store, never into data.json. An empty secret keeps the stored one.
+   * Returns { ok: true, device } or { ok: false, error }.
+   */
+  setWakeDeviceSSH(id, { host, port, username, system, auth, secret } = {}) {
+    const device = this.findWakeDevice(id)
+    if (!device) return { ok: false, error: 'missing' }
+
+    const trimmedHost = typeof host === 'string' ? host.trim() : ''
+    if (trimmedHost.length === 0 || /\s/.test(trimmedHost)) return { ok: false, error: 'host' }
+
+    const portNumber = port === undefined || port === null || port === '' ? 22 : Number(port)
+    if (!Number.isInteger(portNumber) || portNumber < 1 || portNumber > 65535) {
+      return { ok: false, error: 'port' }
+    }
+
+    const trimmedUser = typeof username === 'string' ? username.trim() : ''
+    if (trimmedUser.length === 0) return { ok: false, error: 'username' }
+    if (!SHUTDOWN_SYSTEMS.includes(system)) return { ok: false, error: 'system' }
+    if (!AUTH_METHODS.includes(auth)) return { ok: false, error: 'auth' }
+
+    const trimmedSecret = typeof secret === 'string' ? secret.trim() : ''
+    const keepsExisting = trimmedSecret.length === 0 && this.secretStore && this.secretStore.has(id)
+    if (!keepsExisting) {
+      if (trimmedSecret.length === 0) return { ok: false, error: 'secret' }
+      if (auth === 'key' && !trimmedSecret.toUpperCase().includes('PRIVATE KEY')) {
+        return { ok: false, error: 'key' }
+      }
+      if (!this.secretStore || !this.secretStore.available()) {
+        return { ok: false, error: 'secrets-unavailable' }
+      }
+      try {
+        this.secretStore.set(id, trimmedSecret)
+      } catch {
+        return { ok: false, error: 'secrets-unavailable' }
+      }
+    }
+
+    device.ssh = {
+      host: trimmedHost,
+      port: portNumber,
+      username: trimmedUser,
+      system,
+      auth,
+      hasSecret: true,
+    }
+    this.persistSoon()
+    this.emit('changed', 'wake')
+    return { ok: true, device: this.wakeDevices.find(item => item.id === id) }
+  }
+
+  /** SSH secret for a saved device, or null. */
+  wakeSecret(id) {
+    if (!this.secretStore) return null
+    return this.secretStore.get(id)
+  }
+
   deleteWakeDevice(id) {
     const index = this.data.wakeDevices.findIndex(device => device.id === id)
     if (index === -1) return false
     this.data.wakeDevices.splice(index, 1)
+    if (this.secretStore) this.secretStore.delete(id)
     this.persistSoon()
     this.emit('changed', 'wake')
     return true
@@ -730,9 +801,28 @@ function normalizeWakeDevices(raw) {
       name,
       macAddress,
       broadcastAddress: broadcast,
+      ssh: normalizeWakeSSH(item.ssh),
     })
   }
   return devices
+}
+
+function normalizeWakeSSH(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const host = typeof raw.host === 'string' ? raw.host.trim() : ''
+  const username = typeof raw.username === 'string' ? raw.username.trim() : ''
+  if (host.length === 0 || username.length === 0) return null
+  const port = Number.isInteger(raw.port) && raw.port >= 1 && raw.port <= 65535 ? raw.port : 22
+  const system = SHUTDOWN_SYSTEMS.includes(raw.system) ? raw.system : 'windows'
+  const auth = AUTH_METHODS.includes(raw.auth) ? raw.auth : 'password'
+  return {
+    host,
+    port,
+    username,
+    system,
+    auth,
+    hasSecret: raw.hasSecret === true,
+  }
 }
 
 module.exports = { ToolboxStore, DEFAULT_SIZES }

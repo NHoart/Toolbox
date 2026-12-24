@@ -12,6 +12,9 @@ struct WakeOnLANView: View {
     @State private var broadcastAddress = ""
     @State private var formError: String?
     @State private var feedback: String?
+    @State private var editingDevice: WakeDevice?
+    @State private var pendingShutdown: WakeDevice?
+    @State private var shuttingDownID: UUID?
     @FocusState private var isInputFocused: Bool
 
     var body: some View {
@@ -38,6 +41,7 @@ struct WakeOnLANView: View {
                     EmptyView()
                 } footer: {
                     Text("To wake a Mac, turn on “Wake for network access” in that Mac’s Energy settings. On Apple silicon Macs, Wi-Fi handles this.")
+                    Text("To shut down a device, set up SSH access for it with the gear button.")
                 }
 
                 Section("Add device") {
@@ -77,6 +81,28 @@ struct WakeOnLANView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(feedback ?? "")
+            }
+            .confirmationDialog(
+                pendingShutdown.map { String(format: String(localized: "Shut down %@?"), $0.name) } ?? "",
+                isPresented: Binding(
+                    get: { pendingShutdown != nil },
+                    set: { if !$0 { pendingShutdown = nil } }
+                ),
+                titleVisibility: .visible,
+                presenting: pendingShutdown
+            ) { device in
+                Button("Shut down", role: .destructive) {
+                    pendingShutdown = nil
+                    performShutdown(device)
+                }
+                Button("Cancel", role: .cancel) {
+                    pendingShutdown = nil
+                }
+            } message: { device in
+                Text(String(format: String(localized: "%@ will shut down now."), device.name))
+            }
+            .sheet(item: $editingDevice) { device in
+                ShutdownSettingsSheet(store: store, device: device)
             }
         }
     }
@@ -126,6 +152,32 @@ struct WakeOnLANView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.small)
+
+            Button {
+                pendingShutdown = device
+            } label: {
+                if shuttingDownID == device.id {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Text("Shut down")
+                }
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .disabled(!device.canShutDown || shuttingDownID != nil)
+            .accessibilityHint(device.canShutDown
+                ? Text("Shuts the device down over SSH.")
+                : Text("Set up SSH access for this device first."))
+
+            Button {
+                editingDevice = device
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .accessibilityLabel(Text("Shutdown access"))
         }
         .swipeActions(edge: .trailing) {
             Button("Delete", role: .destructive) {
@@ -166,6 +218,19 @@ struct WakeOnLANView: View {
             feedback = String(localized: "Magic packet sent to \(device.name) (\(address)).")
         } catch {
             feedback = error.localizedDescription
+        }
+    }
+
+    private func performShutdown(_ device: WakeDevice) {
+        shuttingDownID = device.id
+        Task { @MainActor in
+            do {
+                try await SSHShutdownService.shutdown(device)
+                feedback = String(format: String(localized: "%@ is shutting down."), device.name)
+            } catch {
+                feedback = error.localizedDescription
+            }
+            shuttingDownID = nil
         }
     }
 }

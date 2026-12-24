@@ -11,6 +11,22 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.0
+
+- **Shut down Wake-on-LAN devices over SSH:** every saved device now has a
+  “Shut down” button on Mac, iPhone and iPad. It asks for confirmation, shows
+  a progress state and reports success or a clear error. Devices without SSH
+  access keep the button disabled with a hint.
+- **SSH settings per device:** enter host name or IP address, port, user name
+  and either a password or an unencrypted Ed25519 key in OpenSSH format, plus
+  the target system (Windows, macOS or Linux). Toolbox explains the required
+  command and target setup in the settings.
+- **Secrets in the Keychain:** passwords and keys are stored in the macOS and
+  iOS Keychain, never in the app's preferences. Deleting a device deletes its
+  entry.
+- **Wake-on-LAN unchanged:** waking devices, the MAC address formatting and
+  the keyboard fix from 3.8.1 work as before.
+
 ### New in 3.8.1
 
 - **Keyboard stays open in the MAC address field:** on iPhone and iPad the

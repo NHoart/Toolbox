@@ -65,7 +65,9 @@ const ICONS = {
   bookmark: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>',
   trash: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>',
   power: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M7.5 6.6a7.5 7.5 0 1 0 9 0"/></svg>',
+  gear: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
 }
+
 
 let state = null
 let activeTab = 'today'
@@ -82,6 +84,8 @@ let lastRenderedWater = null
 let updateState = null
 let promptedUpdateVersion = null
 let lastWakeMacValue = ''
+let wakeSshDeviceId = null
+let shuttingDownId = null
 
 // ------------------------------------------------------------------ Start
 
@@ -588,6 +592,9 @@ function bindWake() {
   $('wakeBroadcast').addEventListener('keydown', event => {
     if (event.key === 'Enter') addWakeDevice()
   })
+  $('wakeSshSave').addEventListener('click', saveWakeSsh)
+  $('wakeSshAuth').addEventListener('change', updateWakeSshFields)
+  $('wakeSshSystem').addEventListener('change', updateWakeSshCommand)
 }
 
 function showWakeError(message) {
@@ -651,6 +658,133 @@ async function wakeDevice(device) {
   }
 }
 
+function wakeSshErrorMessage(code) {
+  if (code === 'missing') return T('Gerät nicht gefunden.')
+  if (code === 'host') return T('Gib einen Hostnamen oder eine IP-Adresse für SSH ein.')
+  if (code === 'port') return T('Gib einen gültigen SSH-Port ein (1–65535).')
+  if (code === 'username') return T('Gib einen Benutzernamen für SSH ein.')
+  if (code === 'secret') return T('Gib ein Passwort oder einen SSH-Schlüssel ein.')
+  if (code === 'key') return T('Füge einen unverschlüsselten Ed25519-Schlüssel im OpenSSH-Format ein (BEGIN OPENSSH PRIVATE KEY).')
+  if (code === 'secrets-unavailable') return T('Das Passwort oder der Schlüssel konnte nicht verschlüsselt gespeichert werden.')
+  return T('Aktion fehlgeschlagen')
+}
+
+function updateWakeSshFields() {
+  const auth = $('wakeSshAuth').value
+  $('wakeSshPasswordField').hidden = auth !== 'password'
+  $('wakeSshKeyField').hidden = auth !== 'key'
+  const device = state ? state.wakeDevices.find(item => item.id === wakeSshDeviceId) : null
+  const saved = device && device.ssh && device.ssh.hasSecret && device.ssh.auth === auth
+  const hint = $('wakeSshSecretHint')
+  hint.hidden = !saved
+  hint.textContent = saved ? T('Passwort oder Schlüssel ist bereits gespeichert. Feld leer lassen, um es zu behalten.') : ''
+}
+
+function updateWakeSshCommand() {
+  const system = $('wakeSshSystem').value
+  const commands = {
+    macos: "osascript -e 'tell application \"System Events\" to shut down' || /usr/bin/sudo -n shutdown -h now",
+    windows: 'shutdown /s /t 0',
+    linux: '/usr/bin/sudo -n shutdown -h now || shutdown -h now',
+  }
+  $('wakeSshCommand').textContent = T('Befehl: {command}', { command: commands[system] || '' })
+}
+
+function openWakeSshModal(device, opener) {
+  wakeSshDeviceId = device.id
+  const ssh = device.ssh || {}
+  $('wakeSshSubtitle').textContent = device.name
+  $('wakeSshSystem').value = ssh.system || 'windows'
+  $('wakeSshHost').value = ssh.host || ''
+  $('wakeSshPort').value = String(ssh.port || 22)
+  $('wakeSshUser').value = ssh.username || ''
+  $('wakeSshAuth').value = ssh.auth || 'password'
+  $('wakeSshPassword').value = ''
+  $('wakeSshKey').value = ''
+  $('wakeSshError').hidden = true
+  updateWakeSshFields()
+  updateWakeSshCommand()
+  openModal('wakeSshModal', opener || null)
+  if (ssh.host) {
+    requestAnimationFrame(() => {
+      const target = ssh.auth === 'key' ? $('wakeSshKey') : $('wakeSshPassword')
+      target.focus()
+    })
+  }
+}
+
+async function saveWakeSsh() {
+  if (!wakeSshDeviceId) return
+  const auth = $('wakeSshAuth').value
+  const config = {
+    host: $('wakeSshHost').value.trim(),
+    port: Number($('wakeSshPort').value.trim() || 22),
+    username: $('wakeSshUser').value.trim(),
+    system: $('wakeSshSystem').value,
+    auth,
+    secret: auth === 'key' ? $('wakeSshKey').value : $('wakeSshPassword').value,
+  }
+  try {
+    const result = await api.wake.setSsh(wakeSshDeviceId, config)
+    if (!result || !result.ok) {
+      showWakeSshError(wakeSshErrorMessage(result && result.error))
+      return
+    }
+    closeModal('wakeSshModal')
+    await refresh()
+  } catch (error) {
+    console.error('SSH-Zugang konnte nicht gespeichert werden:', error)
+    showWakeSshError(T('Aktion fehlgeschlagen'))
+  }
+}
+
+function showWakeSshError(message) {
+  const element = $('wakeSshError')
+  element.textContent = message || ''
+  element.hidden = !message
+}
+
+function shutdownErrorMessage(result, error) {
+  const code = result && result.error
+  const detail = (result && result.detail) || String(error?.message || error || '')
+  if (code === 'not-configured') return T('Für dieses Gerät ist kein SSH-Zugang eingerichtet.')
+  if (code === 'missing-secret') return T('Das gespeicherte Passwort oder der Schlüssel fehlt. Gib es in den SSH-Einstellungen erneut ein.')
+  if (code === 'missing') return T('Gerät nicht gefunden.')
+  if (code === 'auth') return T('SSH-Login auf {host} fehlgeschlagen: {detail}', { host: result.host || '', detail })
+  if (code === 'command') return T('Der Befehl zum Herunterfahren auf {host} ist fehlgeschlagen: {detail}', { host: result.host || '', detail })
+  return T('Verbindung zu {host} über Port {port} fehlgeschlagen: {detail}', {
+    host: (result && result.host) || '',
+    port: (result && result.port) || '',
+    detail: detail || T('Unbekannter Fehler'),
+  })
+}
+
+async function shutdownDevice(device) {
+  const question = `${T('{name} jetzt herunterfahren?', { name: device.name })}\n${T('Das Gerät fährt sofort herunter.')}`
+  if (!window.confirm(question)) return
+  shuttingDownId = device.id
+  renderWake()
+  try {
+    const result = await api.wake.shutdown(device.id)
+    if (result && result.ok) {
+      toast(T('{name} wird heruntergefahren.', { name: device.name }))
+    } else {
+      if (result && result.error === 'auth') result.host = device.ssh?.host || ''
+      if (result && result.error === 'command') result.host = device.ssh?.host || ''
+      if (result && result.error === 'connect') {
+        result.host = device.ssh?.host || ''
+        result.port = device.ssh?.port || ''
+      }
+      toast(shutdownErrorMessage(result))
+    }
+  } catch (error) {
+    console.error('Gerät konnte nicht heruntergefahren werden:', error)
+    toast(shutdownErrorMessage(null, error))
+  }
+  shuttingDownId = null
+  renderWake()
+}
+
 function renderWake() {
   if (!state) return
   const devices = Array.isArray(state.wakeDevices) ? state.wakeDevices : []
@@ -693,6 +827,26 @@ function renderWake() {
     wake.textContent = T('Aufwecken')
     wake.addEventListener('click', () => wakeDevice(device))
 
+    const configured = Boolean(device.ssh && device.ssh.hasSecret)
+    const shutdown = document.createElement('button')
+    shutdown.className = 'btn danger'
+    shutdown.textContent = shuttingDownId === device.id ? T('Wird heruntergefahren…') : T('Herunterfahren')
+    shutdown.disabled = !configured || shuttingDownId !== null
+    shutdown.title = configured
+      ? T('Herunterfahren über SSH')
+      : T('Für dieses Gerät zuerst den SSH-Zugang einrichten.')
+    shutdown.addEventListener('click', () => shutdownDevice(device))
+
+    const ssh = document.createElement('button')
+    ssh.className = 'saved-delete wake-ssh-button'
+    ssh.title = T('SSH-Zugang')
+    ssh.setAttribute('aria-label', T('SSH-Zugang'))
+    ssh.innerHTML = ICONS.gear
+    ssh.addEventListener('click', event => {
+      event.stopPropagation()
+      openWakeSshModal(device, ssh)
+    })
+
     const remove = document.createElement('button')
     remove.className = 'saved-delete'
     remove.title = T('Löschen')
@@ -703,7 +857,7 @@ function renderWake() {
       run(api.wake.remove(device.id))
     })
 
-    row.append(copy, wake, remove)
+    row.append(copy, wake, shutdown, ssh, remove)
     list.append(row)
   }
 }
@@ -1090,7 +1244,7 @@ function closeModal(id) {
 }
 
 function closeTopModal() {
-  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal']
+  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal', 'wakeSshModal']
   for (const id of [...ids].reverse()) {
     if (!$(id).hidden) {
       closeModal(id)

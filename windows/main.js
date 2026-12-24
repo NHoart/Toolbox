@@ -9,6 +9,8 @@ const { ToolboxStore } = require('./src/store')
 const { SyncService } = require('./src/sync')
 const { UpdateService } = require('./src/updater')
 const { sendMagicPacket } = require('./src/wakeonlan')
+const { SecretStore } = require('./src/secrets')
+const { shutdownViaSSH } = require('./src/shutdown')
 
 app.setName('Toolbox')
 if (process.platform === 'win32') {
@@ -17,6 +19,7 @@ if (process.platform === 'win32') {
 
 let mainWindow = null
 let store = null
+let secretStore = null
 let sync = null
 let updater = null
 let notifyTimer = null
@@ -43,7 +46,13 @@ function bootstrap() {
   const storeManaged = Boolean(process.windowsStore)
 
   const dataPath = path.join(app.getPath('userData'), 'data.json')
-  store = new ToolboxStore({ filePath: dataPath })
+  const { safeStorage } = require('electron')
+  secretStore = new SecretStore({
+    filePath: path.join(app.getPath('userData'), 'wake-secrets.json'),
+    encrypt: text => safeStorage.encryptString(text),
+    decrypt: buffer => safeStorage.decryptString(buffer),
+  })
+  store = new ToolboxStore({ filePath: dataPath, secretStore })
 
   updater = new UpdateService({
     filePath: path.join(app.getPath('userData'), 'updates.json'),
@@ -300,6 +309,26 @@ function registerIpc() {
     })
     if (!result.ok) return { ok: false, error: result.error }
     return { ok: true, address: result.address }
+  })
+
+  ipcMain.handle('wake:set-ssh', (_event, id, config) => {
+    return store.setWakeDeviceSSH(id, config && typeof config === 'object' ? config : {})
+  })
+
+  ipcMain.handle('wake:shutdown', async (_event, id) => {
+    const device = store.findWakeDevice(id)
+    if (!device) return { ok: false, error: 'missing' }
+    if (!device.ssh || !device.ssh.hasSecret) return { ok: false, error: 'not-configured' }
+    const secret = store.wakeSecret(id)
+    if (!secret) return { ok: false, error: 'missing-secret' }
+    return shutdownViaSSH({
+      host: device.ssh.host,
+      port: device.ssh.port,
+      username: device.ssh.username,
+      system: device.ssh.system,
+      auth: device.ssh.auth,
+      secret,
+    })
   })
 
   ipcMain.handle('update:state', () => updater.state())
