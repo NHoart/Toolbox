@@ -16,6 +16,7 @@ struct WakeOnLANView: View {
     @State private var pendingShutdown: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
     @FocusState private var isInputFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NavigationStack {
@@ -126,66 +127,104 @@ struct WakeOnLANView: View {
     }
 
     private func deviceRow(_ device: WakeDevice) -> some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(device.name)
-                    .font(.headline)
-                Text(device.macAddress)
-                    .font(.caption)
-                    .monospaced()
-                    .foregroundStyle(.secondary)
-                Text(device.effectiveBroadcast)
-                    .font(.caption2)
-                    .monospaced()
-                    .foregroundStyle(.tertiary)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(device.name)
+                        .font(.headline)
+                    Text(device.macAddress)
+                        .font(.caption)
+                        .monospaced()
+                        .foregroundStyle(.secondary)
+                    Text(device.effectiveBroadcast)
+                        .font(.caption2)
+                        .monospaced()
+                        .foregroundStyle(.tertiary)
+                }
+
+                Spacer(minLength: 8)
+
+                Button {
+                    editingDevice = device
+                } label: {
+                    Image(systemName: "gearshape")
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .accessibilityLabel(Text("Shutdown access"))
             }
 
-            Spacer(minLength: 8)
-
-            ActionFeedbackButton(
-                title: "Wake",
-                prominent: true,
-                compact: true,
-                labelFont: .system(size: 13, weight: .semibold),
-                action: { try wake(device) },
-                onStart: { feedback = nil },
-                onError: { feedback = $0 }
-            )
-
-            ActionFeedbackButton(
-                title: "Shut down",
-                prominent: false,
-                compact: true,
-                labelFont: .system(size: 13, weight: .semibold),
-                showsProgressWhileRunning: true,
-                isEnabled: device.canShutDown,
-                onTap: { pendingShutdown = device },
-                externalTrigger: Binding(
-                    get: { shutdownRequests.contains(device.id) },
-                    set: { if !$0 { shutdownRequests.remove(device.id) } }
-                ),
-                action: { try await performShutdown(device) },
-                onStart: { feedback = nil },
-                onError: { feedback = $0 }
-            )
-            .accessibilityHint(device.canShutDown
-                ? Text("Shuts the device down over SSH.")
-                : Text("Set up SSH access for this device first."))
-
-            Button {
-                editingDevice = device
-            } label: {
-                Image(systemName: "gearshape")
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 8) {
+                    wakeButton(device)
+                    shutdownButton(device)
+                }
+            } else {
+                HStack(spacing: 10) {
+                    wakeButton(device)
+                    shutdownButton(device)
+                }
             }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
-            .accessibilityLabel(Text("Shutdown access"))
+
+            if !device.canShutDown {
+                Button {
+                    editingDevice = device
+                } label: {
+                    Label("Set up SSH access", systemImage: "key")
+                        .font(.footnote.weight(.semibold))
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.8)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
         }
+        .padding(.vertical, 2)
         .swipeActions(edge: .trailing) {
             Button("Delete", role: .destructive) {
                 store.remove(device)
             }
         }
+    }
+
+    private func wakeButton(_ device: WakeDevice) -> some View {
+        ActionFeedbackButton(
+            title: "Wake",
+            prominent: true,
+            compact: true,
+            wrapsLabel: true,
+            labelFont: .subheadline.weight(.semibold),
+            action: { try wake(device) },
+            onStart: { feedback = nil },
+            onError: { feedback = $0 }
+        )
+        .frame(maxWidth: .infinity)
+    }
+
+    private func shutdownButton(_ device: WakeDevice) -> some View {
+        ActionFeedbackButton(
+            title: "Shut down",
+            prominent: false,
+            compact: true,
+            wrapsLabel: true,
+            labelFont: .subheadline.weight(.semibold),
+            showsProgressWhileRunning: true,
+            isEnabled: device.canShutDown,
+            onTap: { pendingShutdown = device },
+            externalTrigger: Binding(
+                get: { shutdownRequests.contains(device.id) },
+                set: { if !$0 { shutdownRequests.remove(device.id) } }
+            ),
+            action: { try await performShutdown(device) },
+            onStart: { feedback = nil },
+            onError: { feedback = $0 }
+        )
+        .frame(maxWidth: .infinity)
+        .accessibilityHint(device.canShutDown
+            ? Text("Shuts the device down over SSH.")
+            : Text("Set up SSH access for this device first."))
     }
 
     private func dismissKeyboard() {

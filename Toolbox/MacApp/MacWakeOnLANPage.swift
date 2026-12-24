@@ -104,6 +104,29 @@ struct MacWakeOnLANPage: View {
     }
 
     private func deviceRow(_ device: WakeDevice) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            deviceRowContent(device)
+            if !device.canShutDown {
+                Button {
+                    editingDevice = device
+                } label: {
+                    Label("Set up SSH access", systemImage: "key")
+                        .font(.system(size: 10.5, weight: .semibold))
+                }
+                .buttonStyle(.glass)
+                .controlSize(.small)
+                .padding(.leading, 10)
+                .padding(.bottom, 8)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(Color.primary.opacity(0.05))
+        )
+    }
+
+    private func deviceRowContent(_ device: WakeDevice) -> some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(device.name)
@@ -187,11 +210,6 @@ struct MacWakeOnLANPage: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.primary.opacity(0.05))
-        )
     }
 
     // MARK: Add form

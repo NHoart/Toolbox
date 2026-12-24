@@ -21,6 +21,8 @@ struct ActionFeedbackButton: View {
     var prominent: Bool = true
     var tint: Color?
     var compact: Bool = false
+    /// Allows the label to wrap onto a second line instead of truncating.
+    var wrapsLabel: Bool = false
     var labelFont: Font = .system(size: 11.5, weight: .semibold)
     var showsProgressWhileRunning: Bool = false
     var isEnabled: Bool = true
@@ -94,8 +96,10 @@ struct ActionFeedbackButton: View {
             }
         }
         .font(labelFont)
-        .lineLimit(1)
-        .fixedSize(horizontal: true, vertical: false)
+        .lineLimit(wrapsLabel ? 2 : 1)
+        .minimumScaleFactor(wrapsLabel ? 0.7 : 1)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: !wrapsLabel, vertical: false)
     }
 
     private var effectiveTint: Color? {
