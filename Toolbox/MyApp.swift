@@ -2,6 +2,9 @@ import SwiftUI
 
 @main struct MyApp: App {
     @State private var selectedTab: AppTab = .today
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var appDelegate
+    #endif
 
     init() {
         // Widget and Siri write from their own process: forward those changes
@@ -33,7 +36,7 @@ import SwiftUI
                 }
             }
 
-            // In the View menu: switch tabs with ⌘1–⌘6 without the mouse.
+            // In the View menu: switch tabs with ⌘1–⌘7 without the mouse.
             CommandGroup(before: .sidebar) {
                 ForEach(AppTab.allCases) { tab in
                     Button(tab.title) {

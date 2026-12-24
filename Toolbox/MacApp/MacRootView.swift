@@ -14,6 +14,7 @@ private extension AppTab {
         case .counter: MacTheme.violet
         case .download: MacTheme.pink
         case .energy: MacTheme.amber
+        case .lidAwake: MacTheme.mint
         }
     }
 }
@@ -59,6 +60,8 @@ struct MacRootView: View {
             MacDownloadPage(showSettings: $showSettings)
         case .energy:
             MacEnergyPage(showSettings: $showSettings)
+        case .lidAwake:
+            MacLidAwakePage(showSettings: $showSettings)
         }
     }
 }

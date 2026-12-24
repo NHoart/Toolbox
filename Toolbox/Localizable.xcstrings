@@ -379,6 +379,292 @@
         }
       }
     },
+    "Active" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
+          }
+        }
+      }
+    },
+    "Administrator approval was canceled. The setting was not changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Admin-Freigabe wurde abgebrochen. Die Einstellung wurde nicht geändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la aprobación de administrador. La opción no se cambió."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accord de l'administrateur a été annulé. Le réglage n'a pas été modifié."
+          }
+        }
+      }
+    },
+    "Administrator approval was denied. Toolbox needs administrator rights to change the lid sleep setting." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Admin-Freigabe wurde verweigert. Toolbox benötigt Administratorrechte, um die Deckel-Schlafeinstellung zu ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se denegó la aprobación de administrador. Toolbox necesita derechos de administrador para cambiar el ajuste de reposo con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accord de l'administrateur a été refusé. Toolbox a besoin des droits d'administrateur pour modifier le réglage de veille capot fermé."
+          }
+        }
+      }
+    },
+    "Keep Mac awake with the lid closed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac bei zugeklapptem Deckel wach halten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener el Mac activo con la tapa cerrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder le Mac éveillé avec le capot fermé"
+          }
+        }
+      }
+    },
+    "Keep awake" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wach halten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder éveillé"
+          }
+        }
+      }
+    },
+    "LID CLOSED" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DECKEL ZU"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAPA CERRADA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAPOT FERMÉ"
+          }
+        }
+      }
+    },
+    "Requires administrator approval. Toolbox asks only once per session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfordert eine Admin-Freigabe. Toolbox fragt nur einmal pro Sitzung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere aprobación de administrador. Toolbox lo pide solo una vez por sesión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessite l'accord d'un administrateur. Toolbox ne le demande qu'une fois par session."
+          }
+        }
+      }
+    },
+    "STATUS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STATUS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESTADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ÉTAT"
+          }
+        }
+      }
+    },
+    "Stay awake with the lid closed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei zugeklapptem Deckel wach bleiben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir activo con la tapa cerrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rester éveillé avec le capot fermé"
+          }
+        }
+      }
+    },
+    "The Mac sleeps normally when the lid is closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac schläft bei zugeklapptem Deckel normal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Mac entra en reposo normalmente con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Mac se met en veille normalement capot fermé."
+          }
+        }
+      }
+    },
+    "The Mac stays awake with the lid closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac bleibt bei zugeklapptem Deckel wach."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Mac sigue activo con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Mac reste éveillé capot fermé."
+          }
+        }
+      }
+    },
+    "The lid sleep setting could not be changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Deckel-Schlafeinstellung konnte nicht geändert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cambiar el ajuste de reposo con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le réglage de veille capot fermé n'a pas pu être modifié."
+          }
+        }
+      }
+    },
+    "While on, the Mac does not sleep when the lid is closed. Turning it off restores normal sleep behavior." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn eingeschaltet, schläft der Mac bei zugeklapptem Deckel nicht ein. Beim Ausschalten gilt wieder das normale Schlafverhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras está activado, el Mac no entra en reposo con la tapa cerrada. Al desactivarlo vuelve el comportamiento normal de reposo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque l'option est activée, le Mac ne se met pas en veille capot fermé. La désactiver rétablit le comportement normal de veille."
+          }
+        }
+      }
+    },
     "a bottle" : {
       "localizations" : {
         "de" : {

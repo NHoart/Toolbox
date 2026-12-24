@@ -9,6 +9,9 @@ enum AppTab: CaseIterable, Identifiable {
     case counter
     case download
     case energy
+    #if os(macOS)
+    case lidAwake
+    #endif
 
     var id: Self { self }
 
@@ -20,6 +23,9 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "Counter"
         case .download: "Download time"
         case .energy: "Power usage"
+        #if os(macOS)
+        case .lidAwake: "Keep awake"
+        #endif
         }
     }
 
@@ -31,11 +37,14 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "plus.circle"
         case .download: "arrow.down.circle"
         case .energy: "bolt.fill"
+        #if os(macOS)
+        case .lidAwake: "moon.zzz.fill"
+        #endif
         }
     }
 
     #if os(macOS)
-    /// Key for the ⌘1–⌘6 shortcut in the Mac app.
+    /// Key for the ⌘1–⌘7 shortcut in the Mac app.
     var shortcut: KeyEquivalent {
         switch self {
         case .today: "1"
@@ -44,6 +53,7 @@ enum AppTab: CaseIterable, Identifiable {
         case .counter: "4"
         case .download: "5"
         case .energy: "6"
+        case .lidAwake: "7"
         }
     }
     #endif
