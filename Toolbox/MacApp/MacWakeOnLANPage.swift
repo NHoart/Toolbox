@@ -137,7 +137,8 @@ struct MacWakeOnLANPage: View {
                      text: $name)
 
             MacField(title: "MAC address",
-                     placeholder: "AA:BB:CC:DD:EE:FF",
+                     placeholder: "AA-BB-CC-DD-EE-FF",
+                     formatsAsMACAddress: true,
                      text: $macAddress)
 
             MacField(title: "Broadcast address (optional)",

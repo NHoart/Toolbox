@@ -10,6 +10,7 @@ struct WakeOnLANView: View {
     @State private var formError: String?
     @State private var feedback: String?
     @FocusState private var isInputFocused: Bool
+    @FocusState private var isMACFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -41,12 +42,7 @@ struct WakeOnLANView: View {
                     TextField("Name", text: $name)
                         .focused($isInputFocused)
 
-                    TextField("MAC address", text: $macAddress)
-                        .focused($isInputFocused)
-                        #if os(iOS)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                        #endif
+                    macAddressField
 
                     TextField("Broadcast address (optional)", text: $broadcastAddress)
                         .focused($isInputFocused)
@@ -71,6 +67,7 @@ struct WakeOnLANView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Cancel") {
                         isInputFocused = false
+                        isMACFocused = false
                     }
                 }
             }
@@ -81,6 +78,20 @@ struct WakeOnLANView: View {
                 Text(feedback ?? "")
             }
         }
+    }
+
+    @ViewBuilder
+    private var macAddressField: some View {
+        #if os(iOS)
+        MACAddressField(text: $macAddress, isFocused: $isMACFocused)
+        #else
+        TextField("MAC address", text: $macAddress)
+            .focused($isInputFocused)
+            .onChange(of: macAddress) { _, newValue in
+                let formatted = MACAddress.formatInput(newValue)
+                if formatted != newValue { macAddress = formatted }
+            }
+        #endif
     }
 
     private var feedbackBinding: Binding<Bool> {
@@ -122,6 +133,7 @@ struct WakeOnLANView: View {
 
     private func addDevice() {
         isInputFocused = false
+        isMACFocused = false
         do {
             try store.add(name: name, macAddress: macAddress, broadcastAddress: broadcastAddress)
             name = ""

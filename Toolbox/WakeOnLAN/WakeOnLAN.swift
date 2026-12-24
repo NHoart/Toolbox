@@ -51,6 +51,85 @@ enum WakeOnLANError: LocalizedError {
 // MARK: - MAC-Adresse
 
 enum MACAddress {
+    static let maxInputHexDigits = 12
+
+    /// Formats a MAC address while typing: keeps hex digits only, uppercases
+    /// them and joins pairs with `-` (for example `AA-BB-CC-DD-EE-FF`).
+    static func formatInput(_ input: String) -> String {
+        let digits = Array(input.uppercased().filter { isHex($0) }.prefix(maxInputHexDigits))
+        return formatHexDigits(digits)
+    }
+
+    /// Number of hex digits in the text.
+    static func hexDigitCount(in text: String) -> Int {
+        text.reduce(into: 0) { count, character in
+            if isHex(character) { count += 1 }
+        }
+    }
+
+    /// Character offset in formatted text after `count` hex digits.
+    static func caretIndex(in formatted: String, afterHexDigits count: Int) -> Int {
+        guard count > 0 else { return 0 }
+        var seen = 0
+        for (offset, character) in formatted.enumerated() where isHex(character) {
+            seen += 1
+            if seen == count { return offset + 1 }
+        }
+        return formatted.count
+    }
+
+    /// Applies one edit to a field that shows the dashed format.
+    /// `previous` is the formatted text before the edit, `raw` the field content
+    /// after the edit and `rawCaret` the caret offset (UTF-16) in `raw`.
+    static func applyEdit(previous: String, raw: String, rawCaret: Int) -> (text: String, caret: Int) {
+        let oldHexCount = hexDigitCount(in: previous)
+        let newDigits = Array(raw.uppercased().filter { isHex($0) }.prefix(maxInputHexDigits))
+
+        // Deleting a separator removes the hex digit before it, so backspace
+        // over a hyphen feels like deleting a normal character.
+        if newDigits.count == oldHexCount, raw.count < previous.count,
+           let dashIndex = firstDashDifference(previous: previous, raw: raw) {
+            let beforeDash = hexDigitCount(in: String(previous[..<dashIndex]))
+            if beforeDash > 0, beforeDash <= newDigits.count {
+                var trimmed = newDigits
+                trimmed.remove(at: beforeDash - 1)
+                let formatted = formatHexDigits(trimmed)
+                return (formatted, caretIndex(in: formatted, afterHexDigits: beforeDash - 1))
+            }
+        }
+
+        let nsRaw = raw as NSString
+        let safeCaret = min(max(0, rawCaret), nsRaw.length)
+        let prefix = nsRaw.substring(to: safeCaret)
+        let hexBeforeCaret = hexDigitCount(in: prefix)
+        let formatted = formatInput(raw)
+        return (formatted, caretIndex(in: formatted, afterHexDigits: hexBeforeCaret))
+    }
+
+    private static func isHex(_ character: Character) -> Bool {
+        character.isASCII && character.isHexDigit
+    }
+
+    private static func formatHexDigits(_ digits: [Character]) -> String {
+        var result = ""
+        for (index, character) in digits.enumerated() {
+            if index > 0 && index % 2 == 0 { result.append("-") }
+            result.append(character)
+        }
+        return result
+    }
+
+    private static func firstDashDifference(previous: String, raw: String) -> String.Index? {
+        var left = previous.startIndex
+        var right = raw.startIndex
+        while left < previous.endIndex, right < raw.endIndex, previous[left] == raw[right] {
+            left = previous.index(after: left)
+            right = raw.index(after: right)
+        }
+        guard left < previous.endIndex, previous[left] == "-" else { return nil }
+        return left
+    }
+
     /// Accepts `AA:BB:CC:DD:EE:FF`, `AA-BB-CC-DD-EE-FF`, `AABB.CCDD.EEFF` and
     /// plain 12 hex digits. Returns the normalized uppercase colon form.
     static func normalize(_ input: String) -> String? {

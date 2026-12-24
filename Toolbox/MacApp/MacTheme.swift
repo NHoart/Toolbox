@@ -196,6 +196,7 @@ struct MacField: View {
     let title: LocalizedStringKey
     let placeholder: String
     var unit: String?
+    var formatsAsMACAddress: Bool = false
     @Binding var text: String
     var onSubmit: (() -> Void)?
 
@@ -209,37 +210,58 @@ struct MacField: View {
                 .tracking(0.5)
                 .foregroundStyle(.secondary)
 
-            HStack(spacing: 6) {
-                TextField(placeholder, text: $text)
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 17, weight: .medium, design: .rounded))
-                    .monospacedDigit()
-                    .focused($isFocused)
-                    .onSubmit { onSubmit?() }
-
-                if let unit {
-                    Text(unit)
-                        .font(.system(size: 11.5, weight: .medium))
-                        .foregroundStyle(.secondary)
+            if formatsAsMACAddress {
+                #if os(macOS)
+                fieldRow {
+                    MacMACAddressTextField(
+                        text: $text,
+                        placeholder: placeholder,
+                        onSubmit: onSubmit
+                    ) { focused in
+                        isFocused = focused
+                    }
+                    .frame(maxWidth: .infinity)
                 }
+                #endif
+            } else {
+                fieldRow {
+                    TextField(placeholder, text: $text)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 17, weight: .medium, design: .rounded))
+                        .monospacedDigit()
+                        .focused($isFocused)
+                        .onSubmit { onSubmit?() }
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .onTapGesture { isFocused = true }
+                .animation(.easeOut(duration: 0.15), value: isFocused)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .background(
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(MacSurface.fill(scheme))
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .strokeBorder(
-                        isFocused ? MacTheme.accent.opacity(0.6) : MacSurface.stroke(scheme),
-                        lineWidth: 1
-                    )
-                    .allowsHitTesting(false)
+        }
+    }
+
+    private func fieldRow<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        HStack(spacing: 6) {
+            content()
+
+            if let unit {
+                Text(unit)
+                    .font(.system(size: 11.5, weight: .medium))
+                    .foregroundStyle(.secondary)
             }
-            .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-            .onTapGesture { isFocused = true }
-            .animation(.easeOut(duration: 0.15), value: isFocused)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .fill(MacSurface.fill(scheme))
+        )
+        .overlay {
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .strokeBorder(
+                    isFocused ? MacTheme.accent.opacity(0.6) : MacSurface.stroke(scheme),
+                    lineWidth: 1
+                )
+                .allowsHitTesting(false)
         }
     }
 }

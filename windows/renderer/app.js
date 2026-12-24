@@ -3,6 +3,7 @@
 const api = window.toolbox
 const $ = id => document.getElementById(id)
 const I18N = window.ToolboxI18n
+const MacInput = window.ToolboxMacInput
 const T = (text, variables) => (I18N ? I18N.t(text, variables) : text)
 const plural = (count, singular, pluralForm) => (I18N ? I18N.plural(count, singular, pluralForm) : (count === 1 ? singular : pluralForm))
 const localeTag = I18N ? I18N.localeTag : 'en-US'
@@ -80,6 +81,7 @@ let amountValue = null
 let lastRenderedWater = null
 let updateState = null
 let promptedUpdateVersion = null
+let lastWakeMacValue = ''
 
 // ------------------------------------------------------------------ Start
 
@@ -570,7 +572,17 @@ function bindWake() {
   $('wakeName').addEventListener('keydown', event => {
     if (event.key === 'Enter') addWakeDevice()
   })
-  $('wakeMac').addEventListener('keydown', event => {
+  const macField = $('wakeMac')
+  macField.addEventListener('input', () => {
+    if (!MacInput) return
+    const raw = macField.value
+    const caret = macField.selectionStart ?? raw.length
+    const result = MacInput.applyMacEdit(lastWakeMacValue, raw, caret)
+    lastWakeMacValue = result.value
+    if (macField.value !== result.value) macField.value = result.value
+    macField.setSelectionRange(result.caret, result.caret)
+  })
+  macField.addEventListener('keydown', event => {
     if (event.key === 'Enter') addWakeDevice()
   })
   $('wakeBroadcast').addEventListener('keydown', event => {
@@ -612,6 +624,7 @@ async function addWakeDevice() {
     }
     $('wakeName').value = ''
     $('wakeMac').value = ''
+    lastWakeMacValue = ''
     $('wakeBroadcast').value = ''
     showWakeError(null)
     if (result.state) applyState(result.state)

@@ -423,24 +423,24 @@
         }
       }
     },
-    "AA:BB:CC:DD:EE:FF" : {
+    "AA-BB-CC-DD-EE-FF" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AA:BB:CC:DD:EE:FF"
+            "value" : "AA-BB-CC-DD-EE-FF"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AA:BB:CC:DD:EE:FF"
+            "value" : "AA-BB-CC-DD-EE-FF"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AA:BB:CC:DD:EE:FF"
+            "value" : "AA-BB-CC-DD-EE-FF"
           }
         }
       }
