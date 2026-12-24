@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 /// iPhone, iPad and Vision Pro view for Wake-on-LAN.
 struct WakeOnLANView: View {
@@ -10,7 +13,6 @@ struct WakeOnLANView: View {
     @State private var formError: String?
     @State private var feedback: String?
     @FocusState private var isInputFocused: Bool
-    @FocusState private var isMACFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -66,8 +68,7 @@ struct WakeOnLANView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Cancel") {
-                        isInputFocused = false
-                        isMACFocused = false
+                        dismissKeyboard()
                     }
                 }
             }
@@ -83,7 +84,9 @@ struct WakeOnLANView: View {
     @ViewBuilder
     private var macAddressField: some View {
         #if os(iOS)
-        MACAddressField(text: $macAddress, isFocused: $isMACFocused)
+        MACAddressField(text: $macAddress)
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel(Text("MAC address"))
         #else
         TextField("MAC address", text: $macAddress)
             .focused($isInputFocused)
@@ -131,9 +134,20 @@ struct WakeOnLANView: View {
         }
     }
 
-    private func addDevice() {
+    private func dismissKeyboard() {
         isInputFocused = false
-        isMACFocused = false
+        #if os(iOS)
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil,
+            from: nil,
+            for: nil
+        )
+        #endif
+    }
+
+    private func addDevice() {
+        dismissKeyboard()
         do {
             try store.add(name: name, macAddress: macAddress, broadcastAddress: broadcastAddress)
             name = ""

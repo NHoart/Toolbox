@@ -7,7 +7,6 @@ import UIKit
 /// caret stable, including edits in the middle of the address.
 struct MACAddressField: UIViewRepresentable {
     @Binding var text: String
-    var isFocused: FocusState<Bool>.Binding
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -34,13 +33,13 @@ struct MACAddressField: UIViewRepresentable {
 
     func updateUIView(_ uiView: UITextField, context: Context) {
         context.coordinator.parent = self
+        // The field owns its focus through UIKit. Never resign here: a SwiftUI
+        // FocusState reset during typing would close the keyboard on each key.
         if uiView.text != text {
             uiView.text = text
-        }
-        if isFocused.wrappedValue, !uiView.isFirstResponder {
-            uiView.becomeFirstResponder()
-        } else if !isFocused.wrappedValue, uiView.isFirstResponder {
-            uiView.resignFirstResponder()
+            if let position = uiView.position(from: uiView.beginningOfDocument, offset: text.count) {
+                uiView.selectedTextRange = uiView.textRange(from: position, to: position)
+            }
         }
     }
 
@@ -69,18 +68,6 @@ struct MACAddressField: UIViewRepresentable {
                 parent.text = result.text
             }
             return false
-        }
-
-        func textFieldDidBeginEditing(_ textField: UITextField) {
-            if !parent.isFocused.wrappedValue {
-                parent.isFocused.wrappedValue = true
-            }
-        }
-
-        func textFieldDidEndEditing(_ textField: UITextField) {
-            if parent.isFocused.wrappedValue {
-                parent.isFocused.wrappedValue = false
-            }
         }
 
         func textFieldShouldReturn(_ textField: UITextField) -> Bool {
@@ -172,9 +159,9 @@ struct MacMACAddressTextField: NSViewRepresentable {
             let result = MACAddress.applyEdit(previous: parent.text, raw: raw, rawCaret: rawCaret)
 
             isFormatting = true
+            field.stringValue = result.text
             editor?.string = result.text
             editor?.setSelectedRange(NSRange(location: result.caret, length: 0))
-            field.stringValue = result.text
             isFormatting = false
 
             if parent.text != result.text {
