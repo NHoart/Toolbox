@@ -12,10 +12,39 @@ import SwiftUI
 /// is not enough there. Only this one setting is changed – all other power
 /// settings stay untouched.
 nonisolated enum LidAwakeSystem {
+    static let sudoPath = "/usr/bin/sudo"
+    static let sudoersPath = "/etc/sudoers.d/toolbox-keep-awake"
+    static let sudoersTempPath = "/etc/sudoers.d/.toolbox-keep-awake.tmp"
+
+    /// Checks `which pmset` once so the sudoers rule contains the real path.
+    static let pmsetPath: String = {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/which")
+        process.arguments = ["pmset"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = FileHandle.nullDevice
+
+        do {
+            try process.run()
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            let path = String(data: data, encoding: .utf8)?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if process.terminationStatus == 0,
+               path.hasPrefix("/"),
+               FileManager.default.isExecutableFile(atPath: path) {
+                return path
+            }
+        } catch {}
+
+        return "/usr/bin/pmset"
+    }()
+
     /// Reads `SleepDisabled` from `pmset -g`; no administrator rights needed.
     static func isSleepDisabled() -> Bool {
         let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
+        process.executableURL = URL(fileURLWithPath: pmsetPath)
         process.arguments = ["-g"]
         let pipe = Pipe()
         process.standardOutput = pipe
@@ -39,20 +68,74 @@ nonisolated enum LidAwakeSystem {
         }
         return false
     }
+
+    /// Runs `pmset` without a password through the installed sudoers rule.
+    static func runPmsetWithSudo(disabled: Bool) -> Bool {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: sudoPath)
+        process.arguments = ["-n", pmsetPath, "-a", "disablesleep", disabled ? "1" : "0"]
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+
+        do {
+            try process.run()
+        } catch {
+            return false
+        }
+
+        process.waitUntilExit()
+        return process.terminationStatus == 0
+    }
+
+    /// Installs a narrow sudoers rule once, using the normal admin dialog.
+    /// The rule allows only the current user and only the two exact pmset
+    /// commands for `disablesleep 1` and `disablesleep 0`.
+    static func installSudoRule() -> OSStatus {
+        let user = NSUserName()
+        guard !user.isEmpty,
+              user.range(of: "^[A-Za-z0-9._-]+$", options: .regularExpression) != nil else {
+            return errAuthorizationDenied
+        }
+
+        let rule = """
+        # Managed by Toolbox: keep the Mac awake with the lid closed
+        \(user) ALL=(root) NOPASSWD: \(pmsetPath) -a disablesleep 1, \(pmsetPath) -a disablesleep 0
+        """
+
+        let script = """
+        set -e
+        PATH=/usr/bin:/bin:/usr/sbin:/sbin
+        TMP=\(shellQuoted(sudoersTempPath))
+        printf '%s' \(shellQuoted(rule)) > "$TMP"
+        /usr/sbin/visudo -cf "$TMP" >/dev/null
+        /usr/sbin/chown root:wheel "$TMP"
+        /bin/chmod 0440 "$TMP"
+        /bin/mv -f "$TMP" \(shellQuoted(sudoersPath))
+        """
+
+        return LidAwakeAdmin.shared.runAsAdmin(
+            tool: "/bin/sh",
+            arguments: ["-c", script],
+            allowInteraction: true
+        )
+    }
+
+    private static func shellQuoted(_ value: String) -> String {
+        "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
 }
 
 // MARK: - Adminrechte
 
-/// Runs `pmset -a disablesleep 0|1` with administrator rights.
-/// The authorization is kept for the whole app session, so the password
-/// dialog appears once and not on every toggle.
+/// Runs a system tool once with administrator rights through the normal
+/// system dialog. Used only to install the sudoers rule; fallback for
+/// restoring the sleep setting on quit.
 nonisolated final class LidAwakeAdmin: @unchecked Sendable {
     static let shared = LidAwakeAdmin()
 
     /// `AuthorizationExecuteWithPrivileges` is unavailable in Swift because it
     /// is deprecated, but still exists in the Security framework. It is loaded
-    /// at runtime so the app can run `pmset` once with admin rights and reuse
-    /// that authorization.
+    /// at runtime so the app can run a tool with admin rights.
     private typealias ExecuteWithPrivileges = @convention(c) (
         AuthorizationRef?,
         UnsafePointer<CChar>,
@@ -76,15 +159,13 @@ nonisolated final class LidAwakeAdmin: @unchecked Sendable {
 
     /// - Parameter allowInteraction: `false` while the app quits, so it never
     ///   shows a password dialog during termination.
-    func setSleepDisabled(_ disabled: Bool, allowInteraction: Bool) -> OSStatus {
+    func runAsAdmin(tool: String, arguments: [String], allowInteraction: Bool) -> OSStatus {
         lock.lock()
         defer { lock.unlock() }
-
-        let arguments = ["-a", "disablesleep", disabled ? "1" : "0"]
-        return execute(arguments: arguments, allowInteraction: allowInteraction)
+        return execute(tool: tool, arguments: arguments, allowInteraction: allowInteraction)
     }
 
-    private func execute(arguments: [String], allowInteraction: Bool) -> OSStatus {
+    private func execute(tool: String, arguments: [String], allowInteraction: Bool) -> OSStatus {
         let auth: AuthorizationRef
         if let existing = authorization {
             auth = existing
@@ -115,6 +196,10 @@ nonisolated final class LidAwakeAdmin: @unchecked Sendable {
         }
         guard rightStatus == errAuthorizationSuccess else { return rightStatus }
 
+        guard let run = Self.executeWithPrivileges else {
+            return errAuthorizationDenied
+        }
+
         let buffer = UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>.allocate(capacity: arguments.count + 1)
         for (index, argument) in arguments.enumerated() {
             buffer[index] = strdup(argument)
@@ -127,22 +212,14 @@ nonisolated final class LidAwakeAdmin: @unchecked Sendable {
             buffer.deallocate()
         }
 
-        guard let execute = Self.executeWithPrivileges else {
-            return errAuthorizationDenied
-        }
-
         var pipe: UnsafeMutablePointer<FILE>?
-        let execStatus = buffer.withMemoryRebound(
-            to: UnsafeMutablePointer<CChar>.self,
-            capacity: arguments.count + 1
-        ) { pointer in
-            execute(
-                auth,
-                "/usr/bin/pmset",
-                0,
-                pointer,
-                &pipe
-            )
+        let execStatus = tool.withCString { toolPath in
+            buffer.withMemoryRebound(
+                to: UnsafeMutablePointer<CChar>.self,
+                capacity: arguments.count + 1
+            ) { pointer in
+                run(auth, toolPath, 0, pointer, &pipe)
+            }
         }
 
         if let pipe {
@@ -162,6 +239,7 @@ nonisolated final class LidAwakeAdmin: @unchecked Sendable {
 final class LidAwakeController: ObservableObject {
     static let shared = LidAwakeController()
     static let defaultsKey = "lidAwakeEnabled"
+    static let enabledAtKey = "lidAwakeEnabledAt"
 
     @Published private(set) var isActive = false
     @Published private(set) var isBusy = false
@@ -171,22 +249,34 @@ final class LidAwakeController: ObservableObject {
 
     /// Reads the real system state and syncs the switch with it.
     func refresh() {
+        resetIfRebooted()
         let active = LidAwakeSystem.isSleepDisabled()
         isActive = active
         if !active {
-            UserDefaults.standard.set(false, forKey: Self.defaultsKey)
+            clearStoredState()
         }
     }
 
-    /// Turns the closed-lid sleep prevention on or off.
+    /// Turns the closed-lid sleep prevention on or off. The first toggle asks
+    /// once for admin approval to install the sudoers rule; all later toggles
+    /// run without a dialog.
     func setEnabled(_ enabled: Bool) {
         guard !isBusy else { return }
         isBusy = true
         errorMessage = nil
 
         Task {
-            let result = await Task.detached(priority: .userInitiated) {
-                let status = LidAwakeAdmin.shared.setSleepDisabled(!enabled, allowInteraction: true)
+            let result = await Task.detached(priority: .userInitiated) { () -> (OSStatus, Bool) in
+                var status: OSStatus = errAuthorizationSuccess
+
+                if !LidAwakeSystem.runPmsetWithSudo(disabled: !enabled) {
+                    status = LidAwakeSystem.installSudoRule()
+                    if status == errAuthorizationSuccess,
+                       !LidAwakeSystem.runPmsetWithSudo(disabled: !enabled) {
+                        status = errAuthorizationDenied
+                    }
+                }
+
                 let active = LidAwakeSystem.isSleepDisabled()
                 return (status, active)
             }.value
@@ -200,11 +290,16 @@ final class LidAwakeController: ObservableObject {
         isActive = active
 
         if status == errAuthorizationSuccess && active == wanted {
-            UserDefaults.standard.set(wanted, forKey: Self.defaultsKey)
             errorMessage = nil
+            if wanted {
+                UserDefaults.standard.set(true, forKey: Self.defaultsKey)
+                UserDefaults.standard.set(Date(), forKey: Self.enabledAtKey)
+            } else {
+                clearStoredState()
+            }
         } else {
             if !active {
-                UserDefaults.standard.set(false, forKey: Self.defaultsKey)
+                clearStoredState()
             }
             errorMessage = Self.message(for: status)
         }
@@ -227,22 +322,56 @@ final class LidAwakeController: ObservableObject {
         guard UserDefaults.standard.bool(forKey: Self.defaultsKey) else { return }
 
         guard LidAwakeSystem.isSleepDisabled() else {
-            UserDefaults.standard.set(false, forKey: Self.defaultsKey)
+            clearStoredState()
             return
         }
 
-        let status = LidAwakeAdmin.shared.setSleepDisabled(true, allowInteraction: false)
-        if status == errAuthorizationSuccess, !LidAwakeSystem.isSleepDisabled() {
-            UserDefaults.standard.set(false, forKey: Self.defaultsKey)
+        if !LidAwakeSystem.runPmsetWithSudo(disabled: true) {
+            _ = LidAwakeAdmin.shared.runAsAdmin(
+                tool: LidAwakeSystem.pmsetPath,
+                arguments: ["-a", "disablesleep", "1"],
+                allowInteraction: false
+            )
         }
+
+        if !LidAwakeSystem.isSleepDisabled() {
+            clearStoredState()
+        }
+    }
+
+    private func clearStoredState() {
+        UserDefaults.standard.set(false, forKey: Self.defaultsKey)
+        UserDefaults.standard.removeObject(forKey: Self.enabledAtKey)
+    }
+
+    /// A leftover `disablesleep 1` from before a reboot must not stay active
+    /// unnoticed. The state is reset as soon as the app starts after a reboot.
+    private func resetIfRebooted() {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: Self.defaultsKey),
+              let enabledAt = defaults.object(forKey: Self.enabledAtKey) as? Date else {
+            return
+        }
+
+        let bootDate = Date().addingTimeInterval(-ProcessInfo.processInfo.systemUptime)
+        guard bootDate > enabledAt else { return }
+
+        if LidAwakeSystem.isSleepDisabled() {
+            _ = LidAwakeSystem.runPmsetWithSudo(disabled: true)
+        }
+        clearStoredState()
     }
 }
 
 // MARK: - App-Delegate
 
-/// Resets the sleep setting on a normal quit so the Mac never stays awake
-/// unnoticed.
+/// Resets the sleep setting on a normal quit and after a reboot so the Mac
+/// never stays awake unnoticed.
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        LidAwakeController.shared.refresh()
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
         LidAwakeController.shared.restoreOnQuit()
     }
@@ -307,7 +436,7 @@ struct MacLidAwakePage: View {
                 .fill(Color.primary.opacity(0.07))
                 .frame(height: 1)
 
-            Text("Requires administrator approval. Toolbox asks only once per session.")
+            Text("The first time, macOS asks once for administrator approval. After that the switch works without a password.")
                 .font(.system(size: 10.5))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

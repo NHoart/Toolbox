@@ -797,24 +797,24 @@
         }
       }
     },
-    "Requires administrator approval. Toolbox asks only once per session." : {
+    "The first time, macOS asks once for administrator approval. After that the switch works without a password." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erfordert eine Admin-Freigabe. Toolbox fragt nur einmal pro Sitzung."
+            "value" : "Beim ersten Mal fragt macOS einmal nach der Admin-Freigabe. Danach funktioniert der Schalter ohne Passwort."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requiere aprobación de administrador. Toolbox lo pide solo una vez por sesión."
+            "value" : "La primera vez, macOS pide una vez la aprobación de administrador. Después, el interruptor funciona sin contraseña."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessite l'accord d'un administrateur. Toolbox ne le demande qu'une fois par session."
+            "value" : "La première fois, macOS demande une fois l'accord de l'administrateur. Ensuite, l'interrupteur fonctionne sans mot de passe."
           }
         }
       }
