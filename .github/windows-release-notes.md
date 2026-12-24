@@ -6,6 +6,11 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.8.1
+
+- **No functional changes on Windows:** the app is identical to 3.8.0. This
+  release only fixes the MAC address field on iPhone, iPad and Mac.
+
 ### New in 3.8.0
 
 - **Automatic MAC address formatting in Wake-on-LAN:** the MAC address field

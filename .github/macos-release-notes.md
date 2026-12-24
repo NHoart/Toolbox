@@ -11,6 +11,17 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.8.1
+
+- **Keyboard stays open in the MAC address field:** on iPhone and iPad the
+  keyboard no longer closes after each typed character. The field keeps its
+  focus while typing, formats the address as `AA-BB-CC-DD-EE-FF` and keeps
+  the caret in place, including edits in the middle.
+- **Stable caret on the Mac:** the MAC address field on the Mac also keeps the
+  caret in place while the address is formatted.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.8.0.
+
 ### New in 3.8.0
 
 - **Automatic MAC address formatting in Wake-on-LAN:** the MAC address field
