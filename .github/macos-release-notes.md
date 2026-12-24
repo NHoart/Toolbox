@@ -11,6 +11,20 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.2
+
+- **Clear SSH hint for shutdown:** a device without SSH access now shows a visible
+  “Set up SSH access” button below its disabled “Shut down” button. The gear
+  button still opens the same settings. Devices with saved SSH access are
+  unchanged.
+- **Shutdown button fits on iPhone:** the Wake and Shut down buttons now have
+  their own row with the full device width. The label wraps or scales with
+  larger text sizes (Dynamic Type), and the buttons stack vertically at
+  accessibility text sizes, so “Shut down” is fully readable on small iPhones.
+  The checkmark animation is unchanged.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget and Siri shortcuts behave as in 3.9.1.
+
 ### New in 3.9.1
 
 - **Animated confirmation for wake and shutdown:** tapping “Wake” or “Shut down”
