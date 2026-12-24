@@ -66,6 +66,7 @@ const ICONS = {
   trash: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>',
   power: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M7.5 6.6a7.5 7.5 0 1 0 9 0"/></svg>',
   gear: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  cross: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 }
 
 
@@ -641,19 +642,77 @@ async function addWakeDevice() {
   }
 }
 
-async function wakeDevice(device) {
+function actionButton(labelText, className, onClick) {
+  const button = document.createElement('button')
+  button.className = `btn wake-action ${className}`
+
+  const label = document.createElement('span')
+  label.className = 'wake-action-label'
+  label.textContent = labelText
+
+  const spinner = document.createElement('span')
+  spinner.className = 'wake-action-spinner'
+  spinner.setAttribute('aria-hidden', 'true')
+
+  const icon = document.createElement('span')
+  icon.className = 'wake-action-icon'
+  icon.setAttribute('aria-hidden', 'true')
+  icon.innerHTML = ICONS.check
+
+  button.append(label, spinner, icon)
+  button.addEventListener('click', () => onClick(button))
+  return button
+}
+
+function wakeActionButton(device) {
+  return actionButton(T('Aufwecken'), 'primary', button => wakeDevice(device, button))
+}
+
+function shutdownActionButton(device, configured) {
+  const button = actionButton(T('Herunterfahren'), 'danger wake-shutdown', button => shutdownDevice(device, button))
+  button.disabled = !configured
+  button.title = configured
+    ? T('Herunterfahren über SSH')
+    : T('Für dieses Gerät zuerst den SSH-Zugang einrichten.')
+  return button
+}
+
+function playActionWorking(button) {
+  if (!button) return
+  button.classList.remove('is-success', 'is-error')
+  void button.offsetWidth
+  button.classList.add('is-animating', 'is-working')
+  button.setAttribute('aria-busy', 'true')
+}
+
+function playWakeAction(button, outcome) {
+  if (!button) return
+
+  const icon = button.querySelector('.wake-action-icon')
+  if (icon) icon.innerHTML = outcome === 'success' ? ICONS.check : ICONS.cross
+
+  button.classList.remove('is-working')
+  button.classList.add('is-animating', outcome === 'success' ? 'is-success' : 'is-error')
+  button.setAttribute('aria-busy', 'true')
+  const duration = outcome === 'success' ? 1450 : 1000
+  setTimeout(() => {
+    button.classList.remove('is-animating', 'is-working', 'is-success', 'is-error')
+    button.removeAttribute('aria-busy')
+  }, duration)
+}
+
+async function wakeDevice(device, button) {
   try {
     const result = await api.wake.wake(device.id)
     if (result && result.ok) {
-      toast(T('Magic Packet an {name} ({address}) gesendet.', {
-        name: device.name,
-        address: result.address || device.broadcastAddress,
-      }))
+      playWakeAction(button, 'success')
       return
     }
+    playWakeAction(button, 'error')
     toast(wakeErrorMessage(result && result.error))
   } catch (error) {
     console.error('Magic Packet konnte nicht gesendet werden:', error)
+    playWakeAction(button, 'error')
     toast(T('Magic Packet konnte nicht gesendet werden: {error}', { error: String(error?.message || error) }))
   }
 }
@@ -759,15 +818,16 @@ function shutdownErrorMessage(result, error) {
   })
 }
 
-async function shutdownDevice(device) {
+async function shutdownDevice(device, button) {
+  if (shuttingDownId !== null) return
   const question = `${T('{name} jetzt herunterfahren?', { name: device.name })}\n${T('Das Gerät fährt sofort herunter.')}`
   if (!window.confirm(question)) return
   shuttingDownId = device.id
-  renderWake()
+  playActionWorking(button)
   try {
     const result = await api.wake.shutdown(device.id)
     if (result && result.ok) {
-      toast(T('{name} wird heruntergefahren.', { name: device.name }))
+      playWakeAction(button, 'success')
     } else {
       if (result && result.error === 'auth') result.host = device.ssh?.host || ''
       if (result && result.error === 'command') result.host = device.ssh?.host || ''
@@ -775,14 +835,15 @@ async function shutdownDevice(device) {
         result.host = device.ssh?.host || ''
         result.port = device.ssh?.port || ''
       }
+      playWakeAction(button, 'error')
       toast(shutdownErrorMessage(result))
     }
   } catch (error) {
     console.error('Gerät konnte nicht heruntergefahren werden:', error)
+    playWakeAction(button, 'error')
     toast(shutdownErrorMessage(null, error))
   }
   shuttingDownId = null
-  renderWake()
 }
 
 function renderWake() {
@@ -822,20 +883,10 @@ function renderWake() {
 
     copy.append(name, meta)
 
-    const wake = document.createElement('button')
-    wake.className = 'btn primary'
-    wake.textContent = T('Aufwecken')
-    wake.addEventListener('click', () => wakeDevice(device))
+    const wake = wakeActionButton(device)
 
     const configured = Boolean(device.ssh && device.ssh.hasSecret)
-    const shutdown = document.createElement('button')
-    shutdown.className = 'btn danger'
-    shutdown.textContent = shuttingDownId === device.id ? T('Wird heruntergefahren…') : T('Herunterfahren')
-    shutdown.disabled = !configured || shuttingDownId !== null
-    shutdown.title = configured
-      ? T('Herunterfahren über SSH')
-      : T('Für dieses Gerät zuerst den SSH-Zugang einrichten.')
-    shutdown.addEventListener('click', () => shutdownDevice(device))
+    const shutdown = shutdownActionButton(device, configured)
 
     const ssh = document.createElement('button')
     ssh.className = 'saved-delete wake-ssh-button'

@@ -15,7 +15,7 @@ struct MacWakeOnLANPage: View {
     @State private var feedbackIsError = false
     @State private var editingDevice: WakeDevice?
     @State private var pendingShutdown: WakeDevice?
-    @State private var shuttingDownID: UUID?
+    @State private var shutdownRequests: Set<UUID> = []
 
     var body: some View {
         MacPage(title: "Wake-on-LAN",
@@ -96,7 +96,7 @@ struct MacWakeOnLANPage: View {
             Button("Cancel", role: .cancel) { pendingShutdown = nil }
             Button("Shut down", role: .destructive) {
                 pendingShutdown = nil
-                performShutdown(device)
+                shutdownRequests.insert(device.id)
             }
         } message: { device in
             Text(String(format: String(localized: "%@ will shut down now."), device.name))
@@ -119,28 +119,43 @@ struct MacWakeOnLANPage: View {
 
             Spacer(minLength: 6)
 
-            Button {
-                wake(device)
-            } label: {
-                Label("Wake", systemImage: "power")
-                    .font(.system(size: 11.5, weight: .semibold))
-            }
-            .buttonStyle(.glassProminent)
-            .tint(MacTheme.mint)
-
-            Button {
-                pendingShutdown = device
-            } label: {
-                if shuttingDownID == device.id {
-                    ProgressView()
-                        .controlSize(.small)
-                } else {
-                    Label("Shut down", systemImage: "poweroff")
-                        .font(.system(size: 11.5, weight: .semibold))
+            ActionFeedbackButton(
+                title: "Wake",
+                systemImage: "power",
+                prominent: true,
+                tint: MacTheme.mint,
+                action: { try wake(device) },
+                onStart: {
+                    feedback = nil
+                    feedbackIsError = false
+                },
+                onError: {
+                    feedbackIsError = true
+                    feedback = $0
                 }
-            }
-            .buttonStyle(.glass)
-            .disabled(!device.canShutDown || shuttingDownID != nil)
+            )
+
+            ActionFeedbackButton(
+                title: "Shut down",
+                systemImage: "poweroff",
+                prominent: false,
+                showsProgressWhileRunning: true,
+                isEnabled: device.canShutDown,
+                onTap: { pendingShutdown = device },
+                externalTrigger: Binding(
+                    get: { shutdownRequests.contains(device.id) },
+                    set: { if !$0 { shutdownRequests.remove(device.id) } }
+                ),
+                action: { try await performShutdown(device) },
+                onStart: {
+                    feedback = nil
+                    feedbackIsError = false
+                },
+                onError: {
+                    feedbackIsError = true
+                    feedback = $0
+                }
+            )
             .help(device.canShutDown
                   ? "Shuts the device down over SSH."
                   : "Set up SSH access for this device first.")
@@ -231,31 +246,12 @@ struct MacWakeOnLANPage: View {
         }
     }
 
-    private func wake(_ device: WakeDevice) {
-        let address = device.effectiveBroadcast
-        do {
-            try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: address)
-            feedbackIsError = false
-            feedback = String(localized: "Magic packet sent to \(device.name) (\(address)).")
-        } catch {
-            feedbackIsError = true
-            feedback = error.localizedDescription
-        }
+    private func wake(_ device: WakeDevice) throws {
+        try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
     }
 
-    private func performShutdown(_ device: WakeDevice) {
-        shuttingDownID = device.id
-        Task { @MainActor in
-            do {
-                try await SSHShutdownService.shutdown(device)
-                feedbackIsError = false
-                feedback = String(format: String(localized: "%@ is shutting down."), device.name)
-            } catch {
-                feedbackIsError = true
-                feedback = error.localizedDescription
-            }
-            shuttingDownID = nil
-        }
+    private func performShutdown(_ device: WakeDevice) async throws {
+        try await SSHShutdownService.shutdown(device)
     }
 }
 #endif

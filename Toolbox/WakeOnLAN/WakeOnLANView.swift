@@ -14,7 +14,7 @@ struct WakeOnLANView: View {
     @State private var feedback: String?
     @State private var editingDevice: WakeDevice?
     @State private var pendingShutdown: WakeDevice?
-    @State private var shuttingDownID: UUID?
+    @State private var shutdownRequests: Set<UUID> = []
     @FocusState private var isInputFocused: Bool
 
     var body: some View {
@@ -34,6 +34,13 @@ struct WakeOnLANView: View {
                         ForEach(store.devices) { device in
                             deviceRow(device)
                         }
+                    }
+
+                    if let feedback {
+                        Text(feedback)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
@@ -77,11 +84,6 @@ struct WakeOnLANView: View {
                 }
             }
             .macSettingsToolbar()
-            .alert("Wake-on-LAN", isPresented: feedbackBinding) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(feedback ?? "")
-            }
             .confirmationDialog(
                 pendingShutdown.map { String(format: String(localized: "Shut down %@?"), $0.name) } ?? "",
                 isPresented: Binding(
@@ -93,7 +95,7 @@ struct WakeOnLANView: View {
             ) { device in
                 Button("Shut down", role: .destructive) {
                     pendingShutdown = nil
-                    performShutdown(device)
+                    shutdownRequests.insert(device.id)
                 }
                 Button("Cancel", role: .cancel) {
                     pendingShutdown = nil
@@ -123,13 +125,6 @@ struct WakeOnLANView: View {
         #endif
     }
 
-    private var feedbackBinding: Binding<Bool> {
-        Binding(
-            get: { feedback != nil },
-            set: { if !$0 { feedback = nil } }
-        )
-    }
-
     private func deviceRow(_ device: WakeDevice) -> some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
@@ -147,25 +142,32 @@ struct WakeOnLANView: View {
 
             Spacer(minLength: 8)
 
-            Button("Wake") {
-                wake(device)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.small)
+            ActionFeedbackButton(
+                title: "Wake",
+                prominent: true,
+                compact: true,
+                labelFont: .system(size: 13, weight: .semibold),
+                action: { try wake(device) },
+                onStart: { feedback = nil },
+                onError: { feedback = $0 }
+            )
 
-            Button {
-                pendingShutdown = device
-            } label: {
-                if shuttingDownID == device.id {
-                    ProgressView()
-                        .controlSize(.small)
-                } else {
-                    Text("Shut down")
-                }
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
-            .disabled(!device.canShutDown || shuttingDownID != nil)
+            ActionFeedbackButton(
+                title: "Shut down",
+                prominent: false,
+                compact: true,
+                labelFont: .system(size: 13, weight: .semibold),
+                showsProgressWhileRunning: true,
+                isEnabled: device.canShutDown,
+                onTap: { pendingShutdown = device },
+                externalTrigger: Binding(
+                    get: { shutdownRequests.contains(device.id) },
+                    set: { if !$0 { shutdownRequests.remove(device.id) } }
+                ),
+                action: { try await performShutdown(device) },
+                onStart: { feedback = nil },
+                onError: { feedback = $0 }
+            )
             .accessibilityHint(device.canShutDown
                 ? Text("Shuts the device down over SSH.")
                 : Text("Set up SSH access for this device first."))
@@ -211,26 +213,11 @@ struct WakeOnLANView: View {
         }
     }
 
-    private func wake(_ device: WakeDevice) {
-        let address = device.effectiveBroadcast
-        do {
-            try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: address)
-            feedback = String(localized: "Magic packet sent to \(device.name) (\(address)).")
-        } catch {
-            feedback = error.localizedDescription
-        }
+    private func wake(_ device: WakeDevice) throws {
+        try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
     }
 
-    private func performShutdown(_ device: WakeDevice) {
-        shuttingDownID = device.id
-        Task { @MainActor in
-            do {
-                try await SSHShutdownService.shutdown(device)
-                feedback = String(format: String(localized: "%@ is shutting down."), device.name)
-            } catch {
-                feedback = error.localizedDescription
-            }
-            shuttingDownID = nil
-        }
+    private func performShutdown(_ device: WakeDevice) async throws {
+        try await SSHShutdownService.shutdown(device)
     }
 }
