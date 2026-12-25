@@ -11,6 +11,21 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.6
+
+- **Add device buttons aligned on iPhone and iPad:** in the Wake-on-LAN “Add
+  device” sheet, “Cancel” on the left and “Add” on the right now sit at the same
+  height as the navigation title and back button at the top of the screen. The
+  title stays centered, and the buttons stay on one line at all text sizes.
+- **MAC address help in the add form:** the “Add device” form now shows where to
+  find the MAC address on a Mac and on Windows, including the menu path and the
+  terminal command. This hint is translated into German, English, Spanish and
+  French.
+- **Clearer setup hints:** the add form and the SSH settings now mark the SSH
+  steps as “Only needed for shutdown” and say that Wake-on-LAN needs no SSH
+  setup. The connection error help lists quick checks, the exact OpenSSH Server
+  commands for Windows and Remote Login for Mac.
+
 ### New in 3.9.5
 
 - **Two-tap shutdown instead of a confirmation dialog:** tapping “Shut down”

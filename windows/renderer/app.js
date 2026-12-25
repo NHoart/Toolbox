@@ -622,7 +622,7 @@ function showWakeError(message) {
 const WAKE_HELP = {
   connection: {
     title: 'Verbindung fehlgeschlagen',
-    body: 'Toolbox konnte das Gerät nicht erreichen. Prüfe, ob Hostname bzw. IP-Adresse stimmen, das Gerät eingeschaltet und im selben Netzwerk ist und der SSH-Server auf dem richtigen Port läuft (meist Port 22). Auf Windows muss der OpenSSH-Server eingeschaltet sein, auf einem Mac „Remote Login“.',
+    body: 'Toolbox konnte das Gerät nicht erreichen.\n\nKurzchecks: Das Gerät ist an und nicht im Stand-by, es ist im selben Netzwerk, prüfe die IP mit ipconfig (Windows) oder ipconfig getifaddr en0 (Mac), und schalte ein VPN aus. Der SSH-Server muss auf dem richtigen Port laufen (meist Port 22).\n\nAuf Windows muss der OpenSSH-Server installiert und gestartet sein – der OpenSSH Authentication Agent oder Client reicht nicht. In PowerShell als Administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nPrüfe danach in den Diensten, dass „OpenSSH SSH Server“ läuft, und erlaube Port 22 in der Firewall.\n\nAuf einem Mac „Remote Login“ in den Systemeinstellungen einschalten.',
   },
   refused: {
     title: 'Verbindung abgelehnt',

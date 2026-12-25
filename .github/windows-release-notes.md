@@ -6,6 +6,19 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.6
+
+- **MAC address help in the add dialog:** the “Add device” dialog now shows
+  where to find the MAC address on a Mac and on Windows, including the menu path
+  and the terminal command. This hint is translated into German, English,
+  Spanish and French.
+- **Clearer setup hints:** the add dialog and the SSH dialog now mark the SSH
+  steps as “Only needed for shutdown” and say that Wake-on-LAN needs no SSH
+  setup. The connection error help lists quick checks, the exact OpenSSH Server
+  commands for Windows and Remote Login for Mac.
+- **iPhone and iPad layout fix:** the “Add device” sheet in the iPhone and iPad
+  app now places “Cancel” and “Add” at the same height as the navigation title.
+
 ### New in 3.9.5
 
 - **Two-tap shutdown instead of a confirmation dialog:** tapping “Shut down”

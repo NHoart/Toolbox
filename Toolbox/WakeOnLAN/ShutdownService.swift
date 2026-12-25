@@ -90,7 +90,7 @@ struct WakeErrorHelp: Identifiable {
     var message: String {
         switch topic {
         case .connection:
-            String(localized: "Toolbox could not reach the device. Check that the host name or IP address is correct, the device is on and in the same network, and that the SSH server is running on the right port (usually 22). On Windows, turn on OpenSSH Server. On a Mac, turn on Remote Login.")
+            String(localized: "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings.")
         case .connectionRefused:
             String(localized: "The device answered, but rejected the SSH connection on this port. Check the port (usually 22) and that the SSH server is running. On Windows, start the OpenSSH Server service. On a Mac, turn on Remote Login in Sharing settings.")
         case .authentication:

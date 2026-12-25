@@ -1616,6 +1616,23 @@ body[data-platform="darwin"] .titlebar {
   gap: 4px;
 }
 
+.wake-setup-hints .wake-setup-subhead {
+  margin-top: 9px;
+}
+
+.wake-setup-hints .wake-setup-note {
+  margin: 0 0 5px;
+}
+
+.wake-mac-hint {
+  margin: 0;
+}
+
+.wake-shutdown-only {
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
 .wake-help-modal {
   width: 440px;
 }

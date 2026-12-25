@@ -226,13 +226,20 @@ struct WakeOnLANView: View {
 
 /// Setup instructions shared by the add-device form and the SSH settings.
 enum WakeSetupHints {
-    static var addDevice: [String] {
+    static var wake: String {
+        String(localized: "To wake: the device must be in the same network and wake-on-LAN must be on. On a Mac, turn on “Wake for network access” in Energy settings.")
+    }
+
+    static var shutdown: [String] {
         [
-            String(localized: "To wake: the device must be in the same network and wake-on-LAN must be on. On a Mac, turn on “Wake for network access” in Energy settings."),
             String(localized: "Windows: Settings → System → Optional features → Add an optional feature → OpenSSH Server. Start the service in PowerShell (admin): Start-Service sshd"),
             String(localized: "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended."),
             String(localized: "Host/IP and port must be correct. Enter the user name and a password or an SSH key in the gear settings.")
         ]
+    }
+
+    static var macLookup: String {
+        String(localized: "Where to find the MAC address: Mac: System Settings → Network → Wi-Fi/Ethernet → Details → Hardware address, or in Terminal: ifconfig en0 | grep ether. Windows: Settings → Network & Internet → Properties of the connection → “Physical address”, or in Command Prompt: ipconfig /all.")
     }
 }
 
@@ -255,9 +262,43 @@ struct WakeSetupHintList: View {
     }
 }
 
+/// Wake hint first, then the SSH hints marked as only needed for shutdown.
+struct WakeSetupHintsView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            WakeSetupHintList(hints: [WakeSetupHints.wake])
+            Text("Only needed for shutdown")
+                .font(.footnote.weight(.semibold))
+                .padding(.top, 4)
+                .accessibilityAddTraits(.isHeader)
+            Text("Waking with Wake-on-LAN needs no SSH setup.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            WakeSetupHintList(hints: WakeSetupHints.shutdown)
+        }
+    }
+}
+
+/// Small info element next to the MAC address field.
+struct WakeMACAddressHint: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 6) {
+            Image(systemName: "info.circle")
+                .accessibilityHidden(true)
+            Text(verbatim: WakeSetupHints.macLookup)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+    }
+}
+
 /// Sheet that adds a Wake-on-LAN device. Opens from the plus button.
 private struct AddWakeDeviceSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ObservedObject var store: WakeDeviceStore
 
     @State private var name = ""
@@ -274,6 +315,7 @@ private struct AddWakeDeviceSheet: View {
                         .focused($isInputFocused)
 
                     macAddressField
+                    WakeMACAddressHint()
 
                     TextField("Broadcast address (optional)", text: $broadcastAddress)
                         .focused($isInputFocused)
@@ -290,21 +332,41 @@ private struct AddWakeDeviceSheet: View {
                 }
 
                 Section("Setup for shutdown and wake") {
-                    WakeSetupHintList(hints: WakeSetupHints.addDevice)
+                    WakeSetupHintsView()
                 }
             }
-            .navigationTitle(Text("Add device"))
+            // The sheet's native navigation bar sits lower than the bar of the
+            // view behind it. This header keeps Cancel and Add at the same
+            // height as the back button and title of the main navigation bar.
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HStack(spacing: 8) {
                     Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
+                        .buttonStyle(.glass)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 4)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Text("Add device")
+                            .font(.headline)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                    }
+                    Spacer(minLength: 4)
                     Button("Add") { addDevice() }
+                        .buttonStyle(.glass)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                 }
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
+                .background(.bar)
             }
+            .ignoresSafeArea(.container, edges: .top)
         }
     }
 

@@ -49,6 +49,13 @@ struct ShutdownSettingsSheet: View {
                 }
 
                 Section("Shutdown (SSH)") {
+                    Text("Only needed for shutdown")
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Waking with Wake-on-LAN needs no SSH setup.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("Toolbox logs in to the device over SSH and runs one shutdown command. The password or key is stored in the Keychain.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -114,6 +121,13 @@ struct ShutdownSettingsSheet: View {
                     Text(String(format: String(localized: "Command: %@"), system.shutdownCommand))
                         .font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled)
+                    Text("Only needed for shutdown")
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Waking with Wake-on-LAN needs no SSH setup.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(system.setupHint)
                         .font(.footnote)
                         .foregroundStyle(.secondary)

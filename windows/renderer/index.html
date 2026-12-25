@@ -701,6 +701,7 @@
           <div class="input-wrap">
             <input id="wakeMac" type="text" placeholder="AA-BB-CC-DD-EE-FF" autocomplete="off" spellcheck="false">
           </div>
+          <p class="hint wake-mac-hint">Wo du die MAC-Adresse findest: Mac: Systemeinstellungen → Netzwerk → WLAN/Ethernet → Details → Hardware-Adresse, oder im Terminal: ifconfig en0 | grep ether. Windows: Einstellungen → Netzwerk und Internet → Eigenschaften der Verbindung → „Physische Adresse“, oder in der Eingabeaufforderung: ipconfig /all.</p>
         </label>
 
         <label class="field">
@@ -716,6 +717,10 @@
           <strong>Einrichtung für Herunterfahren und Aufwecken</strong>
           <ul>
             <li>Zum Aufwecken: Das Gerät muss im selben Netzwerk sein und Wake-on-LAN muss eingeschaltet sein. Auf einem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ einschalten.</li>
+          </ul>
+          <strong class="wake-setup-subhead">Nur fürs Herunterfahren nötig</strong>
+          <p class="wake-setup-note">Zum Aufwecken per Wake-on-LAN ist keine SSH-Einrichtung nötig.</p>
+          <ul>
             <li>Windows: Einstellungen → System → Optionale Features → Optionales Feature hinzufügen → OpenSSH-Server. Danach den Dienst in PowerShell (als Administrator) starten: Start-Service sshd</li>
             <li>Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft.</li>
             <li>Host/IP und Port müssen stimmen. Trage in den Zahnrad-Einstellungen den Benutzernamen und ein Passwort oder einen SSH-Schlüssel ein.</li>
@@ -747,6 +752,8 @@
       </div>
 
       <div class="modal-body">
+        <p class="hint wake-shutdown-only"><strong>Nur fürs Herunterfahren nötig</strong></p>
+        <p class="hint">Zum Aufwecken per Wake-on-LAN ist keine SSH-Einrichtung nötig.</p>
         <p class="hint">Toolbox meldet sich per SSH am Gerät an und führt einen Befehl zum Herunterfahren aus. Passwort oder Schlüssel werden verschlüsselt gespeichert.</p>
 
         <label class="field">
@@ -813,6 +820,7 @@
         </label>
 
         <p class="hint" id="wakeSshSecretHint" hidden></p>
+        <p class="hint wake-shutdown-only"><strong>Nur fürs Herunterfahren nötig</strong></p>
         <p class="hint" id="wakeSshCommand"></p>
         <p class="hint" id="wakeSshSystemHint"></p>
         <p class="hint">Host/IP und Port müssen stimmen. Trage in den Zahnrad-Einstellungen den Benutzernamen und ein Passwort oder einen SSH-Schlüssel ein.</p>

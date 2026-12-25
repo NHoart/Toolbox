@@ -256,6 +256,8 @@ private struct MacAddWakeDeviceSheet: View {
                      placeholder: "AA-BB-CC-DD-EE-FF",
                      formatsAsMACAddress: true,
                      text: $macAddress)
+            WakeMACAddressHint()
+                .padding(.top, -8)
 
             MacField(title: "Broadcast address (optional)",
                      placeholder: "255.255.255.255",
@@ -271,7 +273,7 @@ private struct MacAddWakeDeviceSheet: View {
             Text("Setup for shutdown and wake")
                 .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(.secondary)
-            WakeSetupHintList(hints: WakeSetupHints.addDevice)
+            WakeSetupHintsView()
 
             HStack {
                 Button("Cancel") { dismiss() }

@@ -3833,6 +3833,28 @@
         }
       }
     },
+    "Only needed for shutdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur fürs Herunterfahren nötig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo necesario para apagar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire uniquement pour l’arrêt"
+          }
+        }
+      }
+    },
     "Open System Settings" : {
       "localizations" : {
         "de" : {
@@ -6100,24 +6122,24 @@
         }
       }
     },
-    "Toolbox could not reach the device. Check that the host name or IP address is correct, the device is on and in the same network, and that the SSH server is running on the right port (usually 22). On Windows, turn on OpenSSH Server. On a Mac, turn on Remote Login." : {
+        "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox konnte das Gerät nicht erreichen. Prüfe, ob Hostname bzw. IP-Adresse stimmen, das Gerät eingeschaltet und im selben Netzwerk ist und der SSH-Server auf dem richtigen Port läuft (meist Port 22). Auf Windows muss der OpenSSH-Server eingeschaltet sein, auf einem Mac „Remote Login“."
+            "value" : "Toolbox konnte das Gerät nicht erreichen.\n\nKurzchecks: Das Gerät ist an und nicht im Stand-by, es ist im selben Netzwerk, prüfe die IP mit ipconfig (Windows) oder ipconfig getifaddr en0 (Mac), und schalte ein VPN aus. Der SSH-Server muss auf dem richtigen Port laufen (meist Port 22).\n\nAuf Windows muss der OpenSSH-Server installiert und gestartet sein – der OpenSSH Authentication Agent oder Client reicht nicht. In PowerShell als Administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nPrüfe danach in den Diensten, dass „OpenSSH SSH Server“ läuft, und erlaube Port 22 in der Firewall.\n\nAuf einem Mac „Remote Login“ in den Systemeinstellungen einschalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox no pudo llegar al dispositivo. Comprueba que el nombre de host o la dirección IP sean correctos, que el dispositivo esté encendido y en la misma red y que el servidor SSH funcione en el puerto correcto (normalmente el 22). En Windows, activa el servidor OpenSSH. En un Mac, activa «Inicio de sesión remoto»."
+            "value" : "Toolbox no pudo llegar al dispositivo.\n\nComprobaciones rápidas: el dispositivo está encendido y no en reposo, está en la misma red, comprueba la IP con ipconfig (Windows) o ipconfig getifaddr en0 (Mac) y desactiva cualquier VPN. El servidor SSH debe funcionar en el puerto correcto (normalmente el 22).\n\nEn Windows, el servidor OpenSSH debe estar instalado e iniciado: el Agente de autenticación o el Cliente OpenSSH no bastan. En PowerShell como administrador:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nDespués comprueba en Servicios que «OpenSSH SSH Server» esté en marcha y permite el puerto 22 en el firewall.\n\nEn un Mac, activa «Inicio de sesión remoto» en Ajustes del Sistema."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox n’a pas pu joindre l’appareil. Vérifiez que le nom d’hôte ou l’adresse IP sont corrects, que l’appareil est allumé et sur le même réseau, et que le serveur SSH fonctionne sur le bon port (généralement 22). Sous Windows, activez le serveur OpenSSH. Sur un Mac, activez « Connexion à distance »."
+            "value" : "Toolbox n’a pas pu joindre l’appareil.\n\nVérifications rapides : l’appareil est allumé et pas en veille, il est sur le même réseau, vérifiez l’IP avec ipconfig (Windows) ou ipconfig getifaddr en0 (Mac), et désactivez tout VPN. Le serveur SSH doit fonctionner sur le bon port (généralement 22).\n\nSous Windows, le serveur OpenSSH doit être installé et démarré – l’agent d’authentification ou le client OpenSSH ne suffit pas. Dans PowerShell en administrateur :\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nVérifiez ensuite dans Services que « OpenSSH SSH Server » est en cours d’exécution et autorisez le port 22 dans le pare-feu.\n\nSur un Mac, activez « Connexion à distance » dans Réglages Système."
           }
         }
       }
@@ -6694,6 +6716,28 @@
         }
       }
     },
+    "Waking with Wake-on-LAN needs no SSH setup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Aufwecken per Wake-on-LAN ist keine SSH-Einrichtung nötig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para despertar con Wake-on-LAN no hace falta configurar SSH."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le réveil avec Wake-on-LAN ne nécessite aucune configuration SSH."
+          }
+        }
+      }
+    },
     "Water tracker" : {
       "localizations" : {
         "de" : {
@@ -6800,6 +6844,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lorsque l'option est activée, le Mac ne se met pas en veille capot fermé. La désactiver rétablit le comportement normal de veille."
+          }
+        }
+      }
+    },
+    "Where to find the MAC address: Mac: System Settings → Network → Wi-Fi/Ethernet → Details → Hardware address, or in Terminal: ifconfig en0 | grep ether. Windows: Settings → Network & Internet → Properties of the connection → “Physical address”, or in Command Prompt: ipconfig /all." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo du die MAC-Adresse findest: Mac: Systemeinstellungen → Netzwerk → WLAN/Ethernet → Details → Hardware-Adresse, oder im Terminal: ifconfig en0 | grep ether. Windows: Einstellungen → Netzwerk und Internet → Eigenschaften der Verbindung → „Physische Adresse“, oder in der Eingabeaufforderung: ipconfig /all."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dónde encontrar la dirección MAC: Mac: Ajustes del Sistema → Red → Wi-Fi/Ethernet → Detalles → Dirección de hardware, o en Terminal: ifconfig en0 | grep ether. Windows: Configuración → Red e Internet → Propiedades de la conexión → «Dirección física», o en el Símbolo del sistema: ipconfig /all."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où trouver l’adresse MAC : Mac : Réglages Système → Réseau → Wi-Fi/Ethernet → Détails → Adresse matérielle, ou dans le Terminal : ifconfig en0 | grep ether. Windows : Paramètres → Réseau et Internet → Propriétés de la connexion → « Adresse physique », ou dans l’Invite de commandes : ipconfig /all."
           }
         }
       }
