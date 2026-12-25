@@ -7,15 +7,11 @@ import UIKit
 struct WakeOnLANView: View {
     @StateObject private var store = WakeDeviceStore()
 
-    @State private var name = ""
-    @State private var macAddress = ""
-    @State private var broadcastAddress = ""
-    @State private var formError: String?
+    @State private var isAddingDevice = false
     @State private var feedback: String?
     @State private var editingDevice: WakeDevice?
     @State private var pendingShutdown: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
-    @FocusState private var isInputFocused: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -52,36 +48,19 @@ struct WakeOnLANView: View {
                     Text("To shut down a device, set up SSH access for it with the gear button.")
                 }
 
-                Section("Add device") {
-                    TextField("Name", text: $name)
-                        .focused($isInputFocused)
-
-                    macAddressField
-
-                    TextField("Broadcast address (optional)", text: $broadcastAddress)
-                        .focused($isInputFocused)
-                        #if os(iOS)
-                        .keyboardType(.numbersAndPunctuation)
-                        .autocorrectionDisabled()
-                        #endif
-
-                    if let formError {
-                        Text(formError)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                    }
-
-                    Button("Add") {
-                        addDevice()
-                    }
-                }
             }
             .navigationTitle("Wake-on-LAN")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItemGroup(placement: .primaryAction) {
                     Button("Cancel") {
                         dismissKeyboard()
                     }
+                    Button {
+                        isAddingDevice = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel(Text("Add device"))
                 }
             }
             .macSettingsToolbar()
@@ -107,23 +86,10 @@ struct WakeOnLANView: View {
             .sheet(item: $editingDevice) { device in
                 ShutdownSettingsSheet(store: store, device: device)
             }
-        }
-    }
-
-    @ViewBuilder
-    private var macAddressField: some View {
-        #if os(iOS)
-        MACAddressField(text: $macAddress)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(Text("MAC address"))
-        #else
-        TextField("MAC address", text: $macAddress)
-            .focused($isInputFocused)
-            .onChange(of: macAddress) { _, newValue in
-                let formatted = MACAddress.formatInput(newValue)
-                if formatted != newValue { macAddress = formatted }
+            .sheet(isPresented: $isAddingDevice) {
+                AddWakeDeviceSheet(store: store)
             }
-        #endif
+        }
     }
 
     private func deviceRow(_ device: WakeDevice) -> some View {
@@ -228,7 +194,6 @@ struct WakeOnLANView: View {
     }
 
     private func dismissKeyboard() {
-        isInputFocused = false
         #if os(iOS)
         UIApplication.shared.sendAction(
             #selector(UIResponder.resignFirstResponder),
@@ -239,24 +204,95 @@ struct WakeOnLANView: View {
         #endif
     }
 
-    private func addDevice() {
-        dismissKeyboard()
-        do {
-            try store.add(name: name, macAddress: macAddress, broadcastAddress: broadcastAddress)
-            name = ""
-            macAddress = ""
-            broadcastAddress = ""
-            formError = nil
-        } catch {
-            formError = error.localizedDescription
-        }
-    }
-
     private func wake(_ device: WakeDevice) throws {
         try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
     }
 
     private func performShutdown(_ device: WakeDevice) async throws {
         try await SSHShutdownService.shutdown(device)
+    }
+}
+
+/// Sheet that adds a Wake-on-LAN device. Opens from the plus button.
+private struct AddWakeDeviceSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var store: WakeDeviceStore
+
+    @State private var name = ""
+    @State private var macAddress = ""
+    @State private var broadcastAddress = ""
+    @State private var formError: String?
+    @FocusState private var isInputFocused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Add device") {
+                    TextField("Name", text: $name)
+                        .focused($isInputFocused)
+
+                    macAddressField
+
+                    TextField("Broadcast address (optional)", text: $broadcastAddress)
+                        .focused($isInputFocused)
+                        #if os(iOS)
+                        .keyboardType(.numbersAndPunctuation)
+                        .autocorrectionDisabled()
+                        #endif
+
+                    if let formError {
+                        Text(formError)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                    }
+                }
+            }
+            .navigationTitle(Text("Add device"))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") { addDevice() }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var macAddressField: some View {
+        #if os(iOS)
+        MACAddressField(text: $macAddress)
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel(Text("MAC address"))
+        #else
+        TextField("MAC address", text: $macAddress)
+            .focused($isInputFocused)
+            .onChange(of: macAddress) { _, newValue in
+                let formatted = MACAddress.formatInput(newValue)
+                if formatted != newValue { macAddress = formatted }
+            }
+        #endif
+    }
+
+    private func addDevice() {
+        isInputFocused = false
+        #if os(iOS)
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil,
+            from: nil,
+            for: nil
+        )
+        #endif
+        do {
+            try store.add(name: name, macAddress: macAddress, broadcastAddress: broadcastAddress)
+            dismiss()
+        } catch {
+            formError = error.localizedDescription
+        }
     }
 }

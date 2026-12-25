@@ -573,6 +573,7 @@ function isValidIpv4Input(text) {
 }
 
 function bindWake() {
+  $('openWakeAdd').addEventListener('click', openWakeAddModal)
   $('wakeAdd').addEventListener('click', addWakeDevice)
   $('wakeName').addEventListener('keydown', event => {
     if (event.key === 'Enter') addWakeDevice()
@@ -596,6 +597,15 @@ function bindWake() {
   $('wakeSshSave').addEventListener('click', saveWakeSsh)
   $('wakeSshAuth').addEventListener('change', updateWakeSshFields)
   $('wakeSshSystem').addEventListener('change', updateWakeSshCommand)
+}
+
+function openWakeAddModal() {
+  $('wakeName').value = ''
+  $('wakeMac').value = ''
+  lastWakeMacValue = ''
+  $('wakeBroadcast').value = ''
+  showWakeError(null)
+  openModal('wakeAddModal', $('openWakeAdd'))
 }
 
 function showWakeError(message) {
@@ -635,6 +645,7 @@ async function addWakeDevice() {
     lastWakeMacValue = ''
     $('wakeBroadcast').value = ''
     showWakeError(null)
+    closeModal('wakeAddModal')
     if (result.state) applyState(result.state)
   } catch (error) {
     console.error('Gerät konnte nicht gespeichert werden:', error)
@@ -1289,13 +1300,20 @@ function closeModal(id) {
     amountValue = null
   }
   if (id === 'saveModal') $('saveNameInput').value = ''
+  if (id === 'wakeAddModal') {
+    $('wakeName').value = ''
+    $('wakeMac').value = ''
+    lastWakeMacValue = ''
+    $('wakeBroadcast').value = ''
+    showWakeError(null)
+  }
 
   const opener = overlay.dataset.opener ? $(overlay.dataset.opener) : null
   if (opener) opener.focus()
 }
 
 function closeTopModal() {
-  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal', 'wakeSshModal']
+  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal', 'wakeAddModal', 'wakeSshModal']
   for (const id of [...ids].reverse()) {
     if (!$(id).hidden) {
       closeModal(id)

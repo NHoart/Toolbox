@@ -424,44 +424,16 @@
 
         <!-- Wake-on-LAN -->
         <section class="page" data-page="wake" hidden>
-          <div class="split">
-            <div class="card wake-form-card">
-              <div class="card-head"><span class="eyebrow mint">GERÄT HINZUFÜGEN</span></div>
-
-              <label class="field">
-                <span>Name</span>
-                <div class="input-wrap">
-                  <input id="wakeName" type="text" maxlength="100" placeholder="z. B. Wohnzimmer-PC" autocomplete="off" spellcheck="false">
-                </div>
-              </label>
-
-              <label class="field">
-                <span>MAC-Adresse</span>
-                <div class="input-wrap">
-                  <input id="wakeMac" type="text" placeholder="AA-BB-CC-DD-EE-FF" autocomplete="off" spellcheck="false">
-                </div>
-              </label>
-
-              <label class="field">
-                <span>Broadcast-Adresse (optional)</span>
-                <div class="input-wrap">
-                  <input id="wakeBroadcast" type="text" maxlength="15" placeholder="255.255.255.255" autocomplete="off" spellcheck="false">
-                </div>
-              </label>
-
-              <p class="field-error" id="wakeError" hidden></p>
-
-              <div class="action-row end">
-                <button class="btn primary" id="wakeAdd">Hinzufügen</button>
-              </div>
+          <div class="card saved-card wake-list-card">
+            <div class="card-head">
+              <span class="eyebrow cyan">GERÄTE</span>
+              <button class="ghost-icon small" id="openWakeAdd" title="Gerät hinzufügen" aria-label="Gerät hinzufügen">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
             </div>
-
-            <div class="card saved-card wake-list-card">
-              <div class="card-head"><span class="eyebrow cyan">GERÄTE</span></div>
-              <div class="saved-list" id="wakeList"></div>
-              <p class="wake-hint">Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.</p>
-              <p class="wake-hint">Um ein Gerät herunterzufahren, richte über die Schaltfläche mit dem Zahnrad den SSH-Zugang ein.</p>
-            </div>
+            <div class="saved-list" id="wakeList"></div>
+            <p class="wake-hint">Damit Wake-on-LAN einen Mac wecken kann, muss auf diesem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ eingeschaltet sein. Bei Apple-silicon-Macs läuft das über WLAN.</p>
+            <p class="wake-hint">Um ein Gerät herunterzufahren, richte über die Schaltfläche mit dem Zahnrad den SSH-Zugang ein.</p>
           </div>
         </section>
       </div>
@@ -699,6 +671,53 @@
         <div class="foot-actions">
           <button class="btn" id="updateLater">Später</button>
           <button class="btn primary" id="updateInstall">Installieren und neu starten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gerät hinzufügen -->
+  <div class="overlay" id="wakeAddModal" hidden>
+    <div class="modal wake-add-modal" role="dialog" aria-modal="true" aria-labelledby="wakeAddTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="wakeAddTitle">GERÄT HINZUFÜGEN</h2>
+        </div>
+        <button class="ghost-icon small" data-close="wakeAddModal" aria-label="Schließen">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Name</span>
+          <div class="input-wrap">
+            <input id="wakeName" type="text" maxlength="100" placeholder="z. B. Wohnzimmer-PC" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>MAC-Adresse</span>
+          <div class="input-wrap">
+            <input id="wakeMac" type="text" placeholder="AA-BB-CC-DD-EE-FF" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Broadcast-Adresse (optional)</span>
+          <div class="input-wrap">
+            <input id="wakeBroadcast" type="text" maxlength="15" placeholder="255.255.255.255" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
+
+        <p class="field-error" id="wakeError" hidden></p>
+      </div>
+
+      <div class="modal-foot">
+        <span></span>
+        <div class="foot-actions">
+          <button class="btn" data-close="wakeAddModal">Abbrechen</button>
+          <button class="btn primary" id="wakeAdd">Hinzufügen</button>
         </div>
       </div>
     </div>

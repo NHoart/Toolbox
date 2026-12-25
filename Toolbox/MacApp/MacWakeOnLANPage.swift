@@ -1,16 +1,14 @@
 #if os(macOS)
 import SwiftUI
 
-/// Mac page for Wake-on-LAN: saved devices on the left, add form on the right.
+/// Mac page for Wake-on-LAN: saved devices with a plus button in the header
+/// that opens the add form as a sheet.
 struct MacWakeOnLANPage: View {
     @Binding var showSettings: Bool
 
     @StateObject private var store = WakeDeviceStore()
 
-    @State private var name = ""
-    @State private var macAddress = ""
-    @State private var broadcastAddress = ""
-    @State private var formError: String?
+    @State private var isAddingDevice = false
     @State private var feedback: String?
     @State private var feedbackIsError = false
     @State private var editingDevice: WakeDevice?
@@ -20,16 +18,16 @@ struct MacWakeOnLANPage: View {
     var body: some View {
         MacPage(title: "Wake-on-LAN",
                 subtitle: "Wake devices in the local network",
-                showSettings: $showSettings) {
-            HStack(alignment: .top, spacing: 18) {
-                devicesCard
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .macGlassCard(tint: MacTheme.mint.opacity(0.10))
-
-                addCard
-                    .frame(width: 300, alignment: .leading)
-                    .macGlassCard(tint: MacTheme.cyan.opacity(0.10))
-            }
+                showSettings: $showSettings,
+                actionSystemImage: "plus",
+                actionLabel: "Add device",
+                action: { isAddingDevice = true }) {
+            devicesCard
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .macGlassCard(tint: MacTheme.mint.opacity(0.10))
+        }
+        .sheet(isPresented: $isAddingDevice) {
+            MacAddWakeDeviceSheet(store: store)
         }
     }
 
@@ -212,9 +210,28 @@ struct MacWakeOnLANPage: View {
         .padding(.vertical, 8)
     }
 
-    // MARK: Add form
+    // MARK: Actions
 
-    private var addCard: some View {
+    private func wake(_ device: WakeDevice) throws {
+        try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
+    }
+
+    private func performShutdown(_ device: WakeDevice) async throws {
+        try await SSHShutdownService.shutdown(device)
+    }
+}
+
+/// Sheet that adds a Wake-on-LAN device on the Mac. Opens from the plus button.
+private struct MacAddWakeDeviceSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var store: WakeDeviceStore
+
+    @State private var name = ""
+    @State private var macAddress = ""
+    @State private var broadcastAddress = ""
+    @State private var formError: String?
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             MacCardHeader(title: "ADD DEVICE", systemImage: "plus.circle.fill", tint: MacTheme.cyan)
 
@@ -239,6 +256,8 @@ struct MacWakeOnLANPage: View {
             }
 
             HStack {
+                Button("Cancel") { dismiss() }
+                    .buttonStyle(.glass)
                 Spacer()
                 Button("Add") {
                     addDevice()
@@ -247,29 +266,17 @@ struct MacWakeOnLANPage: View {
                 .tint(MacTheme.cyan)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(24)
+        .frame(width: 380)
     }
-
-    // MARK: Actions
 
     private func addDevice() {
         do {
             try store.add(name: name, macAddress: macAddress, broadcastAddress: broadcastAddress)
-            name = ""
-            macAddress = ""
-            broadcastAddress = ""
-            formError = nil
+            dismiss()
         } catch {
             formError = error.localizedDescription
         }
-    }
-
-    private func wake(_ device: WakeDevice) throws {
-        try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
-    }
-
-    private func performShutdown(_ device: WakeDevice) async throws {
-        try await SSHShutdownService.shutdown(device)
     }
 }
 #endif

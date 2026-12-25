@@ -11,6 +11,18 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.3
+
+- **Add device behind a plus button:** the Wake-on-LAN add form no longer stays
+  visible. A plus button at the top right opens it as a sheet on iPhone, iPad
+  and Mac. The sheet keeps all fields (name, MAC address with automatic
+  hyphen formatting, optional broadcast address) plus Add and Cancel. After
+  adding, the sheet closes and the new device appears in the list. Cancel
+  closes the sheet without saving.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget, Siri shortcuts, SSH shutdown and the wake animation behave as in
+  3.9.2.
+
 ### New in 3.9.2
 
 - **Clear SSH hint for shutdown:** a device without SSH access now shows a visible

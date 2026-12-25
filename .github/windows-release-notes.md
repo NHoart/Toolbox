@@ -6,6 +6,17 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.3
+
+- **Add device behind a plus button:** the Wake-on-LAN add form no longer stays
+  visible. A plus button at the top right opens it as a dialog. The dialog
+  keeps all fields (name, MAC address with automatic hyphen formatting,
+  optional broadcast address) plus Add and Cancel. After adding, the dialog
+  closes and the new device appears in the list. Cancel closes the dialog
+  without saving.
+- **No other functional changes on Windows:** the tools, water tracker, SSH
+  shutdown, Wi-Fi sync and the wake animation behave as in 3.9.2.
+
 ### New in 3.9.2
 
 - **No functional changes on Windows:** the app is identical to 3.9.1. This

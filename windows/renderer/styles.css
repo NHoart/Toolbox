@@ -1574,6 +1574,18 @@ body[data-platform="darwin"] .titlebar {
   height: 12px;
 }
 
+.wake-add-modal {
+  width: 480px;
+}
+
+.wake-add-modal .field-error {
+  margin: 0;
+}
+
+.wake-add-modal .modal-body {
+  padding-bottom: 4px;
+}
+
 .wake-ssh-modal {
   width: 480px;
 }

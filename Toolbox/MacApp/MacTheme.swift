@@ -317,6 +317,9 @@ struct MacPageHeader: View {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
     @Binding var showSettings: Bool
+    var actionSystemImage: String? = nil
+    var actionLabel: LocalizedStringKey? = nil
+    var action: (() -> Void)? = nil
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 16) {
@@ -329,6 +332,18 @@ struct MacPageHeader: View {
             }
 
             Spacer(minLength: 12)
+
+            if let action {
+                Button(action: action) {
+                    Image(systemName: actionSystemImage ?? "plus")
+                        .font(.system(size: 12.5, weight: .medium))
+                        .frame(width: 34, height: 34)
+                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+                .help(actionLabel ?? "Add device")
+                .accessibilityLabel(actionLabel ?? "Add device")
+            }
 
             Button { showSettings = true } label: {
                 Image(systemName: "gearshape.fill")
@@ -347,22 +362,38 @@ struct MacPage<Content: View>: View {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
     @Binding var showSettings: Bool
+    var actionSystemImage: String? = nil
+    var actionLabel: LocalizedStringKey? = nil
+    var action: (() -> Void)? = nil
     private let content: Content
 
     init(title: LocalizedStringKey,
          subtitle: LocalizedStringKey,
          showSettings: Binding<Bool>,
+         actionSystemImage: String? = nil,
+         actionLabel: LocalizedStringKey? = nil,
+         action: (() -> Void)? = nil,
          @ViewBuilder content: () -> Content) {
         self.title = title
         self.subtitle = subtitle
         self._showSettings = showSettings
+        self.actionSystemImage = actionSystemImage
+        self.actionLabel = actionLabel
+        self.action = action
         self.content = content()
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                MacPageHeader(title: title, subtitle: subtitle, showSettings: $showSettings)
+                MacPageHeader(
+                    title: title,
+                    subtitle: subtitle,
+                    showSettings: $showSettings,
+                    actionSystemImage: actionSystemImage,
+                    actionLabel: actionLabel,
+                    action: action
+                )
                 content
             }
             .padding(.horizontal, 30)
