@@ -6,6 +6,17 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.5
+
+- **Two-tap shutdown instead of a confirmation dialog:** tapping “Shut down”
+  no longer opens a confirmation dialog. The button stays active and its label
+  changes smoothly to “Confirm”. A second tap within two seconds shuts the
+  device down with the usual animation. Without a second tap the label returns
+  to “Shut down” after about two seconds, so a new attempt needs two taps again.
+  The label is translated into German, English, Spanish and French.
+- **Wake unchanged:** “Wake” still starts with one tap. The disabled “Shut
+  down” button without SSH access and the SSH setup button stay as they are.
+
 ### New in 3.9.4
 
 - **Broadcast address in the gear settings:** the gear button of each saved device now opens a “Broadcast address” field that is filled with the current value (default `255.255.255.255`). You can change it per device and save it; waking uses the new value. An empty field resets the device to the default. An invalid value shows a clear IPv4 error.
