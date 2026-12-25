@@ -711,6 +711,16 @@
         </label>
 
         <p class="field-error" id="wakeError" hidden></p>
+
+        <div class="wake-setup-hints">
+          <strong>Einrichtung für Herunterfahren und Aufwecken</strong>
+          <ul>
+            <li>Zum Aufwecken: Das Gerät muss im selben Netzwerk sein und Wake-on-LAN muss eingeschaltet sein. Auf einem Mac in den Energieeinstellungen „Auf Netzwerkzugriff warten“ einschalten.</li>
+            <li>Windows: Einstellungen → System → Optionale Features → Optionales Feature hinzufügen → OpenSSH-Server. Danach den Dienst in PowerShell (als Administrator) starten: Start-Service sshd</li>
+            <li>Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft.</li>
+            <li>Host/IP und Port müssen stimmen. Trage in den Zahnrad-Einstellungen den Benutzernamen und ein Passwort oder einen SSH-Schlüssel ein.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="modal-foot">
@@ -738,6 +748,13 @@
 
       <div class="modal-body">
         <p class="hint">Toolbox meldet sich per SSH am Gerät an und führt einen Befehl zum Herunterfahren aus. Passwort oder Schlüssel werden verschlüsselt gespeichert.</p>
+
+        <label class="field">
+          <span>Broadcast-Adresse</span>
+          <div class="input-wrap">
+            <input id="wakeSshBroadcast" type="text" maxlength="15" placeholder="255.255.255.255" autocomplete="off" spellcheck="false">
+          </div>
+        </label>
 
         <label class="field">
           <span>System</span>
@@ -797,7 +814,8 @@
 
         <p class="hint" id="wakeSshSecretHint" hidden></p>
         <p class="hint" id="wakeSshCommand"></p>
-        <p class="hint">Auf Windows muss der OpenSSH-Server eingeschaltet sein. Auf einem Mac muss „Remote Login“ eingeschaltet sein. Damit das Herunterfahren ohne Passwortabfrage klappt, muss der Befehl auf dem Zielgerät ohne Passwort erlaubt sein.</p>
+        <p class="hint" id="wakeSshSystemHint"></p>
+        <p class="hint">Host/IP und Port müssen stimmen. Trage in den Zahnrad-Einstellungen den Benutzernamen und ein Passwort oder einen SSH-Schlüssel ein.</p>
         <p class="hint error" id="wakeSshError" hidden></p>
       </div>
 
@@ -806,6 +824,29 @@
         <div class="foot-actions">
           <button class="btn" data-close="wakeSshModal">Abbrechen</button>
           <button class="btn primary" id="wakeSshSave">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hilfe bei Fehlern beim Aufwecken oder Herunterfahren -->
+  <div class="overlay" id="wakeHelpModal" hidden>
+    <div class="modal wake-help-modal" role="dialog" aria-modal="true" aria-labelledby="wakeHelpTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="wakeHelpTitle"></h2>
+        </div>
+        <button class="ghost-icon small" data-close="wakeHelpModal" aria-label="Schließen">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="wake-help-body" id="wakeHelpBody"></p>
+      </div>
+      <div class="modal-foot">
+        <span></span>
+        <div class="foot-actions">
+          <button class="btn primary" data-close="wakeHelpModal">Okay</button>
         </div>
       </div>
     </div>

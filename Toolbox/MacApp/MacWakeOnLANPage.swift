@@ -11,8 +11,9 @@ struct MacWakeOnLANPage: View {
     @State private var isAddingDevice = false
     @State private var feedback: String?
     @State private var feedbackIsError = false
+    @State private var errorTopic: WakeHelpTopic = .general
+    @State private var help: WakeErrorHelp?
     @State private var editingDevice: WakeDevice?
-    @State private var pendingShutdown: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
 
     var body: some View {
@@ -28,6 +29,18 @@ struct MacWakeOnLANPage: View {
         }
         .sheet(isPresented: $isAddingDevice) {
             MacAddWakeDeviceSheet(store: store)
+        }
+        .alert(
+            Text(help?.title ?? ""),
+            isPresented: Binding(
+                get: { help != nil },
+                set: { if !$0 { help = nil } }
+            ),
+            presenting: help
+        ) { _ in
+            Button("Okay", role: .cancel) { help = nil }
+        } message: { help in
+            Text(help.message)
         }
     }
 
@@ -60,10 +73,24 @@ struct MacWakeOnLANPage: View {
             }
 
             if let feedback {
-                Text(feedback)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(feedbackIsError ? .red : MacTheme.mint)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(feedback)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(feedbackIsError ? .red : MacTheme.mint)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if feedbackIsError {
+                        Button {
+                            help = WakeErrorHelp(topic: errorTopic)
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(.red)
+                        }
+                        .buttonStyle(.plain)
+                        .help("Info")
+                        .accessibilityLabel(Text("Info"))
+                    }
+                }
             }
 
             HStack(alignment: .top, spacing: 6) {
@@ -82,22 +109,6 @@ struct MacWakeOnLANPage: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .sheet(item: $editingDevice) { device in
             ShutdownSettingsSheet(store: store, device: device)
-        }
-        .alert(
-            pendingShutdown.map { String(format: String(localized: "Shut down %@?"), $0.name) } ?? "",
-            isPresented: Binding(
-                get: { pendingShutdown != nil },
-                set: { if !$0 { pendingShutdown = nil } }
-            ),
-            presenting: pendingShutdown
-        ) { device in
-            Button("Cancel", role: .cancel) { pendingShutdown = nil }
-            Button("Shut down", role: .destructive) {
-                pendingShutdown = nil
-                shutdownRequests.insert(device.id)
-            }
-        } message: { device in
-            Text(String(format: String(localized: "%@ will shut down now."), device.name))
         }
     }
 
@@ -150,9 +161,10 @@ struct MacWakeOnLANPage: View {
                     feedback = nil
                     feedbackIsError = false
                 },
-                onError: {
+                onError: { error in
                     feedbackIsError = true
-                    feedback = $0
+                    errorTopic = WakeHelpTopic.topic(for: error)
+                    feedback = error.localizedDescription
                 }
             )
 
@@ -160,9 +172,9 @@ struct MacWakeOnLANPage: View {
                 title: "Shut down",
                 systemImage: "poweroff",
                 prominent: false,
+                confirmTitle: "Confirm",
                 showsProgressWhileRunning: true,
                 isEnabled: device.canShutDown,
-                onTap: { pendingShutdown = device },
                 externalTrigger: Binding(
                     get: { shutdownRequests.contains(device.id) },
                     set: { if !$0 { shutdownRequests.remove(device.id) } }
@@ -172,9 +184,10 @@ struct MacWakeOnLANPage: View {
                     feedback = nil
                     feedbackIsError = false
                 },
-                onError: {
+                onError: { error in
                     feedbackIsError = true
-                    feedback = $0
+                    errorTopic = WakeHelpTopic.topic(for: error)
+                    feedback = error.localizedDescription
                 }
             )
             .help(device.canShutDown
@@ -254,6 +267,11 @@ private struct MacAddWakeDeviceSheet: View {
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            Text("Setup for shutdown and wake")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(.secondary)
+            WakeSetupHintList(hints: WakeSetupHints.addDevice)
 
             HStack {
                 Button("Cancel") { dismiss() }

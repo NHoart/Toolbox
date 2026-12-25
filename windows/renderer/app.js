@@ -67,6 +67,7 @@ const ICONS = {
   power: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M7.5 6.6a7.5 7.5 0 1 0 9 0"/></svg>',
   gear: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   cross: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  info: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.4v.01"/></svg>',
 }
 
 
@@ -594,6 +595,9 @@ function bindWake() {
   $('wakeBroadcast').addEventListener('keydown', event => {
     if (event.key === 'Enter') addWakeDevice()
   })
+  $('wakeSshBroadcast').addEventListener('keydown', event => {
+    if (event.key === 'Enter') saveWakeSsh()
+  })
   $('wakeSshSave').addEventListener('click', saveWakeSsh)
   $('wakeSshAuth').addEventListener('change', updateWakeSshFields)
   $('wakeSshSystem').addEventListener('change', updateWakeSshCommand)
@@ -612,6 +616,46 @@ function showWakeError(message) {
   const element = $('wakeError')
   element.textContent = message || ''
   element.hidden = !message
+}
+
+// Help popup for failed wake and shutdown actions.
+const WAKE_HELP = {
+  connection: {
+    title: 'Verbindung fehlgeschlagen',
+    body: 'Toolbox konnte das Gerät nicht erreichen. Prüfe, ob Hostname bzw. IP-Adresse stimmen, das Gerät eingeschaltet und im selben Netzwerk ist und der SSH-Server auf dem richtigen Port läuft (meist Port 22). Auf Windows muss der OpenSSH-Server eingeschaltet sein, auf einem Mac „Remote Login“.',
+  },
+  refused: {
+    title: 'Verbindung abgelehnt',
+    body: 'Das Gerät hat geantwortet, aber die SSH-Verbindung auf diesem Port abgelehnt. Prüfe den Port (meist 22) und ob der SSH-Server läuft. Auf Windows den Dienst „OpenSSH-Server“ starten, auf einem Mac unter Freigaben „Remote Login“ einschalten.',
+  },
+  auth: {
+    title: 'Anmeldung fehlgeschlagen',
+    body: 'Benutzername oder Passwort bzw. Schlüssel sind falsch. Prüfe beides in den SSH-Einstellungen mit dem Zahnrad. Bei einem Schlüssel füge einen unverschlüsselten Ed25519-Schlüssel im OpenSSH-Format ein. Der Benutzer muss sich auf dem Gerät per SSH anmelden dürfen.',
+  },
+  command: {
+    title: 'Befehl fehlgeschlagen',
+    body: 'Die Anmeldung hat geklappt, aber der Befehl zum Herunterfahren ist fehlgeschlagen oder nicht erlaubt. Auf Mac und Linux den Befehl ohne Passwort erlauben, zum Beispiel mit einer Regel in /etc/sudoers.d (NOPASSWD). Auf einem Mac prüfen, ob Remote Login diesen Benutzer zulässt. Auf Windows ein Administratorkonto verwenden.',
+  },
+  general: {
+    title: 'Aktion fehlgeschlagen',
+    body: 'Prüfe die Geräte-Einstellungen und versuche es erneut. Zum Aufwecken muss das Gerät im selben Netzwerk sein und Wake-on-LAN eingeschaltet haben. Zum Herunterfahren prüfe mit dem Zahnrad die SSH-Einstellungen: Host/IP, Port, Benutzername und Passwort oder Schlüssel.',
+  },
+}
+
+function wakeHelpTopic(error, detail) {
+  if (error === 'auth' || error === 'missing-secret') return 'auth'
+  if (error === 'command') return 'command'
+  if (error === 'connect') {
+    return /refused|econnrefused/i.test(String(detail || '')) ? 'refused' : 'connection'
+  }
+  return 'general'
+}
+
+function openWakeHelp(topic) {
+  const help = WAKE_HELP[topic] || WAKE_HELP.general
+  $('wakeHelpTitle').textContent = T(help.title)
+  $('wakeHelpBody').textContent = T(help.body)
+  openModal('wakeHelpModal', document.activeElement && document.activeElement.id ? document.activeElement : null)
 }
 
 function wakeErrorMessage(code) {
@@ -659,7 +703,10 @@ function actionButton(labelText, className, onClick) {
 
   const label = document.createElement('span')
   label.className = 'wake-action-label'
-  label.textContent = labelText
+  const labelText_ = document.createElement('span')
+  labelText_.className = 'wake-action-label-text'
+  labelText_.textContent = labelText
+  label.append(labelText_)
 
   const spinner = document.createElement('span')
   spinner.className = 'wake-action-spinner'
@@ -680,7 +727,34 @@ function wakeActionButton(device) {
 }
 
 function shutdownActionButton(device, configured) {
-  const button = actionButton(T('Herunterfahren'), 'danger wake-shutdown', button => shutdownDevice(device, button))
+  let confirmTimer = null
+  let labelText = null
+  let button = null
+
+  const resetConfirm = () => {
+    if (confirmTimer !== null) {
+      clearTimeout(confirmTimer)
+      confirmTimer = null
+    }
+    if (button && button.classList.contains('is-confirming')) {
+      button.classList.remove('is-confirming')
+      if (labelText) labelText.textContent = T('Herunterfahren')
+    }
+  }
+
+  button = actionButton(T('Herunterfahren'), 'danger wake-shutdown', () => {
+    if (!configured || shuttingDownId !== null) return
+    if (button.classList.contains('is-confirming')) {
+      resetConfirm()
+      shutdownDevice(device, button)
+      return
+    }
+    button.classList.add('is-confirming')
+    if (labelText) labelText.textContent = T('Bestätigen')
+    confirmTimer = setTimeout(resetConfirm, 2000)
+  })
+  labelText = button.querySelector('.wake-action-label-text')
+  button._cancelConfirm = resetConfirm
   button.disabled = !configured
   button.title = configured
     ? T('Herunterfahren über SSH')
@@ -720,11 +794,11 @@ async function wakeDevice(device, button) {
       return
     }
     playWakeAction(button, 'error')
-    toast(wakeErrorMessage(result && result.error))
+    toast(wakeErrorMessage(result && result.error), 'general')
   } catch (error) {
     console.error('Magic Packet konnte nicht gesendet werden:', error)
     playWakeAction(button, 'error')
-    toast(T('Magic Packet konnte nicht gesendet werden: {error}', { error: String(error?.message || error) }))
+    toast(T('Magic Packet konnte nicht gesendet werden: {error}', { error: String(error?.message || error) }), 'general')
   }
 }
 
@@ -758,12 +832,21 @@ function updateWakeSshCommand() {
     linux: '/usr/bin/sudo -n shutdown -h now || shutdown -h now',
   }
   $('wakeSshCommand').textContent = T('Befehl: {command}', { command: commands[system] || '' })
+  const sudoers = T('Beispiel für eine Regel ohne Passwort in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now')
+  const hints = {
+    windows: T('Windows: Einstellungen → System → Optionale Features → Optionales Feature hinzufügen → OpenSSH-Server. Danach den Dienst in PowerShell (als Administrator) starten: Start-Service sshd'),
+    macos: `${T('Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft.')} ${sudoers}`,
+    linux: `${T('Linux: SSH-Server installieren und starten (zum Beispiel: sudo apt install openssh-server). Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort.')} ${sudoers}`,
+  }
+  const hint = $('wakeSshSystemHint')
+  if (hint) hint.textContent = hints[system] || hints.windows
 }
 
 function openWakeSshModal(device, opener) {
   wakeSshDeviceId = device.id
   const ssh = device.ssh || {}
   $('wakeSshSubtitle').textContent = device.name
+  $('wakeSshBroadcast').value = device.broadcastAddress || '255.255.255.255'
   $('wakeSshSystem').value = ssh.system || 'windows'
   $('wakeSshHost').value = ssh.host || ''
   $('wakeSshPort').value = String(ssh.port || 22)
@@ -785,25 +868,42 @@ function openWakeSshModal(device, opener) {
 
 async function saveWakeSsh() {
   if (!wakeSshDeviceId) return
+  const broadcast = $('wakeSshBroadcast').value.trim()
+  if (broadcast !== '' && !isValidIpv4Input(broadcast)) {
+    showWakeSshError(T('Gib eine gültige IPv4-Adresse als Broadcast-Adresse ein.'))
+    return
+  }
   const auth = $('wakeSshAuth').value
+  const host = $('wakeSshHost').value.trim()
+  const username = $('wakeSshUser').value.trim()
+  const secret = auth === 'key' ? $('wakeSshKey').value : $('wakeSshPassword').value
+  const device = state ? state.wakeDevices.find(item => item.id === wakeSshDeviceId) : null
+  const hasSshInput = Boolean(device && device.ssh) || host !== '' || username !== '' || secret.trim() !== ''
   const config = {
-    host: $('wakeSshHost').value.trim(),
+    host,
     port: Number($('wakeSshPort').value.trim() || 22),
-    username: $('wakeSshUser').value.trim(),
+    username,
     system: $('wakeSshSystem').value,
     auth,
-    secret: auth === 'key' ? $('wakeSshKey').value : $('wakeSshPassword').value,
+    secret,
   }
   try {
-    const result = await api.wake.setSsh(wakeSshDeviceId, config)
-    if (!result || !result.ok) {
-      showWakeSshError(wakeSshErrorMessage(result && result.error))
+    const broadcastResult = await api.wake.setBroadcast(wakeSshDeviceId, broadcast)
+    if (!broadcastResult || !broadcastResult.ok) {
+      showWakeSshError(wakeErrorMessage(broadcastResult && broadcastResult.error))
       return
+    }
+    if (hasSshInput) {
+      const result = await api.wake.setSsh(wakeSshDeviceId, config)
+      if (!result || !result.ok) {
+        showWakeSshError(wakeSshErrorMessage(result && result.error))
+        return
+      }
     }
     closeModal('wakeSshModal')
     await refresh()
   } catch (error) {
-    console.error('SSH-Zugang konnte nicht gespeichert werden:', error)
+    console.error('Geräte-Einstellungen konnten nicht gespeichert werden:', error)
     showWakeSshError(T('Aktion fehlgeschlagen'))
   }
 }
@@ -831,8 +931,6 @@ function shutdownErrorMessage(result, error) {
 
 async function shutdownDevice(device, button) {
   if (shuttingDownId !== null) return
-  const question = `${T('{name} jetzt herunterfahren?', { name: device.name })}\n${T('Das Gerät fährt sofort herunter.')}`
-  if (!window.confirm(question)) return
   shuttingDownId = device.id
   playActionWorking(button)
   try {
@@ -847,12 +945,12 @@ async function shutdownDevice(device, button) {
         result.port = device.ssh?.port || ''
       }
       playWakeAction(button, 'error')
-      toast(shutdownErrorMessage(result))
+      toast(shutdownErrorMessage(result), wakeHelpTopic(result && result.error, result && result.detail))
     }
   } catch (error) {
     console.error('Gerät konnte nicht heruntergefahren werden:', error)
     playWakeAction(button, 'error')
-    toast(shutdownErrorMessage(null, error))
+    toast(shutdownErrorMessage(null, error), 'connection')
   }
   shuttingDownId = null
 }
@@ -861,6 +959,7 @@ function renderWake() {
   if (!state) return
   const devices = Array.isArray(state.wakeDevices) ? state.wakeDevices : []
   const list = $('wakeList')
+  for (const old of list.querySelectorAll('.wake-shutdown')) old._cancelConfirm?.()
   list.replaceChildren()
 
   if (devices.length === 0) {
@@ -1313,7 +1412,7 @@ function closeModal(id) {
 }
 
 function closeTopModal() {
-  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal', 'wakeAddModal', 'wakeSshModal']
+  const ids = ['settingsModal', 'amountModal', 'saveModal', 'updateModal', 'wakeAddModal', 'wakeSshModal', 'wakeHelpModal']
   for (const id of [...ids].reverse()) {
     if (!$(id).hidden) {
       closeModal(id)
@@ -1539,15 +1638,34 @@ async function run(promise) {
   }
 }
 
-function toast(message) {
+function toast(message, helpTopic = null) {
   const element = $('toast')
   if (!element) return
-  element.textContent = message
+  element.replaceChildren()
+
+  const text = document.createElement('span')
+  text.textContent = message
+  element.append(text)
+
+  if (helpTopic) {
+    const info = document.createElement('button')
+    info.type = 'button'
+    info.className = 'toast-info'
+    info.title = T('Info')
+    info.setAttribute('aria-label', T('Info'))
+    info.innerHTML = ICONS.info
+    info.addEventListener('click', () => {
+      element.hidden = true
+      openWakeHelp(helpTopic)
+    })
+    element.append(info)
+  }
+
   element.hidden = false
   clearTimeout(toastTimer)
   toastTimer = setTimeout(() => {
     element.hidden = true
-  }, 2800)
+  }, helpTopic ? 9000 : 2800)
 }
 
 function parseDecimal(text) {

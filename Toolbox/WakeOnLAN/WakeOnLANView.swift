@@ -9,8 +9,9 @@ struct WakeOnLANView: View {
 
     @State private var isAddingDevice = false
     @State private var feedback: String?
+    @State private var errorTopic: WakeHelpTopic = .general
+    @State private var help: WakeErrorHelp?
     @State private var editingDevice: WakeDevice?
-    @State private var pendingShutdown: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -34,10 +35,21 @@ struct WakeOnLANView: View {
                     }
 
                     if let feedback {
-                        Text(feedback)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                            .fixedSize(horizontal: false, vertical: true)
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(feedback)
+                                .font(.footnote)
+                                .foregroundStyle(.red)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button {
+                                help = WakeErrorHelp(topic: errorTopic)
+                            } label: {
+                                Image(systemName: "info.circle")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.red)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(Text("Info"))
+                        }
                     }
                 }
 
@@ -64,30 +76,23 @@ struct WakeOnLANView: View {
                 }
             }
             .macSettingsToolbar()
-            .confirmationDialog(
-                pendingShutdown.map { String(format: String(localized: "Shut down %@?"), $0.name) } ?? "",
-                isPresented: Binding(
-                    get: { pendingShutdown != nil },
-                    set: { if !$0 { pendingShutdown = nil } }
-                ),
-                titleVisibility: .visible,
-                presenting: pendingShutdown
-            ) { device in
-                Button("Shut down", role: .destructive) {
-                    pendingShutdown = nil
-                    shutdownRequests.insert(device.id)
-                }
-                Button("Cancel", role: .cancel) {
-                    pendingShutdown = nil
-                }
-            } message: { device in
-                Text(String(format: String(localized: "%@ will shut down now."), device.name))
-            }
             .sheet(item: $editingDevice) { device in
                 ShutdownSettingsSheet(store: store, device: device)
             }
             .sheet(isPresented: $isAddingDevice) {
                 AddWakeDeviceSheet(store: store)
+            }
+            .alert(
+                Text(help?.title ?? ""),
+                isPresented: Binding(
+                    get: { help != nil },
+                    set: { if !$0 { help = nil } }
+                ),
+                presenting: help
+            ) { _ in
+                Button("Okay", role: .cancel) { help = nil }
+            } message: { help in
+                Text(help.message)
             }
         }
     }
@@ -164,7 +169,10 @@ struct WakeOnLANView: View {
             labelFont: .subheadline.weight(.semibold),
             action: { try wake(device) },
             onStart: { feedback = nil },
-            onError: { feedback = $0 }
+            onError: { error in
+                errorTopic = WakeHelpTopic.topic(for: error)
+                feedback = error.localizedDescription
+            }
         )
         .frame(maxWidth: .infinity)
     }
@@ -175,17 +183,20 @@ struct WakeOnLANView: View {
             prominent: false,
             compact: true,
             wrapsLabel: true,
+            confirmTitle: "Confirm",
             labelFont: .subheadline.weight(.semibold),
             showsProgressWhileRunning: true,
             isEnabled: device.canShutDown,
-            onTap: { pendingShutdown = device },
             externalTrigger: Binding(
                 get: { shutdownRequests.contains(device.id) },
                 set: { if !$0 { shutdownRequests.remove(device.id) } }
             ),
             action: { try await performShutdown(device) },
             onStart: { feedback = nil },
-            onError: { feedback = $0 }
+            onError: { error in
+                errorTopic = WakeHelpTopic.topic(for: error)
+                feedback = error.localizedDescription
+            }
         )
         .frame(maxWidth: .infinity)
         .accessibilityHint(device.canShutDown
@@ -210,6 +221,37 @@ struct WakeOnLANView: View {
 
     private func performShutdown(_ device: WakeDevice) async throws {
         try await SSHShutdownService.shutdown(device)
+    }
+}
+
+/// Setup instructions shared by the add-device form and the SSH settings.
+enum WakeSetupHints {
+    static var addDevice: [String] {
+        [
+            String(localized: "To wake: the device must be in the same network and wake-on-LAN must be on. On a Mac, turn on “Wake for network access” in Energy settings."),
+            String(localized: "Windows: Settings → System → Optional features → Add an optional feature → OpenSSH Server. Start the service in PowerShell (admin): Start-Service sshd"),
+            String(localized: "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended."),
+            String(localized: "Host/IP and port must be correct. Enter the user name and a password or an SSH key in the gear settings.")
+        ]
+    }
+}
+
+/// Bullet list of setup hints.
+struct WakeSetupHintList: View {
+    let hints: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(hints, id: \.self) { hint in
+                HStack(alignment: .top, spacing: 6) {
+                    Text("•")
+                    Text(verbatim: hint)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+        }
     }
 }
 
@@ -245,6 +287,10 @@ private struct AddWakeDeviceSheet: View {
                             .font(.footnote)
                             .foregroundStyle(.red)
                     }
+                }
+
+                Section("Setup for shutdown and wake") {
+                    WakeSetupHintList(hints: WakeSetupHints.addDevice)
                 }
             }
             .navigationTitle(Text("Add device"))

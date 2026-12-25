@@ -8,6 +8,7 @@ struct ShutdownSettingsSheet: View {
     @ObservedObject var store: WakeDeviceStore
     let device: WakeDevice
 
+    @State private var broadcastAddress: String
     @State private var system: ShutdownSystem
     @State private var host: String
     @State private var port: String
@@ -20,6 +21,7 @@ struct ShutdownSettingsSheet: View {
         self.store = store
         self.device = device
         let existing = device.ssh
+        _broadcastAddress = State(initialValue: device.effectiveBroadcast)
         _system = State(initialValue: existing?.system ?? .windows)
         _host = State(initialValue: existing?.host ?? "")
         _port = State(initialValue: String(existing?.port ?? SSHConfiguration.defaultPort))
@@ -34,6 +36,18 @@ struct ShutdownSettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("Wake-on-LAN") {
+                    TextField("Broadcast address", text: $broadcastAddress)
+                        #if os(iOS)
+                        .keyboardType(.numbersAndPunctuation)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        #endif
+                    Text("Default: 255.255.255.255")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section("Shutdown (SSH)") {
                     Text("Toolbox logs in to the device over SSH and runs one shutdown command. The password or key is stored in the Keychain.")
                         .font(.footnote)
@@ -100,9 +114,14 @@ struct ShutdownSettingsSheet: View {
                     Text(String(format: String(localized: "Command: %@"), system.shutdownCommand))
                         .font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled)
-                    Text("On Windows, turn on the OpenSSH Server. On a Mac, turn on Remote Login. For remote shutdown without a password prompt, allow the shutdown command without a password on that device.")
+                    Text(system.setupHint)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Host/IP and port must be correct. Enter the user name and a password or an SSH key in the gear settings.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if let errorMessage {
@@ -129,17 +148,25 @@ struct ShutdownSettingsSheet: View {
     }
 
     private func save() {
-        let trimmedPort = Int(port.trimmingCharacters(in: .whitespacesAndNewlines)) ?? -1
-        let configuration = SSHConfiguration(
-            host: host,
-            port: trimmedPort,
-            username: username,
-            system: system,
-            auth: auth,
-            hasSecret: true
-        )
         do {
-            try store.updateShutdown(for: device, configuration: configuration, secret: secret)
+            try store.updateBroadcast(for: device, broadcastAddress: broadcastAddress)
+
+            let wantsSSH = device.ssh != nil
+                || !host.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || !username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || !secret.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            if wantsSSH {
+                let trimmedPort = Int(port.trimmingCharacters(in: .whitespacesAndNewlines)) ?? -1
+                let configuration = SSHConfiguration(
+                    host: host,
+                    port: trimmedPort,
+                    username: username,
+                    system: system,
+                    auth: auth,
+                    hasSecret: true
+                )
+                try store.updateShutdown(for: device, configuration: configuration, secret: secret)
+            }
             dismiss()
         } catch {
             errorMessage = error.localizedDescription

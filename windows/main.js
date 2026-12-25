@@ -311,6 +311,10 @@ function registerIpc() {
     return { ok: true, address: result.address }
   })
 
+  ipcMain.handle('wake:set-broadcast', (_event, id, broadcast) => {
+    return store.setWakeDeviceBroadcast(id, broadcast)
+  })
+
   ipcMain.handle('wake:set-ssh', (_event, id, config) => {
     return store.setWakeDeviceSSH(id, config && typeof config === 'object' ? config : {})
   })

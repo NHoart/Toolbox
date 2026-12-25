@@ -30,6 +30,22 @@ enum ShutdownSystem: String, Codable, CaseIterable, Identifiable {
             "/usr/bin/sudo -n shutdown -h now || shutdown -h now"
         }
     }
+
+    /// Short setup instructions for the target system, shown in the SSH sheet.
+    var setupHint: String {
+        switch self {
+        case .windows:
+            String(localized: "Windows: Settings → System → Optional features → Add an optional feature → OpenSSH Server. Start the service in PowerShell (admin): Start-Service sshd")
+        case .macos:
+            String(localized: "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended.")
+                + "\n"
+                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now")
+        case .linux:
+            String(localized: "Linux: install and start an SSH server (for example: sudo apt install openssh-server). Allow the shutdown command without a password in /etc/sudoers.d.")
+                + "\n"
+                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now")
+        }
+    }
 }
 
 /// How Toolbox logs in to the target over SSH.
@@ -404,6 +420,22 @@ final class WakeDeviceStore: ObservableObject {
         devices.append(device)
         save()
         return device
+    }
+
+    /// Saves the broadcast address of a device. An empty value resets the
+    /// device to the default broadcast address.
+    @discardableResult
+    func updateBroadcast(for device: WakeDevice, broadcastAddress: String) throws -> WakeDevice {
+        let trimmed = broadcastAddress.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty, !IPv4Address.isValid(trimmed) {
+            throw WakeOnLANError.invalidBroadcast
+        }
+        guard let index = devices.firstIndex(where: { $0.id == device.id }) else {
+            return device
+        }
+        devices[index].broadcastAddress = trimmed
+        save()
+        return devices[index]
     }
 
     /// Saves the SSH settings of a device. `secret` is the password or the

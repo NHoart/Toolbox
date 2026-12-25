@@ -664,6 +664,18 @@ class ToolboxStore extends EventEmitter {
     return { ok: true, device: { ...device } }
   }
 
+  /** Saves the broadcast address of a device. Empty resets to the default. */
+  setWakeDeviceBroadcast(id, broadcast) {
+    const device = this.findWakeDevice(id)
+    if (!device) return { ok: false, error: 'missing' }
+    const raw = typeof broadcast === 'string' ? broadcast.trim() : ''
+    if (raw.length > 0 && !isValidIpv4(raw)) return { ok: false, error: 'broadcast' }
+    device.broadcastAddress = raw.length > 0 ? raw : DEFAULT_BROADCAST
+    this.persistSoon()
+    this.emit('changed', 'wake')
+    return { ok: true, device: { ...device } }
+  }
+
   /**
    * Saves the SSH access of a device. The secret goes to the encrypted secret
    * store, never into data.json. An empty secret keeps the stored one.

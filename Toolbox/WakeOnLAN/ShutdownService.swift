@@ -24,6 +24,85 @@ enum ShutdownError: LocalizedError {
     }
 }
 
+// MARK: - Fehlerhilfe
+
+/// Topics for the info popup next to a failed wake or shutdown action.
+enum WakeHelpTopic {
+    case connection
+    case connectionRefused
+    case authentication
+    case command
+    case general
+
+    /// Picks the help topic that matches a wake or shutdown error.
+    static func topic(for error: Error) -> WakeHelpTopic {
+        if let shutdown = error as? ShutdownError {
+            switch shutdown {
+            case .connectionFailed(_, _, let detail):
+                return looksRefused(detail) ? .connectionRefused : .connection
+            case .authenticationFailed:
+                return .authentication
+            case .commandFailed:
+                return .command
+            case .missingCredentials:
+                return .authentication
+            case .notConfigured:
+                return .general
+            }
+        }
+        return .general
+    }
+
+    private static func looksRefused(_ detail: String) -> Bool {
+        let lower = detail.lowercased()
+        return lower.contains("refused")
+            || lower.contains("refus") // French « refusée »
+            || lower.contains("abgelehnt")
+            || lower.contains("rechazada")
+            || lower.contains("econnrefused")
+    }
+}
+
+/// Title and explanation shown in the info popup for a failed action.
+struct WakeErrorHelp: Identifiable {
+    let id = UUID()
+    let topic: WakeHelpTopic
+
+    init(topic: WakeHelpTopic) {
+        self.topic = topic
+    }
+
+    var title: String {
+        switch topic {
+        case .connection:
+            String(localized: "Connection failed")
+        case .connectionRefused:
+            String(localized: "Connection refused")
+        case .authentication:
+            String(localized: "Login failed")
+        case .command:
+            String(localized: "Command failed")
+        case .general:
+            String(localized: "Action failed")
+        }
+    }
+
+    var message: String {
+        switch topic {
+        case .connection:
+            String(localized: "Toolbox could not reach the device. Check that the host name or IP address is correct, the device is on and in the same network, and that the SSH server is running on the right port (usually 22). On Windows, turn on OpenSSH Server. On a Mac, turn on Remote Login.")
+        case .connectionRefused:
+            String(localized: "The device answered, but rejected the SSH connection on this port. Check the port (usually 22) and that the SSH server is running. On Windows, start the OpenSSH Server service. On a Mac, turn on Remote Login in Sharing settings.")
+        case .authentication:
+            String(localized: "The user name or the password or key is wrong. Check both in the SSH settings with the gear button. For a key, paste an unencrypted Ed25519 key in OpenSSH format. The user must be allowed to log in over SSH on the device.")
+        case .command:
+            String(localized: "The login worked, but the shutdown command failed or is not allowed. On Mac and Linux, allow the shutdown command without a password, for example with a rule in /etc/sudoers.d (NOPASSWD). On a Mac, check that Remote Login allows this user. On Windows, use an administrator account.")
+        case .general:
+            String(localized: "Check the device settings and try again. To wake a device, it must be in the same network and wake-on-LAN must be on. To shut down, check the SSH settings with the gear button: host/IP, port, user name and password or key.")
+        }
+    }
+}
+
 /// Shuts a saved device down over SSH. The SSH connection is blocking and
 /// runs on a background task, so the interface stays responsive.
 enum SSHShutdownService {

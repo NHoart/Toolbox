@@ -164,6 +164,15 @@ test('Wake devices are validated, persisted and deleted', t => {
   assert.equal(reloaded.getState().wakeDevices.length, 2)
   assert.ok(reloaded.findWakeDevice(first.device.id))
 
+  assert.deepEqual(reloaded.setWakeDeviceBroadcast('missing', '192.168.1.255'), { ok: false, error: 'missing' })
+  assert.deepEqual(
+    reloaded.setWakeDeviceBroadcast(first.device.id, '300.1.1.1'),
+    { ok: false, error: 'broadcast' }
+  )
+  assert.equal(reloaded.setWakeDeviceBroadcast(first.device.id, '192.168.1.255').device.broadcastAddress, '192.168.1.255')
+  assert.equal(reloaded.setWakeDeviceBroadcast(first.device.id, '').device.broadcastAddress, DEFAULT_BROADCAST)
+  reloaded.flush()
+
   assert.equal(reloaded.deleteWakeDevice(first.device.id), true)
   assert.equal(reloaded.wakeDevices.length, 1)
   assert.equal(reloaded.deleteWakeDevice('missing'), false)

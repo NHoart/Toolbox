@@ -11,6 +11,25 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.4
+
+- **Broadcast address in the gear settings:** the gear button of each saved device now opens a “Broadcast address” field that is filled with the current value (default `255.255.255.255`). You can change it per device and save it; waking uses the new value. An empty field resets the device to the default. An invalid value shows a clear IPv4 error.
+- **Setup hints in the add form:** the “Add device” sheet now explains what the
+  target device needs for shutdown and wake: OpenSSH Server on Windows, Remote
+  Login and a passwordless shutdown rule on a Mac, correct host/IP and port, and
+  a user name with password or key. The SSH settings show the matching steps and
+  commands for the selected system.
+- **Info button for errors:** when wake or shutdown fails, an info symbol (i)
+  appears next to the error message. A click opens a popup that explains what to
+  check: connection failed or timed out, connection refused, login failed,
+  command or permission failed, plus a general hint. The popup closes with
+  “Okay”.
+- **Refined action animation:** the label of the Wake and Shut down buttons
+  narrows smoothly while it shrinks. The checkmark and X still appear as before.
+- **Localized in German, English, Spanish and French:** all new hints and help
+  texts are translated. The plus button, MAC address formatting, SSH setup and
+  wake-on-LAN work as before.
+
 ### New in 3.9.3
 
 - **Add device behind a plus button:** the Wake-on-LAN add form no longer stays

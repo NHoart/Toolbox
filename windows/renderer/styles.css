@@ -1583,7 +1583,49 @@ body[data-platform="darwin"] .titlebar {
 }
 
 .wake-add-modal .modal-body {
+  max-height: 72vh;
   padding-bottom: 4px;
+  overflow-y: auto;
+}
+
+.wake-setup-hints {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.wake-setup-hints strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f3f6fd;
+}
+
+.wake-setup-hints ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wake-help-modal {
+  width: 440px;
+}
+
+.wake-help-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  white-space: pre-line;
 }
 
 .wake-ssh-modal {
@@ -1634,16 +1676,39 @@ body[data-platform="darwin"] .titlebar {
   pointer-events: none;
 }
 
+.wake-action.is-confirming {
+  border-color: rgba(255, 90, 110, 0.5);
+  background: rgba(255, 90, 110, 0.22);
+}
+
+.wake-action.is-confirming .wake-action-label-text {
+  animation: wakeConfirmIn 0.2s ease;
+}
+
+@keyframes wakeConfirmIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* The label track narrows with the same curve as the text scale, so the
+   text always fits the button while both shrink together. */
 .wake-action-label {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  transition: grid-template-columns 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wake-action-label-text {
   display: inline-block;
-  max-width: 140px;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   opacity: 1;
   transform: scale(1);
+  transform-origin: center;
   transition:
-    max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.14s ease,
+    opacity 0.16s ease,
     transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1668,10 +1733,16 @@ body[data-platform="darwin"] .titlebar {
 }
 
 .wake-action.is-success .wake-action-label,
-.wake-action.is-error .wake-action-label {
-  max-width: 0;
+.wake-action.is-error .wake-action-label,
+.wake-action.is-working .wake-action-label {
+  grid-template-columns: 0fr;
+}
+
+.wake-action.is-success .wake-action-label-text,
+.wake-action.is-error .wake-action-label-text,
+.wake-action.is-working .wake-action-label-text {
   opacity: 0;
-  transform: scale(0.55);
+  transform: scale(0);
 }
 
 .wake-action.is-success .wake-action-icon,
@@ -1679,7 +1750,7 @@ body[data-platform="darwin"] .titlebar {
   max-width: 18px;
   opacity: 1;
   transform: scale(1);
-  transition-delay: 0.1s;
+  transition-delay: 0.26s;
 }
 
 .wake-action.is-success {
@@ -1719,15 +1790,10 @@ body[data-platform="darwin"] .titlebar {
   animation: wakeActionSpin 0.7s linear infinite;
 }
 
-.wake-action.is-working .wake-action-label {
-  max-width: 0;
-  opacity: 0;
-  transform: scale(0.55);
-}
-
 .wake-action.is-working .wake-action-spinner {
   max-width: 18px;
   opacity: 1;
+  transition-delay: 0.26s;
 }
 
 @keyframes wakeActionSpin {
@@ -1764,10 +1830,13 @@ body[data-platform="darwin"] .titlebar {
   bottom: 26px;
   left: 50%;
   z-index: 100;
-  max-width: min(440px, calc(100vw - 48px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(480px, calc(100vw - 48px));
   padding: 10px 16px;
   border: 1px solid var(--stroke);
-  border-radius: 999px;
+  border-radius: 20px;
   background: #1a2233;
   color: #f3f6fd;
   font-size: 12px;
@@ -1776,6 +1845,30 @@ body[data-platform="darwin"] .titlebar {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   transform: translateX(-50%);
   animation: toastIn 0.2s ease both;
+}
+
+.toast-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f3f6fd;
+  cursor: pointer;
+}
+
+.toast-info:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.toast-info .i {
+  width: 13px;
+  height: 13px;
 }
 
 @keyframes toastIn {
