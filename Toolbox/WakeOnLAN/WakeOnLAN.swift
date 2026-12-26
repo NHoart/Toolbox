@@ -39,13 +39,29 @@ enum ShutdownSystem: String, Codable, CaseIterable, Identifiable {
         case .macos:
             String(localized: "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended.")
                 + "\n"
-                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now")
+                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown")
         case .linux:
             String(localized: "Linux: install and start an SSH server (for example: sudo apt install openssh-server). Allow the shutdown command without a password in /etc/sudoers.d.")
                 + "\n"
-                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now")
+                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown")
         }
     }
+
+    /// Terminal command that installs the passwordless shutdown rule on the
+    /// target. Only macOS has a copyable command; the hint text covers the
+    /// other systems.
+    var setupCommand: String? {
+        switch self {
+        case .macos:
+            Self.macSetupCommand
+        case .windows, .linux:
+            nil
+        }
+    }
+
+    /// Full command for the Mac: writes the sudoers rule for the real path
+    /// `/sbin/shutdown` and sets the required permissions.
+    static let macSetupCommand = "echo '%admin ALL=(ALL) NOPASSWD: /sbin/shutdown' | sudo tee /etc/sudoers.d/toolbox && sudo chmod 440 /etc/sudoers.d/toolbox"
 }
 
 /// How Toolbox logs in to the target over SSH.

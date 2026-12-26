@@ -1,5 +1,7 @@
 import SwiftUI
-#if os(iOS)
+#if os(macOS)
+import AppKit
+#else
 import UIKit
 #endif
 
@@ -10,6 +12,7 @@ struct WakeOnLANView: View {
     @State private var isAddingDevice = false
     @State private var feedback: String?
     @State private var errorTopic: WakeHelpTopic = .general
+    @State private var errorSystem: ShutdownSystem?
     @State private var help: WakeErrorHelp?
     @State private var editingDevice: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
@@ -41,7 +44,7 @@ struct WakeOnLANView: View {
                                 .foregroundStyle(.red)
                                 .fixedSize(horizontal: false, vertical: true)
                             Button {
-                                help = WakeErrorHelp(topic: errorTopic)
+                                help = WakeErrorHelp(topic: errorTopic, system: errorSystem)
                             } label: {
                                 Image(systemName: "info.circle")
                                     .font(.footnote.weight(.semibold))
@@ -89,10 +92,13 @@ struct WakeOnLANView: View {
                     set: { if !$0 { help = nil } }
                 ),
                 presenting: help
-            ) { _ in
-                Button("Okay", role: .cancel) { help = nil }
+            ) { help in
+                if let help, let command = help.copyCommand {
+                    Button("Copy command") { copyToPasteboard(command) }
+                }
+                Button("Okay", role: .cancel) { self.help = nil }
             } message: { help in
-                Text(help.message)
+                Text(help?.message ?? "")
             }
         }
     }
@@ -171,6 +177,7 @@ struct WakeOnLANView: View {
             onStart: { feedback = nil },
             onError: { error in
                 errorTopic = WakeHelpTopic.topic(for: error)
+                errorSystem = device.ssh?.system
                 feedback = error.localizedDescription
             }
         )
@@ -195,6 +202,7 @@ struct WakeOnLANView: View {
             onStart: { feedback = nil },
             onError: { error in
                 errorTopic = WakeHelpTopic.topic(for: error)
+                errorSystem = device.ssh?.system
                 feedback = error.localizedDescription
             }
         )
@@ -276,8 +284,57 @@ struct WakeSetupHintsView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             WakeSetupHintList(hints: WakeSetupHints.shutdown)
+            if let command = ShutdownSystem.macos.setupCommand {
+                Text("Run this command in Terminal on the Mac and enter the Mac password once:")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                SetupCommandCopyView(command: command)
+            }
         }
     }
+}
+
+/// Shows a shell command with a copy button and a short confirmation.
+struct SetupCommandCopyView: View {
+    let command: String
+    @State private var copied = false
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(verbatim: command)
+                .font(.system(.caption, design: .monospaced))
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            Button {
+                copyToPasteboard(command)
+                copied = true
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(1.5))
+                    copied = false
+                }
+            } label: {
+                Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .accessibilityLabel(Text(copied ? "Copied" : "Copy command"))
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+/// Copies a string to the system pasteboard on iOS, iPadOS, visionOS and macOS.
+func copyToPasteboard(_ text: String) {
+    #if os(macOS)
+    NSPasteboard.general.clearContents()
+    NSPasteboard.general.setString(text, forType: .string)
+    #else
+    UIPasteboard.general.string = text
+    #endif
 }
 
 /// Small info element next to the MAC address field.

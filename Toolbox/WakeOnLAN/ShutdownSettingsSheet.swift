@@ -132,6 +132,13 @@ struct ShutdownSettingsSheet: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let command = system.setupCommand {
+                        Text("Run this command in Terminal on the Mac and enter the Mac password once:")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        SetupCommandCopyView(command: command)
+                    }
                     Text("Host/IP and port must be correct. Enter the user name and a password or an SSH key in the gear settings.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

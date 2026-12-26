@@ -67,9 +67,19 @@ enum WakeHelpTopic {
 struct WakeErrorHelp: Identifiable {
     let id = UUID()
     let topic: WakeHelpTopic
+    /// Target system of the device that failed, when known.
+    let system: ShutdownSystem?
 
-    init(topic: WakeHelpTopic) {
+    init(topic: WakeHelpTopic, system: ShutdownSystem? = nil) {
         self.topic = topic
+        self.system = system
+    }
+
+    /// Copyable setup command for the info popup, only for a failed macOS
+    /// shutdown command.
+    var copyCommand: String? {
+        guard topic == .command, system == .macos else { return nil }
+        return ShutdownSystem.macos.setupCommand
     }
 
     var title: String {
@@ -90,15 +100,22 @@ struct WakeErrorHelp: Identifiable {
     var message: String {
         switch topic {
         case .connection:
-            String(localized: "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings.")
+            return String(localized: "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings.")
         case .connectionRefused:
-            String(localized: "The device answered, but rejected the SSH connection on this port. Check the port (usually 22) and that the SSH server is running. On Windows, start the OpenSSH Server service. On a Mac, turn on Remote Login in Sharing settings.")
+            return String(localized: "The device answered, but rejected the SSH connection on this port. Check the port (usually 22) and that the SSH server is running. On Windows, start the OpenSSH Server service. On a Mac, turn on Remote Login in Sharing settings.")
         case .authentication:
-            String(localized: "The user name or the password or key is wrong. Check both in the SSH settings with the gear button. For a key, paste an unencrypted Ed25519 key in OpenSSH format. The user must be allowed to log in over SSH on the device.")
+            return String(localized: "The user name or the password or key is wrong. Check both in the SSH settings with the gear button. For a key, paste an unencrypted Ed25519 key in OpenSSH format. The user must be allowed to log in over SSH on the device.")
         case .command:
-            String(localized: "The login worked, but the shutdown command failed or is not allowed. On Mac and Linux, allow the shutdown command without a password, for example with a rule in /etc/sudoers.d (NOPASSWD). On a Mac, check that Remote Login allows this user. On Windows, use an administrator account.")
+            var text = String(localized: "The login worked, but the shutdown command failed or is not allowed. On Mac and Linux, allow the shutdown command without a password, for example with a rule in /etc/sudoers.d (NOPASSWD). On a Mac, check that Remote Login allows this user. On Windows, use an administrator account.")
+            if let command = copyCommand {
+                text += "\n\n"
+                    + String(localized: "Run this command in Terminal on the Mac and enter the Mac password once:")
+                    + "\n"
+                    + command
+            }
+            return text
         case .general:
-            String(localized: "Check the device settings and try again. To wake a device, it must be in the same network and wake-on-LAN must be on. To shut down, check the SSH settings with the gear button: host/IP, port, user name and password or key.")
+            return String(localized: "Check the device settings and try again. To wake a device, it must be in the same network and wake-on-LAN must be on. To shut down, check the SSH settings with the gear button: host/IP, port, user name and password or key.")
         }
     }
 }
@@ -127,7 +144,7 @@ enum SSHShutdownService {
 
         do {
             let result = try await Task.detached(priority: .userInitiated) {
-                try SSHClient(configuration: connection).run(command)
+                try await SSHClient(configuration: connection).run(command)
             }.value
 
             guard result.exitStatus == 0 else {

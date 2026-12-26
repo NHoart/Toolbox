@@ -832,7 +832,7 @@ function updateWakeSshCommand() {
     linux: '/usr/bin/sudo -n shutdown -h now || shutdown -h now',
   }
   $('wakeSshCommand').textContent = T('Befehl: {command}', { command: commands[system] || '' })
-  const sudoers = T('Beispiel für eine Regel ohne Passwort in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now')
+  const sudoers = T('Beispiel für eine Regel ohne Passwort in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown')
   const hints = {
     windows: T('Windows: Einstellungen → System → Optionale Features → Optionales Feature hinzufügen → OpenSSH-Server. Danach den Dienst in PowerShell (als Administrator) starten: Start-Service sshd'),
     macos: `${T('Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft.')} ${sudoers}`,

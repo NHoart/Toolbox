@@ -78,6 +78,27 @@ A magic packet only wakes a device. To shut a saved device down, Toolbox logs in
 
 The command depends on the selected system: Windows runs `shutdown /s /t 0`, macOS runs `osascript -e 'tell application "System Events" to shut down'` and falls back to a passwordless `shutdown -h now`, Linux runs a passwordless `shutdown -h now`.
 
+#### Set up shutdown over SSH
+
+Open the gear button next to a saved device and pick the target system. The dialog shows the command that runs and, for a Mac, a copy button for the setup command.
+
+**Mac:**
+
+1. Turn on **Remote Login** in **System Settings → General → Sharing**.
+2. Open **Terminal** on the Mac and run this command. Enter the Mac password once:
+   ```bash
+   echo '%admin ALL=(ALL) NOPASSWD: /sbin/shutdown' | sudo tee /etc/sudoers.d/toolbox && sudo chmod 440 /etc/sudoers.d/toolbox
+   ```
+   On macOS `shutdown` is `/sbin/shutdown`, so the rule points to that path. The rule has no arguments, so it also allows `-h now`.
+
+**Windows:**
+
+1. Open **Settings → System → Optional features → Add an optional feature → OpenSSH Server**.
+2. Start the service in PowerShell as administrator: `Start-Service sshd`.
+3. Use an administrator account for the SSH login.
+
+**Linux:** install and start an SSH server (for example `sudo apt install openssh-server`), and allow `/sbin/shutdown` without a password in `/etc/sudoers.d` (check the real path with `which shutdown`).
+
 - **Target device:** turn on the OpenSSH Server on Windows, or Remote Login on a Mac. Allow the shutdown command on the target without a password prompt, for example through a sudoers rule for the shutdown command.
 - **Secrets:** passwords and keys are stored in the Keychain on macOS, iPhone and iPad, and encrypted with Windows DPAPI (via Electron safeStorage) on Windows. They never appear in `data.json`. A device without SSH access keeps the “Shut down” button disabled with a hint.
 - **Apple app:** the SSH client is built in, so shutdown works on Mac, iPhone and iPad without a helper app.

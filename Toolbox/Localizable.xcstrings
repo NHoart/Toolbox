@@ -46,6 +46,7 @@
       }
     },
     "%@ is shutting down." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -68,6 +69,7 @@
       }
     },
     "%@ will shut down now." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -287,6 +289,9 @@
         }
       }
     },
+    "•" : {
+
+    },
     "+ %@ (%lld ml)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -332,7 +337,9 @@
         }
       }
     },
-    "0" : {},
+    "0" : {
+
+    },
     "2 bottles" : {
       "localizations" : {
         "de" : {
@@ -373,28 +380,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2 verres"
-          }
-        }
-      }
-    },
-    "255.255.255.255" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "255.255.255.255"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "255.255.255.255"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "255.255.255.255"
           }
         }
       }
@@ -443,6 +428,72 @@
         }
       }
     },
+    "255.255.255.255" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "255.255.255.255"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "255.255.255.255"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "255.255.255.255"
+          }
+        }
+      }
+    },
+    "a bottle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eine Flasche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "una botella"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "une bouteille"
+          }
+        }
+      }
+    },
+    "a glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ein Glas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "un vaso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "un verre"
+          }
+        }
+      }
+    },
     "A key is already saved. Leave the field empty to keep it." : {
       "localizations" : {
         "de" : {
@@ -483,50 +534,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AA-BB-CC-DD-EE-FF"
-          }
-        }
-      }
-    },
-    "ADD DEVICE" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GERÄT HINZUFÜGEN"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AÑADIR DISPOSITIVO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AJOUTER UN APPAREIL"
-          }
-        }
-      }
-    },
-    "AMOUNTS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MENGEN"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CANTIDADES"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QUANTITÉS"
           }
         }
       }
@@ -641,6 +648,28 @@
         }
       }
     },
+    "ADD DEVICE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GERÄT HINZUFÜGEN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AÑADIR DISPOSITIVO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AJOUTER UN APPAREIL"
+          }
+        }
+      }
+    },
     "Administrator approval was canceled. The setting was not changed." : {
       "localizations" : {
         "de" : {
@@ -703,6 +732,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quantité"
+          }
+        }
+      }
+    },
+    "AMOUNTS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MENGEN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CANTIDADES"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUANTITÉS"
           }
         }
       }
@@ -817,6 +868,28 @@
         }
       }
     },
+    "bottle of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flasche Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "botella de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bouteille d'eau"
+          }
+        }
+      }
+    },
     "Bottle: %lld ml" : {
       "localizations" : {
         "de" : {
@@ -879,50 +952,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse de diffusion (facultatif)"
-          }
-        }
-      }
-    },
-    "CONVERSION" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UMRECHNUNG"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CONVERSIÓN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CONVERSION"
-          }
-        }
-      }
-    },
-    "COUNTER VALUE" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZÄHLERSTAND"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VALOR DEL CONTADOR"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VALEUR DU COMPTEUR"
           }
         }
       }
@@ -1121,6 +1150,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier"
+          }
+        }
+      }
+    },
+    "Copy command" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar comando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier la commande"
+          }
+        }
+      }
+    },
+    "Run this command in Terminal on the Mac and enter the Mac password once:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Befehl im Terminal auf dem Mac ausführen und einmal das Mac-Passwort eingeben:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecuta este comando en Terminal en el Mac e introduce una vez la contraseña del Mac:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécutez cette commande dans le Terminal sur le Mac et saisissez une fois le mot de passe du Mac :"
           }
         }
       }
@@ -1345,6 +1462,28 @@
         }
       }
     },
+    "CONVERSION" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UMRECHNUNG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONVERSIÓN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONVERSION"
+          }
+        }
+      }
+    },
     "Conversion type" : {
       "localizations" : {
         "de" : {
@@ -1543,6 +1682,28 @@
         }
       }
     },
+    "COUNTER VALUE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZÄHLERSTAND"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VALOR DEL CONTADOR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VALEUR DU COMPTEUR"
+          }
+        }
+      }
+    },
     "Current count: %lld" : {
       "localizations" : {
         "de" : {
@@ -1583,72 +1744,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quantité personnalisée"
-          }
-        }
-      }
-    },
-    "DAYS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TAGE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DÍAS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JOURS"
-          }
-        }
-      }
-    },
-    "DEVICES" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GERÄTE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DISPOSITIVOS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APPAREILS"
-          }
-        }
-      }
-    },
-    "DOWNLOAD TIME" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DOWNLOADZEIT"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TIEMPO DE DESCARGA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TEMPS DE TÉLÉCHARGEMENT"
           }
         }
       }
@@ -1697,6 +1792,28 @@
         }
       }
     },
+    "day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jour"
+          }
+        }
+      }
+    },
     "Day" : {
       "localizations" : {
         "de" : {
@@ -1719,6 +1836,28 @@
         }
       }
     },
+    "days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tagen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jours"
+          }
+        }
+      }
+    },
     "Days" : {
       "localizations" : {
         "de" : {
@@ -1737,6 +1876,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jours"
+          }
+        }
+      }
+    },
+    "DAYS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAGE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DÍAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JOURS"
           }
         }
       }
@@ -1781,6 +1942,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer"
+          }
+        }
+      }
+    },
+    "Devices" : {
+
+    },
+    "DEVICES" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GERÄTE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DISPOSITIVOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APPAREILS"
           }
         }
       }
@@ -1891,6 +2077,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps de téléchargement"
+          }
+        }
+      }
+    },
+    "DOWNLOAD TIME" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOWNLOADZEIT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIEMPO DE DESCARGA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TEMPS DE TÉLÉCHARGEMENT"
           }
         }
       }
@@ -2007,24 +2215,46 @@
         }
       }
     },
-    "ENTER USAGE" : {
+    "e.g. Family" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VERBRAUCH EINGEBEN"
+            "value" : "z. B. Familie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INTRODUCIR CONSUMO"
+            "value" : "p. ej. Familia"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SAISIR LA CONSOMMATION"
+            "value" : "p. ex. Famille"
+          }
+        }
+      }
+    },
+    "e.g. Living room PC" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "z. B. Wohnzimmer-PC"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. PC del salón"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ex. PC du salon"
           }
         }
       }
@@ -2183,6 +2413,28 @@
         }
       }
     },
+    "Enter a valid host name or IP address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib einen gültigen Hostnamen oder eine IP-Adresse ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un nombre de host o una dirección IP válidos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un nom d’hôte ou une adresse IP valide."
+          }
+        }
+      }
+    },
     "Enter a valid IPv4 address for the broadcast address." : {
       "localizations" : {
         "de" : {
@@ -2245,28 +2497,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saisissez un port SSH valide (1–65535)."
-          }
-        }
-      }
-    },
-    "Enter a valid host name or IP address." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gib einen gültigen Hostnamen oder eine IP-Adresse ein."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Introduce un nombre de host o una dirección IP válidos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisissez un nom d’hôte ou une adresse IP valide."
           }
         }
       }
@@ -2337,6 +2567,28 @@
         }
       }
     },
+    "ENTER USAGE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VERBRAUCH EINGEBEN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INTRODUCIR CONSUMO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SAISIR LA CONSOMMATION"
+          }
+        }
+      }
+    },
     "Enter value" : {
       "localizations" : {
         "de" : {
@@ -2403,46 +2655,24 @@
         }
       }
     },
-    "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now" : {
+    "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beispiel für eine Regel ohne Passwort in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now"
+            "value" : "Beispiel für eine Regel ohne Passwort in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejemplo de una regla sin contraseña en /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now"
+            "value" : "Ejemplo de una regla sin contraseña en /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exemple de règle sans mot de passe dans /etc/sudoers.d/toolbox : %admin ALL=(ALL) NOPASSWD: /usr/bin/shutdown -h now"
-          }
-        }
-      }
-    },
-    "FILE AND CONNECTION" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DATEI UND VERBINDUNG"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ARCHIVO Y CONEXIÓN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FICHIER ET CONNEXION"
+            "value" : "Exemple de règle sans mot de passe dans /etc/sudoers.d/toolbox : %admin ALL=(ALL) NOPASSWD: /sbin/shutdown"
           }
         }
       }
@@ -2487,6 +2717,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fichier et connexion"
+          }
+        }
+      }
+    },
+    "FILE AND CONNECTION" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DATEI UND VERBINDUNG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ARCHIVO Y CONEXIÓN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FICHIER ET CONNEXION"
           }
         }
       }
@@ -2619,6 +2871,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verre"
+          }
+        }
+      }
+    },
+    "glass of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vaso de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verre d'eau"
           }
         }
       }
@@ -2909,28 +3183,6 @@
         }
       }
     },
-    "Keep Mac awake with the lid closed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac bei zugeklapptem Deckel wach halten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantener el Mac activo con la tapa cerrada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Garder le Mac éveillé avec le capot fermé"
-          }
-        }
-      }
-    },
     "Keep awake" : {
       "localizations" : {
         "de" : {
@@ -2953,90 +3205,24 @@
         }
       }
     },
-    "LANGUAGE" : {
+    "Keep Mac awake with the lid closed" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SPRACHE"
+            "value" : "Mac bei zugeklapptem Deckel wach halten"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IDIOMA"
+            "value" : "Mantener el Mac activo con la tapa cerrada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LANGUE"
-          }
-        }
-      }
-    },
-    "LAST 30 DAYS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LETZTE 30 TAGE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ÚLTIMOS 30 DÍAS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30 DERNIERS JOURS"
-          }
-        }
-      }
-    },
-    "LID CLOSED" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DECKEL ZU"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TAPA CERRADA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CAPOT FERMÉ"
-          }
-        }
-      }
-    },
-    "LOCAL NETWORK" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LOKALES NETZWERK"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RED LOCAL"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RÉSEAU LOCAL"
+            "value" : "Garder le Mac éveillé avec le capot fermé"
           }
         }
       }
@@ -3059,6 +3245,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Langue"
+          }
+        }
+      }
+    },
+    "LANGUAGE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SPRACHE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IDIOMA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LANGUE"
           }
         }
       }
@@ -3107,6 +3315,28 @@
         }
       }
     },
+    "LAST 30 DAYS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LETZTE 30 TAGE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ÚLTIMOS 30 DÍAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 DERNIERS JOURS"
+          }
+        }
+      }
+    },
     "Later" : {
       "localizations" : {
         "de" : {
@@ -3125,6 +3355,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus tard"
+          }
+        }
+      }
+    },
+    "LID CLOSED" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DECKEL ZU"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAPA CERRADA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAPOT FERMÉ"
           }
         }
       }
@@ -3213,6 +3465,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réseau local"
+          }
+        }
+      }
+    },
+    "LOCAL NETWORK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOKALES NETZWERK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RED LOCAL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÉSEAU LOCAL"
           }
         }
       }
@@ -3393,6 +3667,95 @@
         }
       }
     },
+    "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac: Ajustes del Sistema → General → Compartir → Inicio de sesión remoto. Permite el comando de apagado sin contraseña en /etc/sudoers.d para que se ejecute sin preguntar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac : Réglages Système → Général → Partage → Connexion à distance. Autorisez la commande d’extinction sans mot de passe dans /etc/sudoers.d pour qu’elle s’exécute sans demande."
+          }
+        }
+      }
+    },
+    "macOS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        }
+      }
+    },
+    "Magic packet sent to %@ (%@)." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Packet an %@ (%@) gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquete mágico enviado a %@ (%@)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquet magique envoyé à %@ (%@)."
+          }
+        }
+      }
+    },
+    "Maximum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchstwert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máximo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum"
+          }
+        }
+      }
+    },
     "MB to GB" : {
       "localizations" : {
         "de" : {
@@ -3437,72 +3800,6 @@
         }
       }
     },
-    "Mac: System Settings → General → Sharing → Remote Login. Allow the shutdown command without a password in /etc/sudoers.d so it can run unattended." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac: Ajustes del Sistema → General → Compartir → Inicio de sesión remoto. Permite el comando de apagado sin contraseña en /etc/sudoers.d para que se ejecute sin preguntar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac : Réglages Système → Général → Partage → Connexion à distance. Autorisez la commande d’extinction sans mot de passe dans /etc/sudoers.d pour qu’elle s’exécute sans demande."
-          }
-        }
-      }
-    },
-    "Magic packet sent to %@ (%@)." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Magic Packet an %@ (%@) gesendet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paquete mágico enviado a %@ (%@)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paquet magique envoyé à %@ (%@)."
-          }
-        }
-      }
-    },
-    "Maximum" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchstwert"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máximo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maximum"
-          }
-        }
-      }
-    },
     "Mbit to MB" : {
       "localizations" : {
         "de" : {
@@ -3521,6 +3818,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mbit en MB"
+          }
+        }
+      }
+    },
+    "ml" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
           }
         }
       }
@@ -3701,24 +4020,24 @@
         }
       }
     },
-    "OK" : {
+    "of %lld ml goal · %lld ml to go" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "von %lld ml Ziel · noch %lld ml offen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "de %lld ml de objetivo · faltan %lld ml"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "sur %lld ml d'objectif · %lld ml restants"
           }
         }
       }
@@ -3741,6 +4060,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Désactivé"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -3768,6 +4109,7 @@
       }
     },
     "On Windows, turn on the OpenSSH Server. On a Mac, turn on Remote Login. For remote shutdown without a password prompt, allow the shutdown command without a password on that device." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3785,28 +4127,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sous Windows, le serveur OpenSSH doit être activé. Sur un Mac, l’accès distant doit être activé. Pour éteindre sans demande de mot de passe, la commande doit être autorisée sans mot de passe sur l’appareil cible."
-          }
-        }
-      }
-    },
-    "Only Ed25519 SSH keys are supported" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur Ed25519-SSH-Schlüssel werden unterstützt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo se admiten claves SSH Ed25519"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seules les clés SSH Ed25519 sont prises en charge"
           }
         }
       }
@@ -3829,6 +4149,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les jours avec une saisie comptent dans les statistiques."
+          }
+        }
+      }
+    },
+    "Only Ed25519 SSH keys are supported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Ed25519-SSH-Schlüssel werden unterstützt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se admiten claves SSH Ed25519"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seules les clés SSH Ed25519 sont prises en charge"
           }
         }
       }
@@ -3939,6 +4281,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Collez une clé Ed25519 non chiffrée au format OpenSSH (BEGIN OPENSSH PRIVATE KEY)."
+          }
+        }
+      }
+    },
+    "per day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pro Tag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par jour"
+          }
+        }
+      }
+    },
+    "per second" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pro Sekunde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por segundo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par seconde"
           }
         }
       }
@@ -4075,28 +4461,6 @@
         }
       }
     },
-    "RESULT" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ERGEBNIS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RESULTADO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RÉSULTAT"
-          }
-        }
-      }
-    },
     "Reset" : {
       "localizations" : {
         "de" : {
@@ -4163,6 +4527,28 @@
         }
       }
     },
+    "RESULT" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERGEBNIS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RESULTADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÉSULTAT"
+          }
+        }
+      }
+    },
     "Result in %@" : {
       "localizations" : {
         "de" : {
@@ -4203,160 +4589,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En cours"
-          }
-        }
-      }
-    },
-    "SAVED" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GESPEICHERT"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GUARDADOS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ENREGISTRÉS"
-          }
-        }
-      }
-    },
-    "SSH authentication could not be started." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die SSH-Anmeldung konnte nicht gestartet werden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo iniciar la autenticación SSH."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’authentification SSH n’a pas pu démarrer."
-          }
-        }
-      }
-    },
-    "SSH key" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SSH-Schlüssel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clave SSH"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clé SSH"
-          }
-        }
-      }
-    },
-    "SSH login failed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SSH-Anmeldung fehlgeschlagen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error de inicio de sesión SSH."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la connexion SSH."
-          }
-        }
-      }
-    },
-    "SSH login failed. Check the user name and password or key." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SSH-Anmeldung fehlgeschlagen. Prüfe Benutzername und Passwort oder Schlüssel."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error de inicio de sesión SSH. Comprueba el usuario y la contraseña o la clave."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la connexion SSH. Vérifiez le nom d’utilisateur et le mot de passe ou la clé."
-          }
-        }
-      }
-    },
-    "SSH login on %@ failed: %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SSH-Login auf %@ fehlgeschlagen: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error de inicio de sesión SSH en %@: %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la connexion SSH sur %@ : %@"
-          }
-        }
-      }
-    },
-    "STATUS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "STATUS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ESTADO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ÉTAT"
           }
         }
       }
@@ -4445,6 +4677,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrez la valeur actuelle avec l'icône ci-dessus."
+          }
+        }
+      }
+    },
+    "SAVED" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GESPEICHERT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GUARDADOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENREGISTRÉS"
           }
         }
       }
@@ -4693,6 +4947,7 @@
       }
     },
     "Shut down %@?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4824,6 +5079,116 @@
         }
       }
     },
+    "SSH authentication could not be started." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die SSH-Anmeldung konnte nicht gestartet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo iniciar la autenticación SSH."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’authentification SSH n’a pas pu démarrer."
+          }
+        }
+      }
+    },
+    "SSH key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave SSH"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé SSH"
+          }
+        }
+      }
+    },
+    "SSH login failed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Anmeldung fehlgeschlagen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error de inicio de sesión SSH."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la connexion SSH."
+          }
+        }
+      }
+    },
+    "SSH login failed. Check the user name and password or key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Anmeldung fehlgeschlagen. Prüfe Benutzername und Passwort oder Schlüssel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error de inicio de sesión SSH. Comprueba el usuario y la contraseña o la clave."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la connexion SSH. Vérifiez le nom d’utilisateur et le mot de passe ou la clé."
+          }
+        }
+      }
+    },
+    "SSH login on %@ failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Login auf %@ fehlgeschlagen: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error de inicio de sesión SSH en %@: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la connexion SSH sur %@ : %@"
+          }
+        }
+      }
+    },
     "Start" : {
       "localizations" : {
         "de" : {
@@ -4886,6 +5251,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "État"
+          }
+        }
+      }
+    },
+    "STATUS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STATUS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESTADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ÉTAT"
           }
         }
       }
@@ -5066,50 +5453,6 @@
         }
       }
     },
-    "TODAY" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HEUTE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HOY"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AUJOURD'HUI"
-          }
-        }
-      }
-    },
-    "TOOLS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WERKZEUGE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HERRAMIENTAS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OUTILS"
-          }
-        }
-      }
-    },
     "Target device" : {
       "localizations" : {
         "de" : {
@@ -5128,182 +5471,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appareil cible"
-          }
-        }
-      }
-    },
-    "The DMG could not be downloaded." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die DMG konnte nicht heruntergeladen werden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo descargar el DMG."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le DMG n'a pas pu être téléchargé."
-          }
-        }
-      }
-    },
-    "The DMG does not contain exactly one app." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die DMG enthält nicht genau eine App."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El DMG no contiene exactamente una app."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le DMG ne contient pas exactement une app."
-          }
-        }
-      }
-    },
-    "The DMG does not contain the expected Toolbox app." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die DMG enthält nicht die erwartete Toolbox-App."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El DMG no contiene la app Toolbox esperada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le DMG ne contient pas l'app Toolbox attendue."
-          }
-        }
-      }
-    },
-    "The Mac sleeps normally when the lid is closed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Mac schläft bei zugeklapptem Deckel normal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El Mac entra en reposo normalmente con la tapa cerrada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le Mac se met en veille normalement capot fermé."
-          }
-        }
-      }
-    },
-    "The Mac stays awake with the lid closed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Mac bleibt bei zugeklapptem Deckel wach."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El Mac sigue activo con la tapa cerrada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le Mac reste éveillé capot fermé."
-          }
-        }
-      }
-    },
-    "The SSH key could not be read. Paste an unencrypted Ed25519 key in OpenSSH format." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der SSH-Schlüssel konnte nicht gelesen werden. Füge einen unverschlüsselten Ed25519-Schlüssel im OpenSSH-Format ein."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo leer la clave SSH. Pega una clave Ed25519 sin cifrar en formato OpenSSH."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossible de lire la clé SSH. Collez une clé Ed25519 non chiffrée au format OpenSSH."
-          }
-        }
-      }
-    },
-    "The SSH key file contains more than one key" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Schlüsseldatei enthält mehr als einen Schlüssel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El archivo de clave contiene más de una clave"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le fichier de clé contient plusieurs clés"
-          }
-        }
-      }
-    },
-    "The SSH key is encrypted" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der SSH-Schlüssel ist verschlüsselt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clave SSH está cifrada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clé SSH est chiffrée"
           }
         }
       }
@@ -5370,6 +5537,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’appareil a répondu, mais a refusé la connexion SSH sur ce port. Vérifiez le port (généralement 22) et que le serveur SSH fonctionne. Sous Windows, démarrez le service Serveur OpenSSH. Sur un Mac, activez « Connexion à distance » dans Partage."
+          }
+        }
+      }
+    },
+    "The DMG could not be downloaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die DMG konnte nicht heruntergeladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo descargar el DMG."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le DMG n'a pas pu être téléchargé."
+          }
+        }
+      }
+    },
+    "The DMG does not contain exactly one app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die DMG enthält nicht genau eine App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El DMG no contiene exactamente una app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le DMG ne contient pas exactement une app."
+          }
+        }
+      }
+    },
+    "The DMG does not contain the expected Toolbox app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die DMG enthält nicht die erwartete Toolbox-App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El DMG no contiene la app Toolbox esperada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le DMG ne contient pas l'app Toolbox attendue."
           }
         }
       }
@@ -5528,6 +5761,50 @@
         }
       }
     },
+    "The Mac sleeps normally when the lid is closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac schläft bei zugeklapptem Deckel normal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Mac entra en reposo normalmente con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Mac se met en veille normalement capot fermé."
+          }
+        }
+      }
+    },
+    "The Mac stays awake with the lid closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac bleibt bei zugeklapptem Deckel wach."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Mac sigue activo con la tapa cerrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Mac reste éveillé capot fermé."
+          }
+        }
+      }
+    },
     "The new app's signature is invalid." : {
       "localizations" : {
         "de" : {
@@ -5682,28 +5959,6 @@
         }
       }
     },
-    "The remote device rejected the SSH session." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Gerät hat die SSH-Sitzung abgelehnt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El dispositivo rechazó la sesión SSH."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’appareil a refusé la session SSH."
-          }
-        }
-      }
-    },
     "The remote device rejected the shutdown command." : {
       "localizations" : {
         "de" : {
@@ -5722,6 +5977,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’appareil a refusé la commande d’extinction."
+          }
+        }
+      }
+    },
+    "The remote device rejected the SSH session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät hat die SSH-Sitzung abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dispositivo rechazó la sesión SSH."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil a refusé la session SSH."
           }
         }
       }
@@ -5902,24 +6179,68 @@
         }
       }
     },
-    "The update check failed. Please try again later.\n\n%@" : {
+    "The SSH key could not be read. Paste an unencrypted Ed25519 key in OpenSSH format." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Update-Prüfung ist fehlgeschlagen. Bitte später erneut versuchen.\n\n%@"
+            "value" : "Der SSH-Schlüssel konnte nicht gelesen werden. Füge einen unverschlüsselten Ed25519-Schlüssel im OpenSSH-Format ein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La comprobación de actualizaciones falló. Inténtalo de nuevo más tarde.\n\n%@"
+            "value" : "No se pudo leer la clave SSH. Pega una clave Ed25519 sin cifrar en formato OpenSSH."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La vérification des mises à jour a échoué. Veuillez réessayer plus tard.\n\n%@"
+            "value" : "Impossible de lire la clé SSH. Collez une clé Ed25519 non chiffrée au format OpenSSH."
+          }
+        }
+      }
+    },
+    "The SSH key file contains more than one key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schlüsseldatei enthält mehr als einen Schlüssel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de clave contiene más de una clave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de clé contient plusieurs clés"
+          }
+        }
+      }
+    },
+    "The SSH key is encrypted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Schlüssel ist verschlüsselt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave SSH está cifrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé SSH est chiffrée"
           }
         }
       }
@@ -5942,6 +6263,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La vérification des mises à jour a échoué : %@"
+          }
+        }
+      }
+    },
+    "The update check failed. Please try again later.\n\n%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Update-Prüfung ist fehlgeschlagen. Bitte später erneut versuchen.\n\n%@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La comprobación de actualizaciones falló. Inténtalo de nuevo más tarde.\n\n%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification des mises à jour a échoué. Veuillez réessayer plus tard.\n\n%@"
           }
         }
       }
@@ -5986,6 +6329,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La version du DMG ne correspond pas à la version publiée."
+          }
+        }
+      }
+    },
+    "three bottles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drei Flaschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tres botellas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "trois bouteilles"
+          }
+        }
+      }
+    },
+    "three bottles of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drei Flaschen Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tres botellas de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "trois bouteilles d'eau"
+          }
+        }
+      }
+    },
+    "three glasses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drei Gläser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tres vasos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "trois verres"
+          }
+        }
+      }
+    },
+    "three glasses of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drei Gläser Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tres vasos de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "trois verres d'eau"
           }
         }
       }
@@ -6078,6 +6509,28 @@
         }
       }
     },
+    "TODAY" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HEUTE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOY"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AUJOURD'HUI"
+          }
+        }
+      }
+    },
     "Today's goal" : {
       "localizations" : {
         "de" : {
@@ -6122,7 +6575,7 @@
         }
       }
     },
-        "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings." : {
+    "Toolbox could not reach the device.\n\nQuick checks: the device is on and not in standby, it is in the same network, check the IP address with ipconfig (Windows) or ipconfig getifaddr en0 (Mac), and turn off any VPN. The SSH server must run on the right port (usually 22).\n\nOn Windows, OpenSSH Server must be installed and started – the OpenSSH Authentication Agent or Client is not enough. In PowerShell as administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nThen check in Services that “OpenSSH SSH Server” is running and allow port 22 in the firewall.\n\nOn a Mac, turn on Remote Login in System Settings." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6188,6 +6641,116 @@
         }
       }
     },
+    "TOOLS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WERKZEUGE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HERRAMIENTAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OUTILS"
+          }
+        }
+      }
+    },
+    "two bottles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zwei Flaschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos botellas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deux bouteilles"
+          }
+        }
+      }
+    },
+    "two bottles of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zwei Flaschen Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos botellas de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deux bouteilles d'eau"
+          }
+        }
+      }
+    },
+    "two glasses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zwei Gläser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos vasos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deux verres"
+          }
+        }
+      }
+    },
+    "two glasses of water" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zwei Gläser Wasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos vasos de agua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deux verres d'eau"
+          }
+        }
+      }
+    },
     "Type a number or use a quick pick." : {
       "localizations" : {
         "de" : {
@@ -6206,50 +6769,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saisissez un nombre ou utilisez une sélection rapide."
-          }
-        }
-      }
-    },
-    "UNIT" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EINHEIT"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UNIDAD"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UNITÉ"
-          }
-        }
-      }
-    },
-    "UPDATES" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UPDATES"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACTUALIZACIONES"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MISES À JOUR"
           }
         }
       }
@@ -6360,6 +6879,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unité"
+          }
+        }
+      }
+    },
+    "UNIT" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EINHEIT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNIDAD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNITÉ"
           }
         }
       }
@@ -6492,6 +7033,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mises à jour"
+          }
+        }
+      }
+    },
+    "UPDATES" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UPDATES"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACTUALIZACIONES"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MISES À JOUR"
           }
         }
       }
@@ -6826,28 +7389,6 @@
         }
       }
     },
-    "While on, the Mac does not sleep when the lid is closed. Turning it off restores normal sleep behavior." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn eingeschaltet, schläft der Mac bei zugeklapptem Deckel nicht ein. Beim Ausschalten gilt wieder das normale Schlafverhalten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mientras está activado, el Mac no entra en reposo con la tapa cerrada. Al desactivarlo vuelve el comportamiento normal de reposo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lorsque l'option est activée, le Mac ne se met pas en veille capot fermé. La désactiver rétablit le comportement normal de veille."
-          }
-        }
-      }
-    },
     "Where to find the MAC address: Mac: System Settings → Network → Wi-Fi/Ethernet → Details → Hardware address, or in Terminal: ifconfig en0 | grep ether. Windows: Settings → Network & Internet → Properties of the connection → “Physical address”, or in Command Prompt: ipconfig /all." : {
       "localizations" : {
         "de" : {
@@ -6866,6 +7407,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Où trouver l’adresse MAC : Mac : Réglages Système → Réseau → Wi-Fi/Ethernet → Détails → Adresse matérielle, ou dans le Terminal : ifconfig en0 | grep ether. Windows : Paramètres → Réseau et Internet → Propriétés de la connexion → « Adresse physique », ou dans l’Invite de commandes : ipconfig /all."
+          }
+        }
+      }
+    },
+    "While on, the Mac does not sleep when the lid is closed. Turning it off restores normal sleep behavior." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn eingeschaltet, schläft der Mac bei zugeklapptem Deckel nicht ein. Beim Ausschalten gilt wieder das normale Schlafverhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras está activado, el Mac no entra en reposo con la tapa cerrada. Al desactivarlo vuelve el comportamiento normal de reposo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque l'option est activée, le Mac ne se met pas en veille capot fermé. La désactiver rétablit le comportement normal de veille."
           }
         }
       }
@@ -6954,468 +7517,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre progression du jour"
-          }
-        }
-      }
-    },
-    "a bottle" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "eine Flasche"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "una botella"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "une bouteille"
-          }
-        }
-      }
-    },
-    "a glass" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ein Glas"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "un vaso"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "un verre"
-          }
-        }
-      }
-    },
-    "bottle of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flasche Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "botella de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "bouteille d'eau"
-          }
-        }
-      }
-    },
-    "day" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tag"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "día"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "jour"
-          }
-        }
-      }
-    },
-    "days" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tagen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "días"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "jours"
-          }
-        }
-      }
-    },
-    "e.g. Family" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "z. B. Familie"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "p. ej. Familia"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "p. ex. Famille"
-          }
-        }
-      }
-    },
-    "e.g. Living room PC" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "z. B. Wohnzimmer-PC"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "p. ej. PC del salón"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "p. ex. PC du salon"
-          }
-        }
-      }
-    },
-    "glass of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glas Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vaso de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "verre d'eau"
-          }
-        }
-      }
-    },
-    "macOS" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS"
-          }
-        }
-      }
-    },
-    "ml" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        }
-      }
-    },
-    "of %lld ml goal · %lld ml to go" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "von %lld ml Ziel · noch %lld ml offen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "de %lld ml de objetivo · faltan %lld ml"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sur %lld ml d'objectif · %lld ml restants"
-          }
-        }
-      }
-    },
-    "per day" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "pro Tag"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por día"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "par jour"
-          }
-        }
-      }
-    },
-    "per second" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "pro Sekunde"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por segundo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "par seconde"
-          }
-        }
-      }
-    },
-    "three bottles" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "drei Flaschen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tres botellas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "trois bouteilles"
-          }
-        }
-      }
-    },
-    "three bottles of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "drei Flaschen Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tres botellas de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "trois bouteilles d'eau"
-          }
-        }
-      }
-    },
-    "three glasses" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "drei Gläser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tres vasos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "trois verres"
-          }
-        }
-      }
-    },
-    "three glasses of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "drei Gläser Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tres vasos de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "trois verres d'eau"
-          }
-        }
-      }
-    },
-    "two bottles" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zwei Flaschen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dos botellas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deux bouteilles"
-          }
-        }
-      }
-    },
-    "two bottles of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zwei Flaschen Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dos botellas de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deux bouteilles d'eau"
-          }
-        }
-      }
-    },
-    "two glasses" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zwei Gläser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dos vasos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deux verres"
-          }
-        }
-      }
-    },
-    "two glasses of water" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zwei Gläser Wasser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dos vasos de agua"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deux verres d'eau"
           }
         }
       }

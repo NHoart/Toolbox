@@ -12,6 +12,7 @@ struct MacWakeOnLANPage: View {
     @State private var feedback: String?
     @State private var feedbackIsError = false
     @State private var errorTopic: WakeHelpTopic = .general
+    @State private var errorSystem: ShutdownSystem?
     @State private var help: WakeErrorHelp?
     @State private var editingDevice: WakeDevice?
     @State private var shutdownRequests: Set<UUID> = []
@@ -37,10 +38,13 @@ struct MacWakeOnLANPage: View {
                 set: { if !$0 { help = nil } }
             ),
             presenting: help
-        ) { _ in
-            Button("Okay", role: .cancel) { help = nil }
+        ) { help in
+            if let help, let command = help.copyCommand {
+                Button("Copy command") { copyToPasteboard(command) }
+            }
+            Button("Okay", role: .cancel) { self.help = nil }
         } message: { help in
-            Text(help.message)
+            Text(help?.message ?? "")
         }
     }
 
@@ -80,7 +84,7 @@ struct MacWakeOnLANPage: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if feedbackIsError {
                         Button {
-                            help = WakeErrorHelp(topic: errorTopic)
+                            help = WakeErrorHelp(topic: errorTopic, system: errorSystem)
                         } label: {
                             Image(systemName: "info.circle")
                                 .font(.system(size: 11, weight: .semibold))
@@ -164,6 +168,7 @@ struct MacWakeOnLANPage: View {
                 onError: { error in
                     feedbackIsError = true
                     errorTopic = WakeHelpTopic.topic(for: error)
+                    errorSystem = device.ssh?.system
                     feedback = error.localizedDescription
                 }
             )
@@ -187,6 +192,7 @@ struct MacWakeOnLANPage: View {
                 onError: { error in
                     feedbackIsError = true
                     errorTopic = WakeHelpTopic.topic(for: error)
+                    errorSystem = device.ssh?.system
                     feedback = error.localizedDescription
                 }
             )
