@@ -11,6 +11,29 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.10
+
+- **Consistent “Copied” confirmation in the error popup:** the “Command failed”
+  info popup now shows the Mac setup command with the same copy button and
+  short “Copied” confirmation as the SSH dialog and the setup hints. The popup
+  stays open after a tap, so the confirmation is visible, and the copied text
+  is exactly the command shown.
+- **Keep-awake switch cleanup:** if the reset after a reboot fails or an active
+  `disablesleep 1` has no stored state, Toolbox keeps or takes over the state
+  so quitting the app restores normal sleep. The page now says that a Mac
+  password is needed once and that quitting Toolbox restores normal sleep.
+- **First-use Wake-on-LAN hints:** the empty list points to the plus button at
+  the top right, the add form shows the default broadcast address, the SSH
+  dialog no longer repeats the shutdown-only hints, and the Wake-on-LAN screen
+  no longer shows a permanent “Cancel” button on iPhone and iPad.
+- **SSH login method and Linux hint:** changing the login method without a new
+  password or key now asks for one instead of keeping the old secret. The Linux
+  setup hint no longer shows the macOS sudoers example.
+- **German Sharing hint:** German hints now name “Remote Login (Entfernte
+  Anmeldung)”.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget, Siri shortcuts and Wake-on-LAN behave as in 3.9.9.
+
 ### New in 3.9.9
 
 - **Correct macOS shutdown path in the SSH hints:** the passwordless rule for

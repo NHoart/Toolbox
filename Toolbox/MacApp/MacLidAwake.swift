@@ -440,7 +440,7 @@ struct MacLidAwakePage: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Keep Mac awake with the lid closed")
                         .font(.system(size: 13, weight: .semibold))
-                    Text("While on, the Mac does not sleep when the lid is closed. Turning it off restores normal sleep behavior.")
+                    Text("While on, the Mac does not sleep when the lid is closed. Turning it off or quitting Toolbox restores normal sleep behavior.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -463,7 +463,7 @@ struct MacLidAwakePage: View {
                 .fill(Color.primary.opacity(0.07))
                 .frame(height: 1)
 
-            Text("The first time, macOS asks once for administrator approval. After that the switch works without a password.")
+            Text("The first time, macOS asks once for your Mac password to install the rule. After that, the switch works without a password.")
                 .font(.system(size: 10.5))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

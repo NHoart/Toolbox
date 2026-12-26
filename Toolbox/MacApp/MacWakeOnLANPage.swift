@@ -31,20 +31,8 @@ struct MacWakeOnLANPage: View {
         .sheet(isPresented: $isAddingDevice) {
             MacAddWakeDeviceSheet(store: store)
         }
-        .alert(
-            Text(help?.title ?? ""),
-            isPresented: Binding(
-                get: { help != nil },
-                set: { if !$0 { help = nil } }
-            ),
-            presenting: help
-        ) { help in
-            if let help, let command = help.copyCommand {
-                Button("Copy command") { copyToPasteboard(command) }
-            }
-            Button("Okay", role: .cancel) { self.help = nil }
-        } message: { help in
-            Text(help?.message ?? "")
+        .sheet(item: $help) { help in
+            WakeErrorHelpSheet(help: help)
         }
     }
 
@@ -61,7 +49,7 @@ struct MacWakeOnLANPage: View {
                         .foregroundStyle(.tertiary)
                     Text("No devices yet")
                         .font(.system(size: 11.5, weight: .medium))
-                    Text("Add a device with its MAC address to wake it.")
+                    Text("Use the plus button at the top right to add a device with its MAC address.")
                         .font(.system(size: 10.5))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -268,6 +256,10 @@ private struct MacAddWakeDeviceSheet: View {
             MacField(title: "Broadcast address (optional)",
                      placeholder: "255.255.255.255",
                      text: $broadcastAddress)
+            Text("Default: 255.255.255.255")
+                .font(.system(size: 10.5))
+                .foregroundStyle(.secondary)
+                .padding(.top, -8)
 
             if let formError {
                 Text(formError)

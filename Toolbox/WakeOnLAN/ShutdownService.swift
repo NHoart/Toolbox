@@ -106,14 +106,7 @@ struct WakeErrorHelp: Identifiable {
         case .authentication:
             return String(localized: "The user name or the password or key is wrong. Check both in the SSH settings with the gear button. For a key, paste an unencrypted Ed25519 key in OpenSSH format. The user must be allowed to log in over SSH on the device.")
         case .command:
-            var text = String(localized: "The login worked, but the shutdown command failed or is not allowed. On Mac and Linux, allow the shutdown command without a password, for example with a rule in /etc/sudoers.d (NOPASSWD). On a Mac, check that Remote Login allows this user. On Windows, use an administrator account.")
-            if let command = copyCommand {
-                text += "\n\n"
-                    + String(localized: "Run this command in Terminal on the Mac and enter the Mac password once:")
-                    + "\n"
-                    + command
-            }
-            return text
+            return String(localized: "The login worked, but the shutdown command failed or is not allowed. On Mac and Linux, allow the shutdown command without a password, for example with a rule in /etc/sudoers.d (NOPASSWD). On a Mac, check that Remote Login allows this user. On Windows, use an administrator account.")
         case .general:
             return String(localized: "Check the device settings and try again. To wake a device, it must be in the same network and wake-on-LAN must be on. To shut down, check the SSH settings with the gear button: host/IP, port, user name and password or key.")
         }

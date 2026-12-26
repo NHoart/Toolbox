@@ -80,7 +80,7 @@ The command depends on the selected system: Windows runs `shutdown /s /t 0`, mac
 
 #### Set up shutdown over SSH
 
-Open the gear button next to a saved device and pick the target system. The dialog shows the command that runs and, for a Mac, a copy button for the setup command.
+Open the gear button next to a saved device and pick the target system. The dialog shows the command that runs and, for a Mac, the setup command with a copy button and a short “Copied” confirmation. When a shutdown fails, the info popup shows the same explanation and, for a Mac, the same copyable command with the confirmation.
 
 **Mac:**
 

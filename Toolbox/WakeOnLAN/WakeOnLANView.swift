@@ -26,7 +26,7 @@ struct WakeOnLANView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("No devices yet")
                                 .font(.headline)
-                            Text("Add a device with its MAC address to wake it.")
+                            Text("Use the plus button at the top right to add a device with its MAC address.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -66,10 +66,7 @@ struct WakeOnLANView: View {
             }
             .navigationTitle("Wake-on-LAN")
             .toolbar {
-                ToolbarItemGroup(placement: .primaryAction) {
-                    Button("Cancel") {
-                        dismissKeyboard()
-                    }
+                ToolbarItem(placement: .primaryAction) {
                     Button {
                         isAddingDevice = true
                     } label: {
@@ -85,20 +82,8 @@ struct WakeOnLANView: View {
             .sheet(isPresented: $isAddingDevice) {
                 AddWakeDeviceSheet(store: store)
             }
-            .alert(
-                Text(help?.title ?? ""),
-                isPresented: Binding(
-                    get: { help != nil },
-                    set: { if !$0 { help = nil } }
-                ),
-                presenting: help
-            ) { help in
-                if let help, let command = help.copyCommand {
-                    Button("Copy command") { copyToPasteboard(command) }
-                }
-                Button("Okay", role: .cancel) { self.help = nil }
-            } message: { help in
-                Text(help?.message ?? "")
+            .sheet(item: $help) { help in
+                WakeErrorHelpSheet(help: help)
             }
         }
     }
@@ -212,17 +197,6 @@ struct WakeOnLANView: View {
             : Text("Set up SSH access for this device first."))
     }
 
-    private func dismissKeyboard() {
-        #if os(iOS)
-        UIApplication.shared.sendAction(
-            #selector(UIResponder.resignFirstResponder),
-            to: nil,
-            from: nil,
-            for: nil
-        )
-        #endif
-    }
-
     private func wake(_ device: WakeDevice) throws {
         try MagicPacket.send(macAddress: device.macAddress, broadcastAddress: device.effectiveBroadcast)
     }
@@ -327,6 +301,52 @@ struct SetupCommandCopyView: View {
     }
 }
 
+/// Sheet for a failed wake or shutdown action. It keeps the copyable setup
+/// command and the "Copied" confirmation visible after a tap.
+struct WakeErrorHelpSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let help: WakeErrorHelp
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(help.title)
+                        .font(.headline)
+                    Text(help.message)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let command = help.copyCommand {
+                        Text("Run this command in Terminal on the Mac and enter the Mac password once:")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        SetupCommandCopyView(command: command)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(18)
+            }
+            .navigationTitle(Text("Info"))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Okay") { dismiss() }
+                }
+            }
+        }
+        #if os(macOS)
+        .frame(width: 460, height: 360)
+        #else
+        .presentationDetents([.medium, .large])
+        #endif
+    }
+}
+
 /// Copies a string to the system pasteboard on iOS, iPadOS, visionOS and macOS.
 func copyToPasteboard(_ text: String) {
     #if os(macOS)
@@ -380,6 +400,9 @@ private struct AddWakeDeviceSheet: View {
                         .keyboardType(.numbersAndPunctuation)
                         .autocorrectionDisabled()
                         #endif
+                    Text("Default: 255.255.255.255")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
 
                     if let formError {
                         Text(formError)

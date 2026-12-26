@@ -6,6 +6,15 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.10
+
+- **Linux setup hint corrected:** the Linux SSH hint no longer shows the macOS
+  sudoers example.
+- **SSH login method:** changing the login method without a new password or key
+  now asks for one instead of keeping the old secret.
+- **No other functional changes on Windows:** the tools, water tracker, Wi-Fi
+  sync, Microsoft Store version and wake-on-LAN behave as in 3.9.9.
+
 ### New in 3.9.9
 
 - **Correct macOS shutdown path in the SSH hint:** the example sudoers rule in

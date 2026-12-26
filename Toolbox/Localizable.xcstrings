@@ -604,24 +604,24 @@
         }
       }
     },
-    "Add a device with its MAC address to wake it." : {
+    "Use the plus button at the top right to add a device with its MAC address." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge ein Gerät mit seiner MAC-Adresse hinzu, um es aufzuwecken."
+            "value" : "Füge mit dem Plus-Knopf oben rechts ein Gerät mit seiner MAC-Adresse hinzu."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade un dispositivo con su dirección MAC para despertarlo."
+            "value" : "Usa el botón más arriba a la derecha para añadir un dispositivo con su dirección MAC."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez un appareil avec son adresse MAC pour le réveiller."
+            "value" : "Utilisez le bouton plus en haut à droite pour ajouter un appareil avec son adresse MAC."
           }
         }
       }
@@ -3672,7 +3672,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft."
+            "value" : "Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login (Entfernte Anmeldung). Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft."
           }
         },
         "es" : {
@@ -4114,7 +4114,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf Windows muss der OpenSSH-Server eingeschaltet sein. Auf einem Mac muss „Remote Login“ eingeschaltet sein. Damit das Herunterfahren ohne Passwortabfrage klappt, muss der Befehl auf dem Zielgerät ohne Passwort erlaubt sein."
+            "value" : "Auf Windows muss der OpenSSH-Server eingeschaltet sein. Auf einem Mac muss „Remote Login“ (Entfernte Anmeldung) eingeschaltet sein. Damit das Herunterfahren ohne Passwortabfrage klappt, muss der Befehl auf dem Zielgerät ohne Passwort erlaubt sein."
           }
         },
         "es" : {
@@ -5524,7 +5524,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Gerät hat geantwortet, aber die SSH-Verbindung auf diesem Port abgelehnt. Prüfe den Port (meist 22) und ob der SSH-Server läuft. Auf Windows den Dienst „OpenSSH-Server“ starten, auf einem Mac unter Freigaben „Remote Login“ einschalten."
+            "value" : "Das Gerät hat geantwortet, aber die SSH-Verbindung auf diesem Port abgelehnt. Prüfe den Port (meist 22) und ob der SSH-Server läuft. Auf Windows den Dienst „OpenSSH-Server“ starten, auf einem Mac unter Freigaben „Remote Login“ (Entfernte Anmeldung) einschalten."
           }
         },
         "es" : {
@@ -5651,24 +5651,24 @@
         }
       }
     },
-    "The first time, macOS asks once for administrator approval. After that the switch works without a password." : {
+    "The first time, macOS asks once for your Mac password to install the rule. After that, the switch works without a password." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim ersten Mal fragt macOS einmal nach der Admin-Freigabe. Danach funktioniert der Schalter ohne Passwort."
+            "value" : "Beim ersten Mal fragt macOS einmal nach deinem Mac-Passwort, um die Regel zu installieren. Danach funktioniert der Schalter ohne Passwort."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La primera vez, macOS pide una vez la aprobación de administrador. Después, el interruptor funciona sin contraseña."
+            "value" : "La primera vez, macOS pide una vez la contraseña del Mac para instalar la regla. Después, el interruptor funciona sin contraseña."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La première fois, macOS demande une fois l'accord de l'administrateur. Ensuite, l'interrupteur fonctionne sans mot de passe."
+            "value" : "La première fois, macOS demande une fois le mot de passe du Mac pour installer la règle. Ensuite, l’interrupteur fonctionne sans mot de passe."
           }
         }
       }
@@ -5744,7 +5744,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Anmeldung hat geklappt, aber der Befehl zum Herunterfahren ist fehlgeschlagen oder nicht erlaubt. Auf Mac und Linux den Befehl ohne Passwort erlauben, zum Beispiel mit einer Regel in /etc/sudoers.d (NOPASSWD). Auf einem Mac prüfen, ob Remote Login diesen Benutzer zulässt. Auf Windows ein Administratorkonto verwenden."
+            "value" : "Die Anmeldung hat geklappt, aber der Befehl zum Herunterfahren ist fehlgeschlagen oder nicht erlaubt. Auf Mac und Linux den Befehl ohne Passwort erlauben, zum Beispiel mit einer Regel in /etc/sudoers.d (NOPASSWD). Auf einem Mac prüfen, ob Remote Login (Entfernte Anmeldung) diesen Benutzer zulässt. Auf Windows ein Administratorkonto verwenden."
           }
         },
         "es" : {
@@ -6580,7 +6580,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox konnte das Gerät nicht erreichen.\n\nKurzchecks: Das Gerät ist an und nicht im Stand-by, es ist im selben Netzwerk, prüfe die IP mit ipconfig (Windows) oder ipconfig getifaddr en0 (Mac), und schalte ein VPN aus. Der SSH-Server muss auf dem richtigen Port laufen (meist Port 22).\n\nAuf Windows muss der OpenSSH-Server installiert und gestartet sein – der OpenSSH Authentication Agent oder Client reicht nicht. In PowerShell als Administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nPrüfe danach in den Diensten, dass „OpenSSH SSH Server“ läuft, und erlaube Port 22 in der Firewall.\n\nAuf einem Mac „Remote Login“ in den Systemeinstellungen einschalten."
+            "value" : "Toolbox konnte das Gerät nicht erreichen.\n\nKurzchecks: Das Gerät ist an und nicht im Stand-by, es ist im selben Netzwerk, prüfe die IP mit ipconfig (Windows) oder ipconfig getifaddr en0 (Mac), und schalte ein VPN aus. Der SSH-Server muss auf dem richtigen Port laufen (meist Port 22).\n\nAuf Windows muss der OpenSSH-Server installiert und gestartet sein – der OpenSSH Authentication Agent oder Client reicht nicht. In PowerShell als Administrator:\nAdd-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\nStart-Service sshd\nSet-Service -Name sshd -StartupType Automatic\nPrüfe danach in den Diensten, dass „OpenSSH SSH Server“ läuft, und erlaube Port 22 in der Firewall.\n\nAuf einem Mac „Remote Login“ (Entfernte Anmeldung) in den Systemeinstellungen einschalten."
           }
         },
         "es" : {
@@ -7411,24 +7411,24 @@
         }
       }
     },
-    "While on, the Mac does not sleep when the lid is closed. Turning it off restores normal sleep behavior." : {
+    "While on, the Mac does not sleep when the lid is closed. Turning it off or quitting Toolbox restores normal sleep behavior." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn eingeschaltet, schläft der Mac bei zugeklapptem Deckel nicht ein. Beim Ausschalten gilt wieder das normale Schlafverhalten."
+            "value" : "Wenn eingeschaltet, schläft der Mac bei zugeklapptem Deckel nicht ein. Beim Ausschalten oder Beenden von Toolbox gilt wieder das normale Schlafverhalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mientras está activado, el Mac no entra en reposo con la tapa cerrada. Al desactivarlo vuelve el comportamiento normal de reposo."
+            "value" : "Mientras está activado, el Mac no entra en reposo con la tapa cerrada. Al desactivarlo o cerrar Toolbox vuelve el comportamiento normal de reposo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque l'option est activée, le Mac ne se met pas en veille capot fermé. La désactiver rétablit le comportement normal de veille."
+            "value" : "Lorsque l’option est activée, le Mac ne se met pas en veille capot fermé. La désactiver ou quitter Toolbox rétablit le comportement normal de veille."
           }
         }
       }
