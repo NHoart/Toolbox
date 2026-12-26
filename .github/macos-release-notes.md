@@ -11,6 +11,24 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.8
+
+- **Keep-awake switch works again on macOS 27:** turning the switch on now
+  writes the correct lid sleep value, and turning it off restores normal sleep.
+  Before, the switch wrote the opposite value, so the system state never
+  matched and the app showed an error.
+- **Reliable first-time approval:** the one-time administrator approval for the
+  passwordless rule now uses the standard system admin dialog from
+  `osascript` instead of a deprecated API. The rule still allows only the two
+  exact `pmset` commands for `disablesleep 1` and `disablesleep 0`.
+- **Normal sleep restored on quit and after a reboot:** quitting the app or
+  starting it after a reboot now sets `disablesleep 0`, including the fallback
+  path when the passwordless rule is missing.
+- **Clearer error messages:** a failed change now shows the status code and
+  technical detail in the red message.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget, Siri shortcuts and wake-on-LAN behave as in 3.9.7.
+
 ### New in 3.9.7
 
 - **Correct macOS shutdown path in the SSH hints:** the passwordless rule for

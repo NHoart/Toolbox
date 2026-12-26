@@ -69,32 +69,46 @@ nonisolated enum LidAwakeSystem {
         return false
     }
 
+    /// Result of one privileged call: success flag plus stderr detail.
+    struct CommandResult {
+        let ok: Bool
+        let detail: String?
+    }
+
     /// Runs `pmset` without a password through the installed sudoers rule.
-    static func runPmsetWithSudo(disabled: Bool) -> Bool {
+    /// `disabled` is the value written to `disablesleep` (`true` = 1).
+    static func runPmsetWithSudo(disabled: Bool) -> CommandResult {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: sudoPath)
         process.arguments = ["-n", pmsetPath, "-a", "disablesleep", disabled ? "1" : "0"]
+        let errorPipe = Pipe()
         process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
+        process.standardError = errorPipe
 
         do {
             try process.run()
         } catch {
-            return false
+            return CommandResult(ok: false, detail: error.localizedDescription)
         }
 
+        let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        return process.terminationStatus == 0
+        let errorText = String(data: errorData, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return CommandResult(
+            ok: process.terminationStatus == 0,
+            detail: (errorText?.isEmpty == false) ? errorText : nil
+        )
     }
 
     /// Installs a narrow sudoers rule once, using the normal admin dialog.
     /// The rule allows only the current user and only the two exact pmset
     /// commands for `disablesleep 1` and `disablesleep 0`.
-    static func installSudoRule() -> OSStatus {
+    static func installSudoRule() -> LidAwakeAdmin.Result {
         let user = NSUserName()
         guard !user.isEmpty,
               user.range(of: "^[A-Za-z0-9._-]+$", options: .regularExpression) != nil else {
-            return errAuthorizationDenied
+            return LidAwakeAdmin.Result(status: errAuthorizationDenied, detail: "Invalid user name.")
         }
 
         let rule = """
@@ -106,6 +120,7 @@ nonisolated enum LidAwakeSystem {
         set -e
         PATH=/usr/bin:/bin:/usr/sbin:/sbin
         TMP=\(shellQuoted(sudoersTempPath))
+        trap 'rm -f "$TMP"' EXIT
         printf '%s' \(shellQuoted(rule)) > "$TMP"
         /usr/sbin/visudo -cf "$TMP" >/dev/null
         /usr/sbin/chown root:wheel "$TMP"
@@ -128,107 +143,88 @@ nonisolated enum LidAwakeSystem {
 // MARK: - Adminrechte
 
 /// Runs a system tool once with administrator rights through the normal
-/// system dialog. Used only to install the sudoers rule; fallback for
-/// restoring the sleep setting on quit.
+/// system dialog. Uses `osascript … with administrator privileges`, which is
+/// stable on macOS 27 unlike the deprecated `AuthorizationExecuteWithPrivileges`.
+/// The shell script is passed as an argument, so the AppleScript layer never
+/// re-parses it.
 nonisolated final class LidAwakeAdmin: @unchecked Sendable {
     static let shared = LidAwakeAdmin()
 
-    /// `AuthorizationExecuteWithPrivileges` is unavailable in Swift because it
-    /// is deprecated, but still exists in the Security framework. It is loaded
-    /// at runtime so the app can run a tool with admin rights.
-    private typealias ExecuteWithPrivileges = @convention(c) (
-        AuthorizationRef?,
-        UnsafePointer<CChar>,
-        UInt32,
-        UnsafePointer<UnsafeMutablePointer<CChar>>?,
-        UnsafeMutablePointer<UnsafeMutablePointer<FILE>?>?
-    ) -> OSStatus
+    struct Result {
+        let status: OSStatus
+        let detail: String?
+    }
 
-    private static let executeWithPrivileges: ExecuteWithPrivileges? = {
-        guard let handle = dlopen("/System/Library/Frameworks/Security.framework/Security", RTLD_LAZY),
-              let symbol = dlsym(handle, "AuthorizationExecuteWithPrivileges") else {
-            return nil
-        }
-        return unsafeBitCast(symbol, to: ExecuteWithPrivileges.self)
-    }()
-
-    private let lock = NSLock()
-    private var authorization: AuthorizationRef?
+    private static let osascriptPath = "/usr/bin/osascript"
 
     private init() {}
 
     /// - Parameter allowInteraction: `false` while the app quits, so it never
     ///   shows a password dialog during termination.
-    func runAsAdmin(tool: String, arguments: [String], allowInteraction: Bool) -> OSStatus {
-        lock.lock()
-        defer { lock.unlock() }
-        return execute(tool: tool, arguments: arguments, allowInteraction: allowInteraction)
+    func runAsAdmin(tool: String, arguments: [String], allowInteraction: Bool) -> Result {
+        guard allowInteraction else {
+            return Result(
+                status: errAuthorizationInteractionNotAllowed,
+                detail: "Administrator approval is not allowed while the app quits."
+            )
+        }
+
+        let command = ([tool] + arguments)
+            .map(Self.shellQuoted)
+            .joined(separator: " ")
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: Self.osascriptPath)
+        process.arguments = [
+            "-e", "on run argv",
+            "-e", "do shell script (item 1 of argv) with administrator privileges",
+            "-e", "end run",
+            command
+        ]
+        let outputPipe = Pipe()
+        let errorPipe = Pipe()
+        process.standardOutput = outputPipe
+        process.standardError = errorPipe
+
+        do {
+            try process.run()
+        } catch {
+            return Result(status: errAuthorizationToolExecuteFailure, detail: error.localizedDescription)
+        }
+
+        let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+        let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+
+        if process.terminationStatus == 0 {
+            return Result(status: errAuthorizationSuccess, detail: nil)
+        }
+
+        let errorText = String(data: errorData, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let outputText = String(data: outputData, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let combined = errorText.isEmpty ? outputText : errorText
+
+        if combined.contains("(-128)")
+            || combined.lowercased().contains("cancel")
+            || combined.contains("abgebrochen")
+            || combined.contains("annulé")
+            || combined.contains("cancelado") {
+            return Result(status: errAuthorizationCanceled, detail: nil)
+        }
+
+        let lastLine = combined
+            .split(whereSeparator: \.isNewline)
+            .last
+            .map(String.init) ?? combined
+        let detail = lastLine.isEmpty
+            ? "osascript exit status \(process.terminationStatus)"
+            : String(lastLine.prefix(200))
+        return Result(status: errAuthorizationToolExecuteFailure, detail: detail)
     }
 
-    private func execute(tool: String, arguments: [String], allowInteraction: Bool) -> OSStatus {
-        let auth: AuthorizationRef
-        if let existing = authorization {
-            auth = existing
-        } else {
-            var created: AuthorizationRef?
-            var flags: AuthorizationFlags = [.extendRights]
-            if allowInteraction {
-                flags.formUnion([.interactionAllowed, .preAuthorize])
-            }
-
-            let status = AuthorizationCreate(nil, nil, flags, &created)
-            guard status == errAuthorizationSuccess, let created else { return status }
-            authorization = created
-            auth = created
-        }
-
-        // Ask for the execute right once; later calls reuse the cached right.
-        let rightStatus = kAuthorizationRightExecute.withCString { name -> OSStatus in
-            var item = AuthorizationItem(name: name, valueLength: 0, value: nil, flags: 0)
-            return withUnsafeMutablePointer(to: &item) { itemPointer -> OSStatus in
-                var rights = AuthorizationRights(count: 1, items: itemPointer)
-                var flags: AuthorizationFlags = [.extendRights]
-                if allowInteraction {
-                    flags.formUnion([.interactionAllowed, .preAuthorize])
-                }
-                return AuthorizationCopyRights(auth, &rights, nil, flags, nil)
-            }
-        }
-        guard rightStatus == errAuthorizationSuccess else { return rightStatus }
-
-        guard let run = Self.executeWithPrivileges else {
-            return errAuthorizationDenied
-        }
-
-        let buffer = UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>.allocate(capacity: arguments.count + 1)
-        for (index, argument) in arguments.enumerated() {
-            buffer[index] = strdup(argument)
-        }
-        buffer[arguments.count] = nil
-        defer {
-            for index in 0..<arguments.count {
-                free(buffer[index])
-            }
-            buffer.deallocate()
-        }
-
-        var pipe: UnsafeMutablePointer<FILE>?
-        let execStatus = tool.withCString { toolPath in
-            buffer.withMemoryRebound(
-                to: UnsafeMutablePointer<CChar>.self,
-                capacity: arguments.count + 1
-            ) { pointer in
-                run(auth, toolPath, 0, pointer, &pipe)
-            }
-        }
-
-        if let pipe {
-            let handle = FileHandle(fileDescriptor: fileno(pipe), closeOnDealloc: false)
-            _ = handle.readDataToEndOfFile()
-            fclose(pipe)
-        }
-
-        return execStatus
+    private static func shellQuoted(_ value: String) -> String {
+        "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
 }
 
@@ -266,26 +262,36 @@ final class LidAwakeController: ObservableObject {
         errorMessage = nil
 
         Task {
-            let result = await Task.detached(priority: .userInitiated) { () -> (OSStatus, Bool) in
+            let result = await Task.detached(priority: .userInitiated) { () -> (OSStatus, Bool, String?) in
                 var status: OSStatus = errAuthorizationSuccess
+                var detail: String?
 
-                if !LidAwakeSystem.runPmsetWithSudo(disabled: !enabled) {
-                    status = LidAwakeSystem.installSudoRule()
-                    if status == errAuthorizationSuccess,
-                       !LidAwakeSystem.runPmsetWithSudo(disabled: !enabled) {
-                        status = errAuthorizationDenied
+                let sudoResult = LidAwakeSystem.runPmsetWithSudo(disabled: enabled)
+                if !sudoResult.ok {
+                    let install = LidAwakeSystem.installSudoRule()
+                    status = install.status
+                    detail = install.detail
+                    if status == errAuthorizationSuccess {
+                        let retry = LidAwakeSystem.runPmsetWithSudo(disabled: enabled)
+                        if !retry.ok {
+                            status = errAuthorizationToolExecuteFailure
+                            detail = retry.detail ?? sudoResult.detail
+                        }
                     }
                 }
 
                 let active = LidAwakeSystem.isSleepDisabled()
-                return (status, active)
+                if status == errAuthorizationSuccess && active != enabled {
+                    detail = "SleepDisabled is \(active ? 1 : 0), expected \(enabled ? 1 : 0)."
+                }
+                return (status, active, detail)
             }.value
 
-            apply(result.0, active: result.1, wanted: enabled)
+            apply(result.0, active: result.1, wanted: enabled, detail: result.2)
         }
     }
 
-    private func apply(_ status: OSStatus, active: Bool, wanted: Bool) {
+    private func apply(_ status: OSStatus, active: Bool, wanted: Bool, detail: String?) {
         isBusy = false
         isActive = active
 
@@ -301,19 +307,29 @@ final class LidAwakeController: ObservableObject {
             if !active {
                 clearStoredState()
             }
-            errorMessage = Self.message(for: status)
+            errorMessage = Self.message(for: status, detail: detail)
         }
     }
 
-    private static func message(for status: OSStatus) -> String {
+    private static func message(for status: OSStatus, detail: String?) -> String {
+        let base: String
         switch status {
         case errAuthorizationCanceled:
-            return String(localized: "Administrator approval was canceled. The setting was not changed.")
+            base = String(localized: "Administrator approval was canceled. The setting was not changed.")
         case errAuthorizationDenied:
-            return String(localized: "Administrator approval was denied. Toolbox needs administrator rights to change the lid sleep setting.")
+            base = String(localized: "Administrator approval was denied. Toolbox needs administrator rights to change the lid sleep setting.")
         default:
-            return String(localized: "The lid sleep setting could not be changed.")
+            base = String(localized: "The lid sleep setting could not be changed.")
         }
+
+        var extra: [String] = []
+        if status != errAuthorizationSuccess {
+            extra.append("Status \(status)")
+        }
+        if let detail, !detail.isEmpty {
+            extra.append(detail)
+        }
+        return extra.isEmpty ? base : "\(base) (\(extra.joined(separator: ", ")))"
     }
 
     /// Restores normal sleep behavior when the app quits and the switch is on.
@@ -326,10 +342,10 @@ final class LidAwakeController: ObservableObject {
             return
         }
 
-        if !LidAwakeSystem.runPmsetWithSudo(disabled: true) {
+        if !LidAwakeSystem.runPmsetWithSudo(disabled: false).ok {
             _ = LidAwakeAdmin.shared.runAsAdmin(
                 tool: LidAwakeSystem.pmsetPath,
-                arguments: ["-a", "disablesleep", "1"],
+                arguments: ["-a", "disablesleep", "0"],
                 allowInteraction: false
             )
         }
@@ -357,7 +373,7 @@ final class LidAwakeController: ObservableObject {
         guard bootDate > enabledAt else { return }
 
         if LidAwakeSystem.isSleepDisabled() {
-            _ = LidAwakeSystem.runPmsetWithSudo(disabled: true)
+            _ = LidAwakeSystem.runPmsetWithSudo(disabled: false)
         }
         clearStoredState()
     }
