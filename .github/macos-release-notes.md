@@ -11,6 +11,22 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.9
+
+- **Correct macOS shutdown path in the SSH hints:** the passwordless rule for
+  `/etc/sudoers.d/toolbox` now names `/sbin/shutdown`, the real path of
+  `shutdown` on macOS. The example rule has no arguments, so `-h now` is allowed
+  as well. The hints are translated into German, English, Spanish and French.
+- **Copyable Mac setup command:** the SSH settings dialog, the add-device form
+  and the “Command failed” info popup show the full Terminal command for a Mac
+  with a copy button and a short “Copied” confirmation. The text says to run the
+  command in Terminal on the Mac and enter the Mac password once. The command
+  and copy button appear only when macOS is the selected target.
+- **Documented in the README:** the README now explains how to set up shutdown
+  over SSH on a Mac and on Windows, including the copyable Mac command.
+- **No other functional changes on macOS:** the keep-awake switch, tools, water
+  tracker, sync, widget, Siri shortcuts and wake-on-LAN behave as in 3.9.8.
+
 ### New in 3.9.8
 
 - **Keep-awake switch works again on macOS 27:** turning the switch on now
