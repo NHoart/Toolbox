@@ -42,8 +42,6 @@ enum ShutdownSystem: String, Codable, CaseIterable, Identifiable {
                 + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown")
         case .linux:
             String(localized: "Linux: install and start an SSH server (for example: sudo apt install openssh-server). Allow the shutdown command without a password in /etc/sudoers.d.")
-                + "\n"
-                + String(localized: "Example for a passwordless rule in /etc/sudoers.d/toolbox: %admin ALL=(ALL) NOPASSWD: /sbin/shutdown")
         }
     }
 
@@ -472,7 +470,9 @@ final class WakeDeviceStore: ObservableObject {
         }
 
         let newSecret = secret?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let keepsExisting = newSecret.isEmpty && WakeKeychain.readSecret(for: device.id) != nil
+        let keepsExisting = newSecret.isEmpty
+            && device.ssh?.auth == configuration.auth
+            && WakeKeychain.readSecret(for: device.id) != nil
         if !keepsExisting {
             guard !newSecret.isEmpty else { throw WakeOnLANError.missingSecret }
             if configuration.auth == .key, !newSecret.uppercased().contains("PRIVATE KEY") {

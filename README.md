@@ -97,7 +97,7 @@ Open the gear button next to a saved device and pick the target system. The dial
 2. Start the service in PowerShell as administrator: `Start-Service sshd`.
 3. Use an administrator account for the SSH login.
 
-**Linux:** install and start an SSH server (for example `sudo apt install openssh-server`), and allow `/sbin/shutdown` without a password in `/etc/sudoers.d` (check the real path with `which shutdown`).
+**Linux:** install and start an SSH server (for example `sudo apt install openssh-server`), and allow the shutdown command without a password in `/etc/sudoers.d`. Use the path from `which shutdown` (usually `/usr/sbin/shutdown` or `/sbin/shutdown`) and the sudo group of your distribution (for example `%sudo` on Ubuntu).
 
 - **Target device:** turn on the OpenSSH Server on Windows, or Remote Login on a Mac. Allow the shutdown command on the target without a password prompt, for example through a sudoers rule for the shutdown command.
 - **Secrets:** passwords and keys are stored in the Keychain on macOS, iPhone and iPad, and encrypted with Windows DPAPI (via Electron safeStorage) on Windows. They never appear in `data.json`. A device without SSH access keeps the “Shut down” button disabled with a hint.

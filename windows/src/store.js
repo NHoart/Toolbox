@@ -699,7 +699,9 @@ class ToolboxStore extends EventEmitter {
     if (!AUTH_METHODS.includes(auth)) return { ok: false, error: 'auth' }
 
     const trimmedSecret = typeof secret === 'string' ? secret.trim() : ''
-    const keepsExisting = trimmedSecret.length === 0 && this.secretStore && this.secretStore.has(id)
+    const keepsExisting = trimmedSecret.length === 0
+      && device.ssh && device.ssh.auth === auth
+      && this.secretStore && this.secretStore.has(id)
     if (!keepsExisting) {
       if (trimmedSecret.length === 0) return { ok: false, error: 'secret' }
       if (auth === 'key' && !trimmedSecret.toUpperCase().includes('PRIVATE KEY')) {

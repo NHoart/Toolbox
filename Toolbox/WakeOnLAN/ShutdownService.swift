@@ -144,7 +144,7 @@ enum SSHShutdownService {
 
         do {
             let result = try await Task.detached(priority: .userInitiated) {
-                try await SSHClient(configuration: connection).run(command)
+                try SSHClient(configuration: connection).run(command)
             }.value
 
             guard result.exitStatus == 0 else {

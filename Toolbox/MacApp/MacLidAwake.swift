@@ -248,7 +248,13 @@ final class LidAwakeController: ObservableObject {
         resetIfRebooted()
         let active = LidAwakeSystem.isSleepDisabled()
         isActive = active
-        if !active {
+        if active {
+            // Keep the quit restore active even if the stored state was lost.
+            if !UserDefaults.standard.bool(forKey: Self.defaultsKey) {
+                UserDefaults.standard.set(true, forKey: Self.defaultsKey)
+                UserDefaults.standard.set(Date(), forKey: Self.enabledAtKey)
+            }
+        } else {
             clearStoredState()
         }
     }
@@ -374,6 +380,11 @@ final class LidAwakeController: ObservableObject {
 
         if LidAwakeSystem.isSleepDisabled() {
             _ = LidAwakeSystem.runPmsetWithSudo(disabled: false)
+            // If the reset failed, keep the stored state so quit and the next
+            // launch try again instead of leaving disablesleep 1 unmanaged.
+            if LidAwakeSystem.isSleepDisabled() {
+                return
+            }
         }
         clearStoredState()
     }

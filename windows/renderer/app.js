@@ -836,7 +836,7 @@ function updateWakeSshCommand() {
   const hints = {
     windows: T('Windows: Einstellungen → System → Optionale Features → Optionales Feature hinzufügen → OpenSSH-Server. Danach den Dienst in PowerShell (als Administrator) starten: Start-Service sshd'),
     macos: `${T('Mac: Systemeinstellungen → Allgemein → Freigaben → Remote Login. Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort, damit er ohne Abfrage läuft.')} ${sudoers}`,
-    linux: `${T('Linux: SSH-Server installieren und starten (zum Beispiel: sudo apt install openssh-server). Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort.')} ${sudoers}`,
+    linux: T('Linux: SSH-Server installieren und starten (zum Beispiel: sudo apt install openssh-server). Erlaube in /etc/sudoers.d den Befehl zum Herunterfahren ohne Passwort.'),
   }
   const hint = $('wakeSshSystemHint')
   if (hint) hint.textContent = hints[system] || hints.windows
