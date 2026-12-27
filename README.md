@@ -26,6 +26,8 @@ The ready-built Mac app is available as a DMG straight from GitHub:
 
 All versions are listed on the [releases page](https://github.com/NHoart/Toolbox/releases). After downloading, open the DMG, drag `Toolbox` into the **Applications** folder and launch the app with a right-click → **Open**. The DMG is not signed with an Apple Developer certificate and not notarized, which is why macOS blocks the very first launch.
 
+While **Keep awake** is active, the Mac app shows a crescent-moon symbol in the menu bar; it disappears when the switch is off. Clicking the symbol opens a small menu with the status, a switch to turn keep-awake on or off right away, and entries to open Toolbox and its settings. The menu and the switch in the app always show the same state, and the symbol appears at launch when keep-awake is already active. Other tools have no menu bar symbol.
+
 The Mac app checks GitHub at most once a day at launch for a newer version. If the app lives in **Applications**, it downloads the new DMG, verifies the checksum and signature and replaces itself; when launched from Xcode or from the DMG it offers the download instead. Manually, use **Toolbox → Check for Updates…** or the button in Settings; the automatic check can be disabled there as well.
 
 ### iPhone and iPad

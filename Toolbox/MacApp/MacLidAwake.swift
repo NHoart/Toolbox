@@ -390,6 +390,54 @@ final class LidAwakeController: ObservableObject {
     }
 }
 
+// MARK: - Menüleiste
+
+#if os(macOS)
+extension Notification.Name {
+    /// Asks the running Mac app to open the settings sheet.
+    static let macOpenSettings = Notification.Name("Toolbox.macOpenSettings")
+}
+
+/// Content of the menu bar symbol for "Keep awake". Uses the shared controller
+/// so the menu and the switch in the app always show the same state.
+struct MacKeepAwakeMenuBarContent: View {
+    @ObservedObject private var controller = LidAwakeController.shared
+    @Environment(\.openWindow) private var openWindow
+
+    private var toggleBinding: Binding<Bool> {
+        Binding(
+            get: { controller.isActive },
+            set: { controller.setEnabled($0) }
+        )
+    }
+
+    var body: some View {
+        Text(controller.isActive ? "Keep awake active" : "Keep awake off")
+
+        Toggle("Keep awake", isOn: toggleBinding)
+            .disabled(controller.isBusy)
+
+        Divider()
+
+        Button("Open Toolbox") {
+            openToolbox()
+        }
+
+        Button("Settings…") {
+            openToolbox()
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: .macOpenSettings, object: nil)
+            }
+        }
+    }
+
+    private func openToolbox() {
+        openWindow(id: "main")
+        NSApp.activate(ignoringOtherApps: true)
+    }
+}
+#endif
+
 // MARK: - App-Delegate
 
 /// Resets the sleep setting on a normal quit and after a reboot so the Mac

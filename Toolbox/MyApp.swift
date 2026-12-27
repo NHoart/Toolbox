@@ -4,6 +4,7 @@ import SwiftUI
     @State private var selectedTab: AppTab = .today
     #if os(macOS)
     @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var appDelegate
+    @ObservedObject private var lidAwake = LidAwakeController.shared
     #endif
 
     init() {
@@ -24,7 +25,7 @@ import SwiftUI
 
     var body: some Scene {
         #if os(macOS)
-        WindowGroup {
+        WindowGroup(id: "main") {
             rootView
         }
         .defaultSize(width: 1120, height: 680)
@@ -46,6 +47,18 @@ import SwiftUI
                 }
             }
         }
+
+        MenuBarExtra(
+            "Keep awake",
+            systemImage: "moon.zzz.fill",
+            isInserted: Binding(
+                get: { lidAwake.isActive },
+                set: { _ in }
+            )
+        ) {
+            MacKeepAwakeMenuBarContent()
+        }
+        .menuBarExtraStyle(.menu)
         #else
         WindowGroup {
             rootView

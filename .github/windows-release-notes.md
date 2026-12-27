@@ -6,6 +6,12 @@ installation runs in the user profile without administrator rights.
 Because the installer is not signed, Windows SmartScreen may show a warning on
 the first launch. **More info → Run anyway** starts the app.
 
+### New in 3.9.11
+
+- **No functional changes on Windows:** the tools, water tracker, Wi-Fi sync,
+  Microsoft Store version and wake-on-LAN behave as in 3.9.10. The new
+  keep-awake menu bar symbol exists only in the Mac app.
+
 ### New in 3.9.10
 
 - **Linux setup hint corrected:** the Linux SSH hint no longer shows the macOS

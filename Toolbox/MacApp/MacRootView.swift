@@ -44,6 +44,9 @@ struct MacRootView: View {
         .sheet(isPresented: $showSettings) {
             MacSettingsSheet()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .macOpenSettings)) { _ in
+            showSettings = true
+        }
     }
 
     @ViewBuilder

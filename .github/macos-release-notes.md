@@ -11,6 +11,20 @@
      “Toolbox was blocked”, or
    - in Terminal: `xattr -dr com.apple.quarantine /Applications/Toolbox.app`
 
+### New in 3.9.11
+
+- **Keep-awake symbol in the menu bar:** while “Keep awake” is active, a
+  crescent-moon symbol appears in the macOS menu bar. It disappears again when
+  keep-awake is off. The symbol also appears at launch when keep-awake is
+  already active.
+- **Quick menu:** clicking the symbol shows the status (“Keep awake active”), a
+  switch to turn keep-awake on or off right away, and entries to open Toolbox
+  and the settings. The menu and the switch in the app share the same state, so
+  they always match.
+- **No other functional changes on macOS:** the tools, water tracker, sync,
+  widget, Siri shortcuts, Wake-on-LAN and the keep-awake power logic behave as
+  in 3.9.10. Other tools get no menu bar symbols.
+
 ### New in 3.9.10
 
 - **Consistent “Copied” confirmation in the error popup:** the “Command failed”
